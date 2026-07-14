@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Group Benefits — Faith Insurance Training</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#1E3A5F">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;background:#F0F4F8;color:#1a1a1a;min-height:100vh}
+.topbar{background:#1E3A5F;color:white;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.topbar-left{display:flex;align-items:center;gap:14px}
+.back-btn{color:white;text-decoration:none;font-size:13px;opacity:.8;white-space:nowrap;background:none;border:none;cursor:pointer;padding:0}
+.topbar-title{font-size:16px;font-weight:700}
+.product-rail{background:white;border-bottom:1px solid #dde3f5;padding:12px 20px;overflow-x:auto;display:flex;gap:8px;align-items:center}
+.prod-btn{padding:8px 16px;border-radius:20px;border:2px solid #C8D5F8;background:#F0F4FF;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;color:#1E3A5F;transition:all .15s}
+.prod-btn.active{background:#1E3A5F;border-color:#1E3A5F;color:white}
+.prod-btn:hover:not(.active){background:#E2EAFF;border-color:#4361ee}
+.main{max-width:1000px;margin:0 auto;padding:20px}
+.product-panel{display:none}
+.product-panel.visible{display:block}
+.prod-header{background:white;border-radius:14px;padding:20px 24px 16px;margin-bottom:16px;box-shadow:0 2px 12px rgba(0,0,0,.07)}
+.prod-icon{font-size:32px;margin-bottom:8px}
+.prod-name{font-size:22px;font-weight:800;color:#1E3A5F}
+.prod-tagline{font-size:13px;color:#666;margin-top:4px;line-height:1.5}
+.prod-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.tag{font-size:10px;padding:3px 10px;border-radius:20px;font-weight:700}
+.section-card{background:white;border-radius:12px;padding:18px 20px;margin-bottom:12px;box-shadow:0 1px 8px rgba(0,0,0,.06)}
+.section-title{font-size:13px;font-weight:700;color:#1E3A5F;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.script-block{background:#F0F7FF;border-left:4px solid #4361ee;border-radius:0 10px 10px 0;padding:14px 18px;margin-bottom:10px}
+.script-label{font-size:10px;font-weight:800;color:#4361ee;text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px}
+.script-text{font-size:14px;line-height:1.7;color:#1a1a1a;font-style:italic}
+.script-text strong{font-style:normal;color:#1E3A5F}
+.note-block{background:#FFFBEB;border-left:4px solid #C9973F;border-radius:0 10px 10px 0;padding:12px 16px;margin-bottom:10px;font-size:13px;line-height:1.6;color:#7a5c00}
+.note-label{font-size:10px;font-weight:800;color:#C9973F;text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px}
+.alert{border-radius:10px;padding:12px 16px;font-size:13px;line-height:1.6;margin-bottom:12px;font-weight:600}
+.alert-blue{background:#EFF6FF;border-left:4px solid #1E3A5F;color:#1E3A5F}
+.alert-green{background:#F0FFF4;border-left:4px solid #107C10;color:#064e17}
+.alert-red{background:#FEF2F2;border-left:4px solid #CC2200;color:#7a0000}
+.step-flow{display:flex;flex-direction:column;gap:0}
+.step-row{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid #eef2ff}
+.step-row:last-child{border-bottom:none}
+.step-num{width:32px;height:32px;border-radius:50%;background:#1E3A5F;color:white;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px}
+.step-content{flex:1;font-size:13px;line-height:1.6}
+.step-content strong{color:#1E3A5F;display:block;font-size:12px;margin-bottom:4px;text-transform:uppercase;letter-spacing:.3px}
+.obj-card{background:white;border-radius:12px;margin-bottom:12px;box-shadow:0 1px 8px rgba(0,0,0,.06);overflow:hidden}
+.obj-header{background:#FEF2F2;padding:12px 16px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:700;color:#7a0000}
+.obj-header:hover{background:#FEE2E2}
+.obj-arrow{font-size:12px;transition:transform .2s}
+.obj-body{display:none;padding:14px 16px;border-top:1px solid #FEE2E2}
+.obj-body.open{display:block}
+.product-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.product-card{background:#F8F9FF;border-radius:12px;padding:16px;border:2px solid #dde3f5}
+.product-card-title{font-size:14px;font-weight:800;color:#1E3A5F;margin-bottom:4px}
+.product-card-sub{font-size:11px;color:#888;margin-bottom:10px;font-weight:600}
+.product-card ul{list-style:none;display:flex;flex-direction:column;gap:5px}
+.product-card li{font-size:12px;color:#333;display:flex;gap:6px;align-items:flex-start}
+.product-card li::before{content:"•";color:#1E3A5F;font-weight:700;flex-shrink:0}
+.items{list-style:none;display:flex;flex-direction:column;gap:7px}
+.item{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;line-height:1.55;padding:9px 12px;border-radius:8px;background:#F8F9FF}
+.item:nth-child(even){background:#F3F5FF}
+.dot{width:7px;height:7px;border-radius:50%;background:#1E3A5F;flex-shrink:0;margin-top:5px}
+.badge{display:inline-block;font-size:10px;font-weight:700;padding:2px 8px;border-radius:10px;margin-left:6px;vertical-align:middle}
+.badge-green{background:#D1FAE5;color:#065F46}
+.badge-gold{background:#FEF3C7;color:#92400E}
+.badge-blue{background:#DBEAFE;color:#1E40AF}
+.footer{text-align:center;padding:20px;font-size:11px;color:#aaa}
+@media(max-width:600px){.main{padding:12px}.product-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-left">
+    <button class="back-btn" onclick="location.href='index.html'">← Portal</button>
+    <span class="topbar-title">🏢 Group Benefits</span>
+  </div>
+  <div style="display:flex;gap:8px">
+    <button onclick="location.href='resources.html'" style="padding:6px 14px;border-radius:20px;border:none;background:rgba(255,255,255,.2);color:white;font-size:12px;font-weight:700;cursor:pointer">🔗 Resources</button>
+  </div>
+</div>
+
+<div class="product-rail">
+  <button class="prod-btn active" onclick="showProduct(0)" id="pb0">Overview</button>
+  <button class="prod-btn" onclick="showProduct(1)" id="pb1">📦 Products</button>
+  <button class="prod-btn" onclick="showProduct(2)" id="pb2">📞 Discovery & Scripts</button>
+  <button class="prod-btn" onclick="showProduct(3)" id="pb3">💼 Presentation & Close</button>
+  <button class="prod-btn" onclick="showProduct(4)" id="pb4">🛡️ Objections</button>
+  <button class="prod-btn" onclick="showProduct(5)" id="pb5" style="background:#E0F2FE;border-color:#7DD3FC;color:#0C4A6E">🧭 Compass / CHC</button>
+  <button class="prod-btn" onclick="showProduct(6)" id="pb6" style="background:#FFF8E1;border-color:#F6C90E;color:#7a5c00">🏠 Internal Team</button>
+</div>
+
+<div class="main">
+
+<!-- ── PANEL 0: OVERVIEW ──────────────────────────────────────────── -->
+<div class="product-panel visible" id="panel0">
+  <div class="prod-header">
+    <div class="prod-icon">🏢</div>
+    <div class="prod-name">Group Benefits</div>
+    <div class="prod-tagline">Group benefits is a relationship-first sale. Small business owners are busy — your job is to make benefits easy, affordable, and worth their time. One group case can generate more premium than dozens of individual health policies.</div>
+    <div class="prod-tags">
+      <span class="tag" style="background:#FEF3C7;color:#92400E">Small Business</span>
+      <span class="tag" style="background:#DBEAFE;color:#1E40AF">Group Health</span>
+      <span class="tag" style="background:#DCFCE7;color:#14532D">QSEHRA / ICHRA</span>
+      <span class="tag" style="background:#F3E8FF;color:#6B21A8">Employer Benefits</span>
+    </div>
+  </div>
+
+  <div class="section-card">
+    <div class="section-title">🎯 Why Group Benefits?</div>
+    <ul class="items">
+      <li class="item"><div class="dot"></div>Large premium = large commission. A group plan for 10 employees can pay $3,000–$8,000+ annually in commissions vs. $500–$1,500 for the same number of individual policies.</li>
+      <li class="item"><div class="dot"></div>Renewals are sticky — group cases tend to stay for years. Once you're embedded with a business, you become their trusted advisor.</li>
+      <li class="item"><div class="dot"></div>Every business owner you know is a potential group case — and every group case is a warm intro to every employee as an individual client.</li>
+      <li class="item"><div class="dot"></div>Small businesses (2–50 employees) are underserved — most don't know all their options beyond traditional group plans.</li>
+    </ul>
+  </div>
+
+  <div class="section-card">
+    <div class="section-title">🗺️ The Group Sales Process</div>
+    <div class="step-flow">
+      <div class="step-row">
+        <div class="step-num">1</div>
+        <div class="step-content"><strong>Prospect & Connect</strong>Warm leads, Chamber of Commerce, BNI referrals, LinkedIn. Start with business owners you already know.</div>
+      </div>
+      <div class="step-row">
+        <div class="step-num">2</div>
+        <div class="step-content"><strong>Group Discovery Call</strong>Ask the right questions — size, employees, budget, current coverage, timeline. See the Discovery & Scripts tab.</div>
+      </div>
+      <div class="step-row">
+        <div class="step-num">3</div>
+        <div class="step-content"><strong>Get the Census</strong>You need a census (list of employees with names, DOBs, zip codes, dependents) to generate accurate group quotes.</div>
+      </div>
+      <div class="step-row">
+        <div class="step-num">4</div>
+        <div class="step-content"><strong>Quote & Present</strong>Present 2–3 options at different price points. Use the A la carte approach — don't make them choose between nothing and full traditional group.</div>
+      </div>
+      <div class="step-row">
+        <div class="step-num">5</div>
+        <div class="step-content"><strong>Enroll & Implement</strong>Walk the employer through enrollment. Offer to hold an employee meeting to explain benefits — this is where you become the go-to broker for every employee as an individual.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-card">
+    <div class="section-title">📋 What You Need to Quote Group</div>
+    <ul class="items">
+      <li class="item"><div class="dot"></div><strong>Employee census</strong> — Name, date of birth, zip code, tobacco status, dependents (for each employee enrolling)</li>
+      <li class="item"><div class="dot"></div><strong>Employer contribution amount</strong> — How much the employer pays per employee per month (or %)</li>
+      <li class="item"><div class="dot"></div><strong>Desired effective date</strong> — Most carriers need 30–60 days lead time</li>
+      <li class="item"><div class="dot"></div><strong>State(s)</strong> — All states where employees are located</li>
+      <li class="item"><div class="dot"></div><strong>Participation requirement</strong> — Most carriers require 70–75% of eligible employees to enroll</li>
+    </ul>
+    <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">
+      <a href="https://www.chcagents.com/_files/ugd/5e7136_63bdb86e542640eb96e05c103f3ea451.xlsx?dn=CHC%20Census.xlsx" target="_blank" style="display:inline-flex;align-items:center;gap:6px;background:#107C10;color:white;padding:9px 18px;border-radius:9px;font-size:12px;font-weight:700;text-decoration:none">⬇️ CHC Census Template</a>
+      <a href="group_census_template.xlsx" download style="display:inline-flex;align-items:center;gap:6px;background:#1E3A5F;color:white;padding:9px 18px;border-radius:9px;font-size:12px;font-weight:700;text-decoration:none">⬇️ Faith Insurance Census Template</a>
+    </div>
+  </div>
+</div>
+
+<!-- ── PANEL 1: PRODUCTS ──────────────────────────────────────────── -->
+<div class="product-panel" id="panel1">
+  <div class="prod-header">
+    <div class="prod-icon">📦</div>
+    <div class="prod-name">Group Benefits Products</div>
+    <div class="prod-tagline">There's a solution for every budget — from a full traditional group plan to a $53/month fixed benefit starter plan. Know all the options so you can meet the employer where they are.</div>
+  </div>
+
+  <div class="section-card">
+    <div class="section-title">📊 Product Overview</div>
+    <table style="width:100%;border-collapse:collapse;font-size:13px">
+      <thead>
+        <tr style="background:#F8FAFC">
+          <th style="text-align:left;padding:8px 10px;border-bottom:2px solid #E2E8F0;color:#1E3A5F">Product</th>
+          <th style="text-align:left;padding:8px 10px;border-bottom:2px solid #E2E8F0;color:#1E3A5F">Min Employees</th>
+          <th style="text-align:left;padding:8px 10px;border-bottom:2px solid #E2E8F0;color:#1E3A5F">Employer Contribution</th>
+          <th style="text-align:left;padding:8px 10px;border-bottom:2px solid #E2E8F0;color:#1E3A5F">Best For</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td style="padding:8px 10px;border-bottom:1px solid #F1F5F9;font-weight:700">Traditional Group</td><td style="padding:8px 10px;border-bottom:1px solid #F1F5F9">2+</td><td style="padding:8px 10px;border-bottom:1px solid #F1F5F9">Typically 50%+ of employee premium</td><td style="padding:8px 10px;border-bottom:1px solid #F1F5F9">Established businesses, higher budget</td></tr>
+        <tr style="background:#F8FAFC"><td style="padding:8px 10px;border-bottom:1px solid #F1F5F9;font-weight:700">ICHRA</td><td style="padding:8px 10px;border-bottom:1px solid #F1F5F9">1+</td><td style="padding:8px 10px;border-bottom:1px solid #F1F5F9">Employer sets fixed $$$ amount</td><td style="padding:8px 10px;border-bottom:1px solid #F1F5F9">Remote teams, flexible budgets, any size</td></tr>
+        <tr><td style="padding:8px 10px;border-bottom:1px solid #F1F5F9;font-weight:700">QSEHRA</td><td style="padding:8px 10px;border-bottom:1px solid #F1F5F9">1–49</td><td style="padding:8px 10px;border-bottom:1px solid #F1F5F9">Employer sets fixed $$$ amount</td><td style="padding:8px 10px;border-bottom:1px solid #F1F5F9">Small businesses under 50 employees</td></tr>
+        <tr style="background:#F8FAFC"><td style="padding:8px 10px;border-bottom:1px solid #F1F5F9;font-weight:700">Fixed Benefit (Group)</td><td style="padding:8px 10px;border-bottom:1px solid #F1F5F9">2+</td><td style="padding:8px 10px;border-bottom:1px solid #F1F5F9">As low as $53/employee/month</td><td style="padding:8px 10px;border-bottom:1px solid #F1F5F9">Tight-budget employers, starter coverage</td></tr>
+        <tr><td style="padding:8px 10px;font-weight:700">Dental / Vision (Group)</td><td style="padding:8px 10px">2+</td><td style="padding:8px 10px">Varies — often 50–100%</td><td style="padding:8px 10px">Add-on to any group plan, high perceived value</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="section-card">
+    <div class="section-title">🏦 ICHRA — Individual Coverage HRA</div>
+    <div class="product-grid">
+      <div class="product-card">
+        <div class="product-card-title">How It Works</div>
+        <div class="product-card-sub">Employer → Employee → Individual Plan</div>
+        <ul>
+          <li>Employer sets a fixed dollar amount per employee per month (e.g., $300/mo)</li>
+          <li>Employees use that money to buy their own individual health plan</li>
+          <li>Reimbursement is tax-free for both employer and employee</li>
+          <li>No group plan to manage — employees choose their own coverage</li>
+        </ul>
+      </div>
+      <div class="product-card">
+        <div class="product-card-title">Why It's Great</div>
+        <ul>
+          <li>Works for any size business — even 1 employee</li>
+          <li>Employer controls the budget exactly</li>
+          <li>Employees keep their preferred doctor and plan</li>
+          <li>Remote teams in multiple states — no problem</li>
+          <li>No participation requirements</li>
+          <li>ACA premium tax credits can stack on top</li>
+        </ul>
+      </div>
+    </div>
+    <div class="note-block">
+      <div class="note-label">💡 ICHRA Pitch</div>
+      "With an ICHRA, you set the budget — $300 a month, $500 a month, whatever works for your business. Your employees take that money and pick their own plan. You're not choosing their doctor or their network — they are. And your contribution is 100% tax-deductible as a business expense. It's benefits without the headache of managing a group plan."
+    </div>
+  </div>
+
+  <div class="section-card">
+    <div class="section-title">🏦 QSEHRA — Qualified Small Employer HRA</div>
+    <div class="product-grid">
+      <div class="product-card">
+        <div class="product-card-title">Key Details</div>
+        <ul>
+          <li>For businesses with fewer than 50 FTE employees</li>
+          <li>Employer cannot offer a traditional group plan alongside QSEHRA</li>
+          <li>2025 limits: $6,350/year single, $12,800/year family</li>
+          <li>All eligible employees must receive the same allowance</li>
+          <li>Must have minimum essential coverage (individual plan) to use it</li>
+        </ul>
+      </div>
+      <div class="product-card">
+        <div class="product-card-title">vs. ICHRA</div>
+        <ul>
+          <li>QSEHRA: capped contribution amounts by IRS</li>
+          <li>ICHRA: no IRS contribution caps</li>
+          <li>QSEHRA: affects ACA subsidy dollar-for-dollar</li>
+          <li>ICHRA: employees choose — subsidy OR ICHRA, not both</li>
+          <li>QSEHRA: simpler for very small employers</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-card">
+    <div class="section-title">💛 Fixed Benefit Group Plans — The Starter Option</div>
+    <div class="alert alert-green">For employers who say "we can't afford group benefits" — this is your answer. As low as <strong>$53/employee/month</strong>. It's not comprehensive, but it shows employees you care — and it's a foot in the door.</div>
+    <ul class="items">
+      <li class="item"><div class="dot"></div>Pays fixed cash amounts for doctor visits, hospitalizations, surgeries — not a percentage of actual costs</li>
+      <li class="item"><div class="dot"></div>No network restrictions — employees can see any doctor</li>
+      <li class="item"><div class="dot"></div>Pairs well with a QSEHRA or ICHRA for layered coverage</li>
+      <li class="item"><div class="dot"></div>Emergency-only plan: great for seasonal workers, part-time employees, or tight-budget situations</li>
+      <li class="item"><div class="dot"></div>Carriers: Manhattan Life, NatGen Foundation, CoreHealth, UHOne</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ── PANEL 2: DISCOVERY & SCRIPTS ──────────────────────────────── -->
+<div class="product-panel" id="panel2">
+  <div class="prod-header">
+    <div class="prod-icon">📞</div>
+    <div class="prod-name">Discovery & Scripts</div>
+    <div class="prod-tagline">Group sales is a multi-call process. First call = discovery. Don't pitch on the first call — gather everything you need to come back with the right solution.</div>
+  </div>
+
+  <div class="section-card" style="border-left:4px solid #22C55E">
+    <div class="section-title">① Cold Call / Warm Lead Opening</div>
+    <div class="script-block">
+      <div class="script-label">🎤 Warm Lead (EZ-Group / Online Inquiry)</div>
+      <div class="script-text">"Hi <strong>[Name]</strong>, this is <strong>Faith</strong>, how ya doing? A while back you made a request for some small business health insurance information for <strong>[Company Name]</strong> — did you find what you were looking for yet?"</div>
+    </div>
+    <div class="script-block">
+      <div class="script-label">🎤 Cold Call Opener</div>
+      <div class="script-text">"Hi, is this <strong>[Owner's Name]</strong>? Great — my name is Faith with Faith Insurance Solutions. I specialize in helping small business owners find affordable group health coverage for their teams. I'm not going to take much of your time — I just have one quick question: Are you currently offering health benefits to your employees, or is that something you've been looking to put in place?"</div>
+    </div>
+    <div class="note-block">
+      <div class="note-label">🚪 Gatekeeper / Receptionist</div>
+      Say confidently: <strong>"Hey [their name], it's Faith — put me through to [owner's name] please!"</strong> If asked what it's regarding: <strong>"[Owner's name] requested employee health insurance information — I'm just getting that over to him."</strong>
+    </div>
+  </div>
+
+  <div class="section-card" style="border-left:4px solid #3B82F6">
+    <div class="section-title">② Group Discovery Questions — Get Through All of These</div>
+    <div class="alert alert-blue">Do NOT pitch until you've answered all these questions. The more information you have, the better your recommendation — and the harder it is for them to say no to something built specifically for their situation.</div>
+    <ul class="items">
+      <li class="item"><div class="dot"></div>How many full-time employees do you have?</li>
+      <li class="item"><div class="dot"></div>Are any employees part-time or 1099 contractors?</li>
+      <li class="item"><div class="dot"></div>Do you currently offer any health benefits? If so, which carrier and what are you paying?</li>
+      <li class="item"><div class="dot"></div>How much of the premium are you covering as the employer — dollar amount or percentage?</li>
+      <li class="item"><div class="dot"></div>Are employees asking for benefits? Is this a retention or hiring issue?</li>
+      <li class="item"><div class="dot"></div>What's your approximate budget per employee per month?</li>
+      <li class="item"><div class="dot"></div>Would you want to include dependents, or employees only?</li>
+      <li class="item"><div class="dot"></div>What state(s) are your employees located in?</li>
+      <li class="item"><div class="dot"></div>What's your target effective date?</li>
+      <li class="item"><div class="dot"></div>Are you open to alternatives to a traditional group plan — like an HRA where employees pick their own coverage?</li>
+    </ul>
+    <div class="note-block" style="margin-top:12px">
+      <div class="note-label">💡 Census Request</div>
+      At the end of discovery: "The next step is for me to put together accurate quotes for you. I'll need a simple spreadsheet with your employees' names, birthdays, zip codes, and whether they'd be including family members. Can you get that to me by [date] so I can have quotes ready for our next call?"
+    </div>
+  </div>
+
+  <div class="section-card" style="border-left:4px solid #8B5CF6">
+    <div class="section-title">③ The Americas Choice / EZ-Group Send</div>
+    <div class="script-block">
+      <div class="script-label">🎤 If They Already Have Coverage</div>
+      <div class="script-text">"Ok, great! I'll update my file — which carrier did you end up going with? ... Ok, normally they're quite pricey. There's actually a new option available designed specifically for small businesses that could save you a considerable amount. What's a good email for me to send it to so you can compare it to your current plan? <em>[Send Americas Choice email, verify they received it.]</em> When would be a good time to discuss this option in detail with you?"</div>
+    </div>
+    <div class="script-block">
+      <div class="script-label">🎤 If Still Looking</div>
+      <div class="script-text">"No problem — there's a new option available designed specifically for small businesses that's quite reasonable. What's a good email for me to send it to so you can take a look at the rates and coverage? <em>[Send Americas Choice email, verify they received it.]</em> When would be a good time to discuss this option in detail with you?"</div>
+    </div>
+    <div class="script-block">
+      <div class="script-label">🎤 Tight Budget</div>
+      <div class="script-text">"I understand. If you're looking to at least offer something to your employees, we can do an emergency-only plan — it's only <strong>$53/month per employee</strong>. It's a starting point that shows your team you care, without a huge overhead hit."</div>
+    </div>
+  </div>
+</div>
+
+<!-- ── PANEL 3: PRESENTATION & CLOSE ─────────────────────────────── -->
+<div class="product-panel" id="panel3">
+  <div class="prod-header">
+    <div class="prod-icon">💼</div>
+    <div class="prod-name">Group Presentation & Close</div>
+    <div class="prod-tagline">Present 2–3 options at different price points. Always include a low-cost option so budget is never a reason to do nothing. Let the comparison sell itself.</div>
+  </div>
+
+  <div class="section-card" style="border-left:4px solid #8B5CF6">
+    <div class="section-title">📊 Presenting Options — Structure</div>
+    <div class="script-block">
+      <div class="script-label">🎤 Open the Presentation</div>
+      <div class="script-text">"Based on your situation — <strong>[X]</strong> employees, budget of <strong>$[X]/employee</strong>, employees in <strong>[state(s)]</strong> — here's what I put together for you. I always like to show a couple of options so you can choose what fits best. Let me walk you through three levels."</div>
+    </div>
+    <div class="product-grid">
+      <div class="product-card">
+        <div class="product-card-title">💚 Option A — Starter</div>
+        <div class="product-card-sub">Budget-friendly, high perceived value</div>
+        <ul>
+          <li>Fixed benefit plan: ~$53/mo per employee</li>
+          <li>Emergency and accident coverage</li>
+          <li>No network restrictions</li>
+          <li>"Shows your team you care"</li>
+        </ul>
+      </div>
+      <div class="product-card">
+        <div class="product-card-title">💛 Option B — Mid</div>
+        <div class="product-card-sub">HRA + individual plan</div>
+        <ul>
+          <li>ICHRA or QSEHRA: employer sets $$/mo</li>
+          <li>Employees pick their own individual plan</li>
+          <li>Flexible, scalable, tax-advantaged</li>
+          <li>"The modern way to do group benefits"</li>
+        </ul>
+      </div>
+    </div>
+    <div class="product-card" style="background:#F8F9FF;border-radius:12px;padding:16px;border:2px solid #dde3f5;margin-bottom:12px">
+      <div class="product-card-title">💎 Option C — Full Group Plan</div>
+      <div class="product-card-sub">Traditional group health insurance</div>
+      <ul style="list-style:none;display:flex;flex-direction:column;gap:5px">
+        <li style="font-size:12px;color:#333;display:flex;gap:6px"><span style="color:#1E3A5F;font-weight:700">•</span> Full major medical for all enrolled employees</li>
+        <li style="font-size:12px;color:#333;display:flex;gap:6px"><span style="color:#1E3A5F;font-weight:700">•</span> Employer pays 50%+ of employee premium</li>
+        <li style="font-size:12px;color:#333;display:flex;gap:6px"><span style="color:#1E3A5F;font-weight:700">•</span> Most comprehensive coverage option</li>
+        <li style="font-size:12px;color:#333;display:flex;gap:6px"><span style="color:#1E3A5F;font-weight:700">•</span> Highest cost — best for retention-focused employers</li>
+      </ul>
+    </div>
+    <div class="note-block">
+      <div class="note-label">💡 Presentation Tip</div>
+      Always present Option A first. It anchors the conversation at a low price point and removes the "I can't afford it" objection before it comes up. Then move to B and C — each feels like a reasonable step up from the last.
+    </div>
+  </div>
+
+  <div class="section-card" style="border-left:4px solid #EF4444">
+    <div class="section-title">✅ Closing the Group Case</div>
+    <div class="script-block">
+      <div class="script-label">🎤 Primary Close</div>
+      <div class="script-text">"Based on everything we've talked about, Option <strong>[B/C]</strong> looks like the best fit for your business and your budget. The next step is getting the census over to me — I can have everything ready to go within a week after I receive it. <strong>Can I send you the census template right now while we're on the phone?</strong>"</div>
+    </div>
+    <div class="script-block">
+      <div class="script-label">🎤 Timeline Close</div>
+      <div class="script-text">"Most carriers need 30–60 days lead time before the effective date. If your goal is to have coverage in place by <strong>[month]</strong>, we'd need to get the application submitted by <strong>[date]</strong>. Can we lock in the census collection this week so we're on track?"</div>
+    </div>
+    <div class="script-block">
+      <div class="script-label">🎤 Employee Meeting Offer</div>
+      <div class="script-text">"One more thing — once we get the plan in place, I like to do a short 20-minute meeting with your employees to explain the benefits and answer their questions. It takes a lot off your plate, and it makes sure everyone understands and actually uses what you're paying for. Would that be helpful?"</div>
+    </div>
+    <div class="note-block">
+      <div class="note-label">💡 The Employee Meeting Opportunity</div>
+      The employee meeting is where you become the personal insurance agent for every employee in the company. It's the highest-ROI 20 minutes in group sales. Always offer it.
+    </div>
+  </div>
+
+  <div class="section-card">
+    <div class="section-title">📋 Group Pitch — Value Statement</div>
+    <div class="script-block">
+      <div class="script-label">🎤 Use When They're On the Fence</div>
+      <div class="script-text">"Here's the thing — offering health benefits doesn't have to break the bank. There are a lot of options between doing nothing and a full traditional group plan. We can look at everything from a traditional group health plan to a QSEHRA or ICHRA — which gives your employees flexibility to choose their own coverage while you contribute a fixed amount as the employer. My job is to find what fits your budget and actually gets your employees covered. Want me to put together a comparison?"</div>
+    </div>
+  </div>
+</div>
+
+<!-- ── PANEL 4: OBJECTIONS ────────────────────────────────────────── -->
+<div class="product-panel" id="panel4">
+  <div class="prod-header">
+    <div class="prod-icon">🛡️</div>
+    <div class="prod-name">Group Benefits Objections</div>
+    <div class="prod-tagline">Most group objections come down to three things: cost, time, and complexity. You have an answer for all three.</div>
+  </div>
+
+  <div class="alert alert-blue" style="margin-bottom:12px">💡 Formula: <strong>Acknowledge → Clarify → Reframe → Ask</strong></div>
+
+  <div class="obj-card" style="margin-top:0">
+    <div class="obj-header" onclick="toggleObj(this)" style="border-radius:10px 10px 0 0">"We're too small to offer group benefits." <span class="obj-arrow">▼</span></div>
+    <div class="obj-body">
+      <div class="script-block">
+        <div class="script-label">🎤 Rebuttal</div>
+        <div class="script-text">"Actually, that's exactly who I work with most. You only need 2 employees to qualify for a group plan with most carriers — and there are options like an ICHRA or QSEHRA that work even if you have just one employee. Small doesn't mean you're out of options. Let me show you what's available for your size."</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="obj-card">
+    <div class="obj-header" onclick="toggleObj(this)">"We can't afford group benefits right now." <span class="obj-arrow">▼</span></div>
+    <div class="obj-body">
+      <div class="script-block">
+        <div class="script-label">🎤 Rebuttal</div>
+        <div class="script-text">"I hear you — and that's exactly why I want to show you more than just traditional group plans. With an ICHRA, you set the budget — you decide exactly how much you contribute per employee per month, and they use that money to buy their own individual coverage. You're not locked into a one-size-fits-all plan. We also have a fixed benefit option starting at $53 per employee per month — it's not comprehensive, but it's a real benefit that shows your team you care. Can I walk you through how that works?"</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="obj-card">
+    <div class="obj-header" onclick="toggleObj(this)">"It's too complicated / too much admin work." <span class="obj-arrow">▼</span></div>
+    <div class="obj-body">
+      <div class="script-block">
+        <div class="script-label">🎤 Rebuttal</div>
+        <div class="script-text">"That's a really common concern — and honestly, it used to be true for traditional group plans. But the HRA options I'm talking about — ICHRA and QSEHRA — are specifically designed to be low-admin. You set the dollar amount, employees pick their own plan, the reimbursements are automated. There's no carrier to manage, no network to navigate, no open enrollment headaches on your end. I handle all of that. Your job is just to decide how much you want to contribute."</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="obj-card">
+    <div class="obj-header" onclick="toggleObj(this)">"My employees are 1099 — I don't think I can cover them." <span class="obj-arrow">▼</span></div>
+    <div class="obj-body">
+      <div class="script-block">
+        <div class="script-label">🎤 Rebuttal</div>
+        <div class="script-text">"You're right that 1099 contractors typically can't be enrolled in a group plan as employees — they're technically self-employed. But there are a couple of angles here. First, if you have any W-2 employees in addition to your contractors, we can build a plan just for the W-2 employees. Second, for your 1099 folks, I can help them find individual coverage — I work with individuals too. So your whole team gets covered, it just happens through two different channels. Would that work?"</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="obj-card">
+    <div class="obj-header" onclick="toggleObj(this)">"I need to check with my accountant / HR person first." <span class="obj-arrow">▼</span></div>
+    <div class="obj-body">
+      <div class="script-block">
+        <div class="script-label">🎤 Rebuttal</div>
+        <div class="script-text">"Absolutely — and your accountant will love this, because employer contributions to an ICHRA or QSEHRA are 100% tax-deductible as a business expense. I actually have a one-page summary I can send you that your accountant can review — it explains the tax treatment clearly so there are no surprises. Can I send that to your email right now? And is there a day this week or next when the three of us could connect for 20 minutes?"</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="obj-card">
+    <div class="obj-header" onclick="toggleObj(this)">"My employees already have coverage on the Marketplace." <span class="obj-arrow">▼</span></div>
+    <div class="obj-body">
+      <div class="script-block">
+        <div class="script-label">🎤 Rebuttal</div>
+        <div class="script-text">"That's actually fine — and with an ICHRA, it works even better. Your employees can keep their Marketplace coverage and use your ICHRA contribution to help pay their premiums. So instead of them paying $300/month out of pocket for their plan, you contribute $200/month and they only pay $100. It turns your benefit into a direct raise without having to change anyone's coverage. The only thing to know is that while they're receiving an ICHRA, they won't be able to also receive an ACA subsidy — so we'd want to make sure your contribution is worth more than their subsidy."</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="obj-card">
+    <div class="obj-header" onclick="toggleObj(this)">"I already tried group insurance and it was too expensive." <span class="obj-arrow">▼</span></div>
+    <div class="obj-body">
+      <div class="script-block">
+        <div class="script-label">🎤 Rebuttal</div>
+        <div class="script-text">"I completely understand — traditional group insurance can be really expensive, especially for small businesses. But the market has changed a lot in the past few years. The HRA options that exist now didn't exist before 2020 — ICHRA in particular was a game changer. You set the budget, employees choose their own plans, and your cost is exactly what you decide it is. No more being at the mercy of carrier rate increases. Can I show you what it would look like for your team?"</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── PANEL 5: COMPASS / CHC ─────────────────────────────────────── -->
+<div class="product-panel" id="panel5">
+  <div class="prod-header">
+    <div class="prod-icon">🧭</div>
+    <div class="prod-name">Compass Health Consultants (CHC)</div>
+    <div class="prod-tagline">Our FMO/GA partner for group cases. CHC handles quoting across multiple group carriers — follow these 4 steps to submit a case and get quotes back.</div>
+    <div class="prod-tags">
+      <span class="tag" style="background:#E0F2FE;color:#0C4A6E">FMO Partner</span>
+      <span class="tag" style="background:#DCFCE7;color:#14532D">Group Quoting</span>
+      <span class="tag" style="background:#FEF3C7;color:#92400E">Monday.com</span>
+    </div>
+  </div>
+
+  <div class="alert alert-blue">⚠️ CHC group team <strong>cannot make plan recommendations</strong> — only licensed agents can do that. CHC provides the quotes; you present and recommend.</div>
+
+  <!-- 4 STEPS -->
+  <div class="section-card">
+    <div class="section-title">📋 4 Steps to Get a Group Quote Through CHC</div>
+    <div class="step-flow">
+      <div class="step-row">
+        <div class="step-num">1</div>
+        <div class="step-content">
+          <strong>Get Access to Monday.com</strong>
+          Contact CHC to set up your Monday.com access — you'll need it to submit quote requests.
+          <div style="margin-top:8px">
+            <a href="mailto:groupquotes@chcquotes.com?subject=Group%20Sales%20Support" style="display:inline-flex;align-items:center;gap:6px;background:#1E3A5F;color:white;padding:8px 16px;border-radius:8px;font-size:12px;font-weight:700;text-decoration:none">
+              ✉️ Email CHC: groupquotes@chcquotes.com →
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="step-row">
+        <div class="step-num">2</div>
+        <div class="step-content">
+          <strong>Gather the Group Census</strong>
+          Collect the census from the employer — employee names, dates of birth, zip codes, tobacco status, and coverage tiers. Use CHC's official census form or Faith Insurance's template below.
+          <div style="margin-top:10px;display:flex;gap:10px;flex-wrap:wrap">
+            <a href="https://www.chcagents.com/_files/ugd/5e7136_63bdb86e542640eb96e05c103f3ea451.xlsx?dn=CHC%20Census.xlsx" target="_blank" style="display:inline-flex;align-items:center;gap:6px;background:#107C10;color:white;padding:8px 16px;border-radius:8px;font-size:12px;font-weight:700;text-decoration:none">
+              ⬇️ Download CHC Census Template →
+            </a>
+            <a href="group_census_template.xlsx" download style="display:inline-flex;align-items:center;gap:6px;background:#1E3A5F;color:white;padding:8px 16px;border-radius:8px;font-size:12px;font-weight:700;text-decoration:none">
+              ⬇️ Download Faith Insurance Census Template →
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="step-row">
+        <div class="step-num">3</div>
+        <div class="step-content">
+          <strong>Request a Quote in Monday.com</strong>
+          Submit the census and group details using the CHC Monday.com quote request form.
+          <div style="margin-top:8px;display:flex;gap:10px;flex-wrap:wrap">
+            <a href="https://forms.monday.com/forms/a7c3565f61ca025b2a950682bc2803ef?r=use1" target="_blank" style="display:inline-flex;align-items:center;gap:6px;background:#6E49CB;color:white;padding:8px 16px;border-radius:8px;font-size:12px;font-weight:700;text-decoration:none">
+              📋 CHC Quote Request Form (Monday.com) →
+            </a>
+            <a href="https://forms.monday.com/forms/9c1dd451dfc7671f7fddbc0cfd60a877?r=use1" target="_blank" style="display:inline-flex;align-items:center;gap:6px;background:#0C4A6E;color:white;padding:8px 16px;border-radius:8px;font-size:12px;font-weight:700;text-decoration:none">
+              📋 Faith Insurance Monday Board →
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="step-row">
+        <div class="step-num">4</div>
+        <div class="step-content">
+          <strong>Review & Present</strong>
+          Once CHC sends back the quotes, review them with Faith before presenting to the employer. CHC can help guide you through the enrollment process — but <strong>you</strong> make the plan recommendation.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GROUP CARRIERS -->
+  <div class="section-card">
+    <div class="section-title">🏢 CHC Group Carriers</div>
+    <div class="alert alert-blue">CHC quotes across multiple group carriers. Full carrier list available at <a href="https://www.chcagents.com/group" target="_blank" style="color:#1E3A5F;font-weight:700">chcagents.com/group ↗</a>. Additional carriers coming — check with Faith for the full lineup.</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px;margin-top:4px">
+      <div style="background:#F8F9FF;border-radius:8px;padding:10px 14px;border:1px solid #dde3f5;font-size:12px;font-weight:700;color:#1E3A5F">Manhattan Life</div>
+      <div style="background:#F8F9FF;border-radius:8px;padding:10px 14px;border:1px solid #dde3f5;font-size:12px;font-weight:700;color:#1E3A5F">NatGen Foundation</div>
+      <div style="background:#F8F9FF;border-radius:8px;padding:10px 14px;border:1px solid #dde3f5;font-size:12px;font-weight:700;color:#1E3A5F">CoreHealth</div>
+      <div style="background:#F8F9FF;border-radius:8px;padding:10px 14px;border:1px solid #dde3f5;font-size:12px;font-weight:700;color:#1E3A5F">UHOne</div>
+      <div style="background:#F8F9FF;border-radius:8px;padding:10px 14px;border:1px solid #dde3f5;font-size:12px;color:#888;font-style:italic">+ More via CHC</div>
+    </div>
+  </div>
+
+  <!-- CONTACT -->
+  <div class="section-card">
+    <div class="section-title">📞 CHC Contact & Resources</div>
+    <div style="font-size:13px;color:#555;line-height:2">
+      ✉️ <strong>Group quotes:</strong> <a href="mailto:groupquotes@chcquotes.com" style="color:#4361ee">groupquotes@chcquotes.com</a><br>
+      🌐 <strong>Agent site:</strong> <a href="https://www.chcagents.com/group" target="_blank" style="color:#4361ee">chcagents.com/group ↗</a><br>
+      📋 <strong>Quote request:</strong> <a href="https://forms.monday.com/forms/a7c3565f61ca025b2a950682bc2803ef?r=use1" target="_blank" style="color:#4361ee">Monday.com form ↗</a>
+    </div>
+  </div>
+</div>
+
+<!-- ── PANEL 6: INTERNAL TEAM ─────────────────────────────────────── -->
+
+<div class="product-panel" id="panel5">
+  <div class="prod-header">
+    <div class="prod-icon">🏠</div>
+    <div class="prod-name">Faith Insurance — Internal Team</div>
+    <div class="prod-tagline">Group benefits commissions, team workflow, lead assignment, and internal processes. Internal use only — not for 1099 agents.</div>
+    <div class="prod-tags">
+      <span class="tag" style="background:#FEF9C3;color:#713F12">Internal Only</span>
+      <span class="tag" style="background:#FEE2E2;color:#991B1B">Confidential</span>
+    </div>
+  </div>
+
+  <div id="pin-lock-gr" style="background:#fff;border:2px solid #F6C90E;border-radius:14px;padding:36px;text-align:center;max-width:380px;margin:32px auto">
+    <div style="font-size:2rem;margin-bottom:8px">🔒</div>
+    <div style="font-weight:700;font-size:16px;margin-bottom:6px;color:#1E3A5F">Internal Team Access</div>
+    <div style="font-size:13px;color:#666;margin-bottom:20px">Enter your 4-digit PIN to continue</div>
+    <input id="pin-input-gr" type="password" inputmode="numeric" maxlength="4" placeholder="••••"
+      style="width:120px;text-align:center;font-size:24px;letter-spacing:8px;border:2px solid #ddd;border-radius:10px;padding:10px;outline:none"
+      onkeydown="if(event.key==='Enter')checkPinGr()">
+    <br><br>
+    <button onclick="checkPinGr()" style="background:#1E3A5F;color:white;border:none;border-radius:10px;padding:10px 28px;font-size:14px;font-weight:700;cursor:pointer">Unlock →</button>
+    <div id="pin-error-gr" style="color:#DC2626;font-size:12px;margin-top:10px;display:none">Incorrect PIN. Try again.</div>
+  </div>
+
+  <div id="internal-content-gr" style="display:none">
+
+    <div class="section-card">
+      <div class="section-title">💰 Group Benefits Commission Structure</div>
+      <div class="alert alert-blue">Update with your actual commission rates, overrides, and renewal schedules.</div>
+      <table style="width:100%;border-collapse:collapse;font-size:13px">
+        <thead>
+          <tr style="background:#F8FAFC">
+            <th style="text-align:left;padding:8px 10px;border-bottom:2px solid #E2E8F0;color:#1E3A5F">Product</th>
+            <th style="text-align:left;padding:8px 10px;border-bottom:2px solid #E2E8F0;color:#1E3A5F">First Year Commission</th>
+            <th style="text-align:left;padding:8px 10px;border-bottom:2px solid #E2E8F0;color:#1E3A5F">Renewal Commission</th>
+            <th style="text-align:left;padding:8px 10px;border-bottom:2px solid #E2E8F0;color:#1E3A5F">Notes</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td style="padding:8px 10px;border-bottom:1px solid #F1F5F9">Traditional Group Health</td><td style="padding:8px 10px;border-bottom:1px solid #F1F5F9">[Add rate]</td><td style="padding:8px 10px;border-bottom:1px solid #F1F5F9">[Add rate]</td><td style="padding:8px 10px;border-bottom:1px solid #F1F5F9">[Add notes]</td></tr>
+          <tr style="background:#F8FAFC"><td style="padding:8px 10px;border-bottom:1px solid #F1F5F9">ICHRA / QSEHRA</td><td style="padding:8px 10px;border-bottom:1px solid #F1F5F9">[Add rate]</td><td style="padding:8px 10px;border-bottom:1px solid #F1F5F9">[Add rate]</td><td style="padding:8px 10px;border-bottom:1px solid #F1F5F9">[Add notes]</td></tr>
+          <tr><td style="padding:8px 10px;border-bottom:1px solid #F1F5F9">Fixed Benefit Group</td><td style="padding:8px 10px;border-bottom:1px solid #F1F5F9">[Add rate]</td><td style="padding:8px 10px;border-bottom:1px solid #F1F5F9">[Add rate]</td><td style="padding:8px 10px;border-bottom:1px solid #F1F5F9">[Add notes]</td></tr>
+          <tr style="background:#F8FAFC"><td style="padding:8px 10px">Group Dental / Vision</td><td style="padding:8px 10px">[Add rate]</td><td style="padding:8px 10px">[Add rate]</td><td style="padding:8px 10px">[Add notes]</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="section-card">
+      <div class="section-title">📋 Group Lead Assignment & Workflow</div>
+      <div class="alert alert-blue">Update this section with how group leads are distributed and worked within the team.</div>
+      <ul class="items">
+        <li class="item"><div class="dot"></div><strong>Lead sources:</strong> [EZ-Group VIP leads, referrals, Chamber, BNI — describe how group leads come in and who handles them]</li>
+        <li class="item"><div class="dot"></div><strong>Lead assignment:</strong> [First come first served? Assigned by Faith? Territory-based?]</li>
+        <li class="item"><div class="dot"></div><strong>Response time:</strong> [How quickly must group leads be contacted? EZ-Group warm leads should be called within X hours]</li>
+        <li class="item"><div class="dot"></div><strong>Pipeline management:</strong> [How are group cases tracked? At what stage does Faith get involved?]</li>
+        <li class="item"><div class="dot"></div><strong>Census process:</strong> [Who collects the census? Who submits the group application?]</li>
+        <li class="item"><div class="dot"></div><strong>Employee meetings:</strong> [Are agents expected to run employee enrollment meetings? Any support provided?]</li>
+        <li class="item"><div class="dot"></div><strong>Renewals:</strong> [How are group renewals handled? Who reaches out and when?]</li>
+      </ul>
+    </div>
+
+    <div class="section-card">
+      <div class="section-title">💸 Chargeback & Compliance Rules</div>
+      <ul class="items">
+        <li class="item"><div class="dot"></div><strong>Group chargebacks:</strong> [Add your policy — what happens if a group cancels in the first year?]</li>
+        <li class="item"><div class="dot"></div><strong>Non-compete:</strong> [Any restrictions on agents working group cases outside the team?]</li>
+        <li class="item"><div class="dot"></div><strong>CRM logging:</strong> All group prospects and cases must be logged in Atlas CRM. Note company name, number of employees, product discussed, and next action.</li>
+        <li class="item"><div class="dot"></div><strong>Compliance:</strong> [Any carrier-specific compliance requirements for group sales?]</li>
+      </ul>
+    </div>
+
+    <div class="section-card">
+      <div class="section-title">📞 Internal Contacts</div>
+      <div style="font-size:13px;color:#555;line-height:1.9">
+        <strong style="color:#1E3A5F">Faith Bratlie</strong><br>
+        📞 813-397-8750 &nbsp;·&nbsp; ✉️ faith@faithinsurancesolutions.com
+      </div>
+    </div>
+
+    <div style="text-align:right;margin-top:12px">
+      <button onclick="lockInternalGr()" style="background:#f1f5f9;border:1px solid #cbd5e1;border-radius:8px;padding:6px 16px;font-size:12px;color:#64748b;cursor:pointer">🔒 Lock</button>
+    </div>
+  </div>
+</div>
+
+</div><!-- end .main -->
+
+<div class="footer">Faith Insurance Solutions · Group Benefits · 813-397-8750</div>
+
+<script>
+const INTERNAL_PIN = '1234';
+
+function showProduct(n){
+  document.querySelectorAll('.product-panel').forEach((p,i)=>{ p.classList.toggle('visible',i===n); });
+  document.querySelectorAll('.prod-btn').forEach((b,i)=>{ b.classList.toggle('active',i===n); });
+}
+
+function checkPinGr(){
+  const val = document.getElementById('pin-input-gr').value;
+  if(val === INTERNAL_PIN){
+    document.getElementById('pin-lock-gr').style.display='none';
+    document.getElementById('internal-content-gr').style.display='block';
+    sessionStorage.setItem('faith-internal-unlocked','1');
+  } else {
+    document.getElementById('pin-error-gr').style.display='block';
+    document.getElementById('pin-input-gr').value='';
+    document.getElementById('pin-input-gr').focus();
+  }
+}
+
+function lockInternalGr(){
+  sessionStorage.removeItem('faith-internal-unlocked');
+  document.getElementById('pin-lock-gr').style.display='block';
+  document.getElementById('internal-content-gr').style.display='none';
+  document.getElementById('pin-input-gr').value='';
+  document.getElementById('pin-error-gr').style.display='none';
+}
+
+function toggleObj(header){
+  const body = header.nextElementSibling;
+  const arrow = header.querySelector('.obj-arrow');
+  const isOpen = body.classList.contains('open');
+  body.classList.toggle('open', !isOpen);
+  if(arrow) arrow.style.transform = isOpen ? '' : 'rotate(180deg)';
+}
+
+if(sessionStorage.getItem('faith-internal-unlocked')==='1'){
+  const lock=document.getElementById('pin-lock-gr');
+  const content=document.getElementById('internal-content-gr');
+  if(lock) lock.style.display='none';
+  if(content) content.style.display='block';
+}
+</script>
+</body>
+</html>

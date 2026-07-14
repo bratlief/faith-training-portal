@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Client Q&A — Faith Insurance Training</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#1E3A5F">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;background:#F0F4F8;color:#1a1a1a;min-height:100vh}
+.topbar{background:#1E3A5F;color:white;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.topbar-left{display:flex;align-items:center;gap:14px}
+.back-btn{color:white;text-decoration:none;font-size:13px;opacity:.8;white-space:nowrap;background:none;border:none;cursor:pointer;padding:0}
+.topbar-title{font-size:16px;font-weight:700}
+.main{max-width:860px;margin:0 auto;padding:24px 20px}
+.search-box{background:white;border-radius:14px;padding:20px 24px;margin-bottom:20px;box-shadow:0 2px 12px rgba(0,0,0,.07)}
+.search-box h2{font-size:18px;font-weight:800;color:#1E3A5F;margin-bottom:4px}
+.search-box p{font-size:13px;color:#666;margin-bottom:14px}
+.search-row{display:flex;gap:10px}
+.search-input{flex:1;padding:12px 16px;border:2px solid #E2E8F0;border-radius:10px;font-size:14px;outline:none;transition:border-color .2s;font-family:inherit}
+.search-input:focus{border-color:#1E3A5F}
+.filter-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.filter-btn{padding:6px 14px;border-radius:20px;border:2px solid #C8D5F8;background:#F0F4FF;font-size:12px;font-weight:700;cursor:pointer;color:#1E3A5F;transition:all .15s}
+.filter-btn.active{background:#1E3A5F;border-color:#1E3A5F;color:white}
+.results-count{font-size:12px;color:#888;margin-bottom:12px;padding-left:2px}
+.qa-card{background:white;border-radius:12px;margin-bottom:10px;box-shadow:0 1px 8px rgba(0,0,0,.06);overflow:hidden;border-left:4px solid #1E3A5F}
+.qa-card[data-cat="aca"]{border-left-color:#3B82F6}
+.qa-card[data-cat="medicare"]{border-left-color:#059669}
+.qa-card[data-cat="subsidy"]{border-left-color:#F59E0B}
+.qa-card[data-cat="enrollment"]{border-left-color:#8B5CF6}
+.qa-card[data-cat="general"]{border-left-color:#6B7280}
+.qa-question{padding:14px 18px;cursor:pointer;display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.qa-q-text{font-size:14px;font-weight:700;color:#1E3A5F;line-height:1.4;flex:1}
+.qa-toggle{font-size:18px;color:#C9973F;flex-shrink:0;transition:transform .2s;line-height:1}
+.qa-card.open .qa-toggle{transform:rotate(45deg)}
+.qa-answer{display:none;padding:0 18px 16px;font-size:13.5px;line-height:1.7;color:#334155;border-top:1px solid #F0F4F8}
+.qa-card.open .qa-answer{display:block}
+.qa-answer p{margin-bottom:8px}
+.qa-answer p:last-child{margin-bottom:0}
+.qa-meta{display:flex;align-items:center;gap:8px;margin-top:10px}
+.cat-badge{font-size:10px;padding:2px 8px;border-radius:10px;font-weight:700}
+.cat-aca{background:#DBEAFE;color:#1E3A8A}
+.cat-medicare{background:#D1FAE5;color:#065F46}
+.cat-subsidy{background:#FEF3C7;color:#92400E}
+.cat-enrollment{background:#EDE9FE;color:#5B21B6}
+.cat-general{background:#F3F4F6;color:#374151}
+.no-results{text-align:center;padding:40px 20px;color:#888;font-size:14px}
+.footer{text-align:center;padding:20px;font-size:11px;color:#aaa}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-left">
+    <button class="back-btn" onclick="location.href='index.html'">← Portal</button>
+    <span class="topbar-title">💬 Client Q&A</span>
+  </div>
+  <div style="display:flex;gap:8px">
+    <button onclick="location.href='resources.html'" style="padding:6px 14px;border-radius:20px;border:none;background:rgba(255,255,255,.2);color:white;font-size:12px;font-weight:700;cursor:pointer">🔗 Resources</button>
+  </div>
+</div>
+
+<div class="main">
+
+  <div class="search-box">
+    <h2>💬 Client Q&A Database</h2>
+    <p>Real questions from real clients with Faith's answers. Search by keyword or filter by topic.</p>
+    <div class="search-row">
+      <input class="search-input" id="searchInput" type="text" placeholder="Search questions or answers..." oninput="filterQA()">
+    </div>
+    <div class="filter-row">
+      <button class="filter-btn active" onclick="setFilter('all',this)">All</button>
+      <button class="filter-btn" onclick="setFilter('aca',this)">ACA / Marketplace</button>
+      <button class="filter-btn" onclick="setFilter('medicare',this)">Medicare</button>
+      <button class="filter-btn" onclick="setFilter('subsidy',this)">Subsidies & Tax</button>
+      <button class="filter-btn" onclick="setFilter('enrollment',this)">Enrollment</button>
+      <button class="filter-btn" onclick="setFilter('general',this)">General</button>
+    </div>
+  </div>
+
+  <div class="results-count" id="resultsCount"></div>
+
+  <div id="qaList">
+
+    <!-- Q1 -->
+    <div class="qa-card" data-cat="medicare" data-tags="ssdi disability medicare eligibility 24 month waiting period">
+      <div class="qa-question" onclick="toggleQA(this)">
+        <div class="qa-q-text">If my disability benefits start in February 2025, when will I be eligible for Medicare?</div>
+        <div class="qa-toggle">+</div>
+      </div>
+      <div class="qa-answer">
+        <p>Yes — if your letter says you are <strong>"entitled to monthly disability benefits beginning February 2025,"</strong> then your Medicare eligibility begins <strong>February 2027</strong> — exactly 24 months after your first disability payment.</p>
+        <p>The 24-month waiting period starts from the first month you're entitled to SSDI benefits, not the date you applied or were approved.</p>
+        <div class="qa-meta"><span class="cat-badge cat-medicare">Medicare</span></div>
+      </div>
+    </div>
+
+
+    <!-- Q3 -->
+    <div class="qa-card" data-cat="subsidy" data-tags="reconciliation premium tax credit aptc 1095a irs taxes subsidy">
+      <div class="qa-question" onclick="toggleQA(this)">
+        <div class="qa-q-text">Do I pay the APTC reconciliation amount directly to the IRS along with my regular taxes? Should I make estimated tax payments?</div>
+        <div class="qa-toggle">+</div>
+      </div>
+      <div class="qa-answer">
+        <p>Yes — the reconciliation amount is paid directly to the IRS, combined with whatever other taxes you owe. You do not pay it to a separate agency.</p>
+        <p>When you file your taxes, you'll submit your <strong>1095-A form</strong> (which you'll receive from the Marketplace). The IRS reconciles the amount of subsidy you received versus what you were eligible for, and the difference either increases what you owe or gives you a credit.</p>
+        <p>As for estimated tax payments — if you know you received more subsidy than you're entitled to, making estimated quarterly payments to the IRS throughout the year can help you avoid a large bill at tax time. However, there's no separate penalty just for the reconciliation amount itself — it's just added to your regular tax balance.</p>
+        <div class="qa-meta"><span class="cat-badge cat-subsidy">Subsidies & Tax</span></div>
+      </div>
+    </div>
+
+    <!-- Q4 -->
+    <div class="qa-card" data-cat="subsidy" data-tags="subsidy overpayment penalty aptc leave as is reconciliation">
+      <div class="qa-question" onclick="toggleQA(this)">
+        <div class="qa-q-text">If I leave my subsidy as-is instead of updating my application, will I get in trouble or pay a penalty?</div>
+        <div class="qa-toggle">+</div>
+      </div>
+      <div class="qa-answer">
+        <p>You won't get in trouble, and you won't pay any <strong>extra penalties</strong> for leaving it as-is. The only consequence is that you'll owe back the portion of the subsidy you weren't eligible for when you file your taxes at the end of the year.</p>
+        <p>The IRS reconciles this annually through your 1095-A — it's just added to your tax balance, not treated as a separate offense or penalized beyond the standard tax interest if you underpay.</p>
+        <div class="qa-meta"><span class="cat-badge cat-subsidy">Subsidies & Tax</span></div>
+      </div>
+    </div>
+
+    <!-- Q5 -->
+    <div class="qa-card" data-cat="enrollment" data-tags="policy renewal end of year expire spouse coverage non-marketplace">
+      <div class="qa-question" onclick="toggleQA(this)">
+        <div class="qa-q-text">Will my ACA policy expire at end of year? Should I go without insurance until Medicare starts?</div>
+        <div class="qa-toggle">+</div>
+      </div>
+      <div class="qa-answer">
+        <p>Your ACA policy will typically <strong>auto-renew</strong> at the end of the year — it won't just expire and leave you uninsured. So going without coverage between year-end and your Medicare start date is generally not necessary.</p>
+        <p>Also, if you have a spouse on the policy, we'll need to update her coverage too. If you're no longer receiving a subsidy, your wife may actually be a good candidate for a <strong>non-Marketplace (off-exchange) plan</strong>, which can sometimes offer better pricing when a subsidy isn't involved — especially if she's relatively healthy.</p>
+        <p>Let's review both situations before the renewal period to make sure you're both covered in the most cost-effective way.</p>
+        <div class="qa-meta"><span class="cat-badge cat-enrollment">Enrollment</span><span class="cat-badge cat-aca" style="margin-left:6px">ACA</span></div>
+      </div>
+    </div>
+
+  </div>
+
+    <!-- Q6: U65 on Medicare via disability -->
+    <div class="qa-card" data-cat="medicare" data-tags="under 65 disability medicare advantage medigap supplement t65 guaranteed issue">
+      <div class="qa-question" onclick="toggleQA(this)">
+        <div class="qa-q-text">Can people under 65 on Medicare through disability only get Medicare Advantage until they turn 65?</div>
+        <div class="qa-toggle">+</div>
+      </div>
+      <div class="qa-answer">
+        <p>Mostly yes. Under-65 Medicare beneficiaries CAN enroll in Medicare Advantage. However, most Medigap/Supplement insurers are <strong>not required</strong> to sell them a plan until they turn 65 — so Medigap is typically unavailable or very limited for this group. A few states (NY, CT, MA, ME) mandate it, but most don't.</p>
+        <p>When they turn 65 they receive a <strong>Guaranteed Issue right for Medigap</strong> — insurers must sell them a plan regardless of health conditions. That's the trigger to reach back out and move them from MA to Medigap if appropriate.</p>
+        <div class="qa-meta"><span class="cat-badge cat-medicare">Medicare</span></div>
+      </div>
+    </div>
+
+    <!-- Q7: Employer coverage over 65 -->
+    <div class="qa-card" data-cat="medicare" data-tags="employer coverage over 65 t65 part b sep medigap guaranteed issue mapd drug plan cobra">
+      <div class="qa-question" onclick="toggleQA(this)">
+        <div class="qa-q-text">What are the timeframes when someone over 65 loses employer coverage or retires?</div>
+        <div class="qa-toggle">+</div>
+      </div>
+      <div class="qa-answer">
+        <p>If still working at 65 with employer coverage, Medicare is secondary and they can delay Part B without penalty. When employment and coverage end, the timeline depends on whether they already enrolled in Part B:</p>
+        <p><strong>If already enrolled in Parts A & B:</strong></p>
+        <p>• <strong>63-day Guaranteed Issue window</strong> for Medigap<br>• <strong>63-day SEP</strong> for Medicare Advantage and Part D</p>
+        <p><strong>If they delayed Part B:</strong></p>
+        <p>• <strong>7 months</strong> from when the job AND employer coverage ended to enroll in Part B<br>• Once Part B starts: <strong>3 months</strong> to enroll in an MAPD or Part D drug plan<br>• <strong>6 months from their Part B effective date</strong> to pick a Medigap plan — this acts as a brand new Initial Enrollment Period with full Guaranteed Issue rights, just like when Medicare first starts</p>
+        <p><strong>⚠️ Important:</strong> COBRA does NOT count as creditable coverage for avoiding a Part B late enrollment penalty. They cannot use COBRA to extend this window.</p>
+        <div class="qa-meta"><span class="cat-badge cat-medicare">Medicare</span></div>
+      </div>
+    </div>
+
+    <!-- Q8: Medigap plan differences -->
+    <div class="qa-card" data-cat="medicare" data-tags="medigap supplement plan g plan n plan f comparison standardized aetna">
+      <div class="qa-question" onclick="toggleQA(this)">
+        <div class="qa-q-text">What are the important differences between Medigap plans?</div>
+        <div class="qa-toggle">+</div>
+      </div>
+      <div class="qa-answer">
+        <p>All Medigap plans are <strong>standardized by the federal government</strong> — every Plan G from any carrier covers the exact same benefits. The only difference between carriers is price, so always shop on price alone for the same plan letter.</p>
+        <p><strong>Plan G</strong> (most popular) — covers everything except the annual Part B deductible (~$240/yr). Best overall value for most clients.<br><strong>Plan N</strong> — lower monthly premium, but small copays for office visits ($20) and ER ($50). Good for healthy clients who rarely use care.<br><strong>Plan F</strong> — no longer available to anyone who turned 65 after January 1, 2020.</p>
+        <p>We write <strong>Aetna Plan G</strong>. Note: we do NOT write Aetna Silverscript drug plans — Medigap and drug plans are separate products.</p>
+        <p>Medigap requires a <strong>separate Part D drug plan (PDP)</strong>. Underwriting (health questions) applies outside of Guaranteed Issue periods.</p>
+        <div class="qa-meta"><span class="cat-badge cat-medicare">Medicare</span></div>
+      </div>
+    </div>
+
+    <!-- Q9: OTC cards on Medicare Advantage -->
+    <div class="qa-card" data-cat="medicare" data-tags="otc card over the counter medicare advantage food card dsnp dual eligible brochure">
+      <div class="qa-question" onclick="toggleQA(this)">
+        <div class="qa-q-text">How do OTC cards work on Medicare Advantage plans? Are food cards only for dual Medicare/Medicaid members?</div>
+        <div class="qa-toggle">+</div>
+      </div>
+      <div class="qa-answer">
+        <p>OTC allowances <strong>are listed in plan brochures</strong> (ANOC/EOC) and visible on SunFire when quoting. Amounts vary widely — typically $25–$200+ per quarter depending on the plan. They're loaded onto a prepaid card monthly or quarterly and cover items like vitamins, OTC medications, bandages, and personal care items.</p>
+        <p><strong>Food/grocery cards</strong> are primarily available on <strong>D-SNP plans</strong> (dual Medicare/Medicaid eligible members). Some standard MA plans offer a limited "healthy food" benefit, but the more generous food allowances are tied to D-SNP plans.</p>
+        <p>Always verify current OTC amounts on SunFire before quoting — they change annually at plan renewal.</p>
+        <div class="qa-meta"><span class="cat-badge cat-medicare">Medicare</span></div>
+      </div>
+    </div>
+
+    <!-- Q10: PDP shopping with Medigap -->
+    <div class="qa-card" data-cat="medicare" data-tags="pdp part d drug plan medigap supplement shopping compare formulary aep">
+      <div class="qa-question" onclick="toggleQA(this)">
+        <div class="qa-q-text">Are all Part D drug plans (PDP) the same? How do I shop for one to pair with a Medigap plan?</div>
+        <div class="qa-toggle">+</div>
+      </div>
+      <div class="qa-answer">
+        <p>PDPs are <strong>not all the same</strong> — they vary significantly in monthly premium, annual deductible (up to ~$590 in 2025, some $0), drug formulary tiers, and preferred pharmacy networks.</p>
+        <p>Cheapest premium doesn't mean cheapest overall. A $0/month plan with high drug costs can easily cost more than a $30/month plan with lower tier copays. Always run the client's <strong>actual drug list</strong> on SunFire or Medicare.gov Plan Finder to compare true out-of-pocket costs.</p>
+        <p>PDPs must be re-shopped <strong>every AEP (Oct 15–Dec 7)</strong> — formularies and pricing change annually, and a plan that was best last year may not be best this year. We use SunFire or MyHealthPlan to compare.</p>
+        <div class="qa-meta"><span class="cat-badge cat-medicare">Medicare</span></div>
+      </div>
+    </div>
+
+    <!-- Q11: Delaying Social Security but wanting Medicare -->
+    <div class="qa-card" data-cat="medicare" data-tags="delay social security ss medicare enrollment iep part b premium ssa">
+      <div class="qa-question" onclick="toggleQA(this)">
+        <div class="qa-q-text">What's the process for someone who delays Social Security but still wants Medicare at 65?</div>
+        <div class="qa-toggle">+</div>
+      </div>
+      <div class="qa-answer">
+        <p>Medicare and Social Security are completely separate programs — you can take one without the other.</p>
+        <p>If they're not collecting Social Security, Medicare enrollment is <strong>NOT automatic at 65</strong>. They must actively sign up during their <strong>Initial Enrollment Period (IEP)</strong>: the 7-month window starting 3 months before their birthday month through 3 months after.</p>
+        <p>They enroll through <strong>SSA.gov or by calling Social Security</strong> (1-800-772-1213) — even though they're not claiming benefits, Social Security still administers Medicare enrollment.</p>
+        <p>Part A is usually <strong>premium-free</strong>. Part B is approximately <strong>$185/month in 2025</strong>, billed quarterly since there's no SS check to deduct it from.</p>
+        <p>If they miss their IEP without having other creditable coverage, they'll face a <strong>10% Part B late enrollment penalty</strong> for every 12-month period they delayed — and it's permanent.</p>
+        <div class="qa-meta"><span class="cat-badge cat-medicare">Medicare</span></div>
+      </div>
+    </div>
+
+  <div class="no-results" id="noResults" style="display:none">
+    No matching questions found. Try different keywords or clear the search.
+  </div>
+
+</div>
+
+<div class="footer">Faith Insurance Solutions — Internal Training Portal</div>
+
+<script>
+let activeFilter = 'all';
+
+function toggleQA(el) {
+  const card = el.closest('.qa-card');
+  card.classList.toggle('open');
+}
+
+function setFilter(cat, btn) {
+  activeFilter = cat;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  filterQA();
+}
+
+function filterQA() {
+  const query = document.getElementById('searchInput').value.toLowerCase();
+  const cards = document.querySelectorAll('.qa-card');
+  let visible = 0;
+
+  cards.forEach(card => {
+    const cat = card.dataset.cat;
+    const tags = card.dataset.tags || '';
+    const qText = card.querySelector('.qa-q-text').textContent.toLowerCase();
+    const aText = card.querySelector('.qa-answer').textContent.toLowerCase();
+
+    const matchesCat = activeFilter === 'all' || cat === activeFilter;
+    const matchesQuery = !query || qText.includes(query) || aText.includes(query) || tags.includes(query);
+
+    if (matchesCat && matchesQuery) {
+      card.style.display = '';
+      visible++;
+    } else {
+      card.style.display = 'none';
+    }
+  });
+
+  document.getElementById('resultsCount').textContent = visible + ' question' + (visible !== 1 ? 's' : '') + ' shown';
+  document.getElementById('noResults').style.display = visible === 0 ? 'block' : 'none';
+}
+
+// Init count
+filterQA();
+</script>
+</body>
+</html>

@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+  <title>Faith Insurance — Training Portal</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#1E3A5F">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="FI Training">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:Arial,sans-serif;background:#F0F4F8;min-height:100vh}
+    .header{background:linear-gradient(135deg,#1E3A5F 0%,#2C5282 100%);color:white;padding:28px 24px 24px;text-align:center}
+    .header .logo{font-size:11px;letter-spacing:3px;opacity:.7;text-transform:uppercase;margin-bottom:8px}
+    .header h1{font-size:26px;font-weight:800;margin-bottom:4px}
+    .header p{font-size:13px;opacity:.8}
+    .gold-bar{width:48px;height:3px;background:#C9973F;margin:14px auto 0;border-radius:2px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;padding:24px;max-width:1100px;margin:0 auto}
+    .card{background:white;border-radius:14px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,.08);cursor:pointer;transition:transform .15s,box-shadow .15s;text-decoration:none;display:block}
+    .card:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(0,0,0,.13)}
+    .card-header{padding:20px 20px 14px;display:flex;align-items:center;gap:14px}
+    .card-icon{width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+    .card-title{font-size:17px;font-weight:700;color:#1E3A5F}
+    .card-subtitle{font-size:12px;color:#666;margin-top:3px}
+    .card-body{padding:0 20px 16px}
+    .card-tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+    .tag{font-size:10px;padding:3px 8px;border-radius:20px;font-weight:600}
+    .card-footer{border-top:1px solid #F0F4F8;padding:12px 20px;display:flex;align-items:center;justify-content:space-between}
+    .card-cta{font-size:13px;font-weight:700;color:#1E3A5F}
+    .card-arrow{font-size:18px;color:#C9973F}
+    .badge{font-size:10px;padding:2px 8px;border-radius:10px;font-weight:700}
+    .badge-live{background:#D1FAE5;color:#065F46}
+    .badge-new{background:#FEF3C7;color:#92400E}
+    .badge-soon{background:#F3F4F6;color:#6B7280}
+    .chat-section{max-width:1100px;margin:0 24px 24px;padding:24px;background:white;border-radius:14px;box-shadow:0 2px 12px rgba(0,0,0,.08)}
+    .chat-section h2{font-size:18px;color:#1E3A5F;margin-bottom:6px}
+    .chat-section p{font-size:13px;color:#555;margin-bottom:18px;line-height:1.6}
+    .chat-input-row{display:flex;gap:10px}
+    .chat-input{flex:1;padding:12px 16px;border:2px solid #E2E8F0;border-radius:10px;font-size:14px;outline:none;transition:border-color .2s;font-family:Arial,sans-serif}
+    .chat-input:focus{border-color:#1E3A5F}
+    .chat-btn{background:#1E3A5F;color:white;border:none;padding:12px 20px;border-radius:10px;font-size:14px;font-weight:700;cursor:pointer;white-space:nowrap}
+    .chat-btn:hover{background:#2C5282}
+    .quick-qs{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+    .quick-q{background:#F0F4F8;border:none;padding:7px 12px;border-radius:20px;font-size:12px;cursor:pointer;color:#1E3A5F;font-weight:600}
+    .quick-q:hover{background:#DBEAFE}
+    .chat-answer{margin-top:18px;padding:16px;background:#F8FAFC;border-radius:10px;border-left:4px solid #1E3A5F;font-size:14px;line-height:1.7;color:#333;display:none}
+    .chat-answer.visible{display:block}
+    .footer{text-align:center;padding:20px;font-size:11px;color:#999}
+    @media(max-width:600px){.header h1{font-size:20px}.grid{grid-template-columns:1fr;padding:16px;gap:12px}.chat-section{margin:0 16px 16px}}
+  </style>
+</head>
+<body>
+<div class="header">
+  <div class="logo">Faith Insurance Solutions</div>
+  <h1>🎓 Agent Training Portal</h1>
+  <p>Everything you need to learn, sell, and grow</p>
+  <div class="gold-bar"></div>
+</div>
+
+<div class="grid">
+  <a class="card" href="journey.html">
+    <div class="card-header">
+      <div class="card-icon" style="background:#EFF6FF">🗺️</div>
+      <div><div class="card-title">Prospect → Client Journey</div><div class="card-subtitle">The 9-stage sales process</div></div>
+    </div>
+    <div class="card-body">
+      <div class="card-tags">
+        <span class="tag" style="background:#DBEAFE;color:#1E40AF">Sales Process</span>
+        <span class="tag" style="background:#D1FAE5;color:#065F46">The Atlas CRM</span>
+        <span class="tag" style="background:#EDE9FE;color:#5B21B6">AI Tools</span>
+        <span class="tag" style="background:#FEF3C7;color:#92400E">Agent Training</span>
+      </div>
+    </div>
+    <div class="card-footer"><span class="card-cta">Open module</span><div style="display:flex;align-items:center;gap:8px"><span class="badge badge-live">✓ Live</span><span class="card-arrow">→</span></div></div>
+  </a>
+
+  <a class="card" href="u65.html">
+    <div class="card-header">
+      <div class="card-icon" style="background:#FFF7ED">🏥</div>
+      <div><div class="card-title">U65 Products</div><div class="card-subtitle">Under-65 health & ancillary products</div></div>
+    </div>
+    <div class="card-body">
+      <div class="card-tags">
+        <span class="tag" style="background:#FEE2E2;color:#991B1B">STM Plans</span>
+        <span class="tag" style="background:#FEF3C7;color:#92400E">Gap Plans</span>
+        <span class="tag" style="background:#D1FAE5;color:#065F46">Dental/Vision</span>
+        <span class="tag" style="background:#EDE9FE;color:#5B21B6">Life Insurance</span>
+      </div>
+    </div>
+    <div class="card-footer"><span class="card-cta">Open module</span><div style="display:flex;align-items:center;gap:8px"><span class="badge badge-new">New</span><span class="card-arrow">→</span></div></div>
+  </a>
+
+  <a class="card" href="medicare.html">
+    <div class="card-header">
+      <div class="card-icon" style="background:#F0FDF4">🩺</div>
+      <div><div class="card-title">Medicare</div><div class="card-subtitle">MA, Supplement, Part D</div></div>
+    </div>
+    <div class="card-body">
+      <div class="card-tags">
+        <span class="tag" style="background:#DBEAFE;color:#1E40AF">Medicare Advantage</span>
+        <span class="tag" style="background:#D1FAE5;color:#065F46">Supplement</span>
+        <span class="tag" style="background:#FEF3C7;color:#92400E">Part D</span>
+        <span class="tag" style="background:#EDE9FE;color:#5B21B6">SunFire</span>
+      </div>
+    </div>
+    <div class="card-footer"><span class="card-cta">Open module</span><div style="display:flex;align-items:center;gap:8px"><span class="badge badge-new">New</span><span class="card-arrow">→</span></div></div>
+  </a>
+
+  <a class="card" href="aca.html">
+    <div class="card-header">
+      <div class="card-icon" style="background:#FDF4FF">📋</div>
+      <div><div class="card-title">ACA / Marketplace</div><div class="card-subtitle">ACA enrollment, subsidies, SEP/OEP</div></div>
+    </div>
+    <div class="card-body">
+      <div class="card-tags">
+        <span class="tag" style="background:#DBEAFE;color:#1E40AF">HealthSherpa</span>
+        <span class="tag" style="background:#D1FAE5;color:#065F46">Subsidy Calc</span>
+        <span class="tag" style="background:#FEF3C7;color:#92400E">SEP / OEP</span>
+        <span class="tag" style="background:#EDE9FE;color:#5B21B6">FFM Cert</span>
+      </div>
+    </div>
+    <div class="card-footer"><span class="card-cta">Open module</span><div style="display:flex;align-items:center;gap:8px"><span class="badge badge-new">New</span><span class="card-arrow">→</span></div></div>
+  </a>
+
+  <a class="card" href="resources.html">
+    <div class="card-header">
+      <div class="card-icon" style="background:#F0FFF4">🔗</div>
+      <div><div class="card-title">Resources</div><div class="card-subtitle">All carrier portals, tools &amp; forms</div></div>
+    </div>
+    <div class="card-body">
+      <div class="card-tags">
+        <span class="tag" style="background:#DBEAFE;color:#1E40AF">Quoting Tools</span>
+        <span class="tag" style="background:#D1FAE5;color:#065F46">Carrier Portals</span>
+        <span class="tag" style="background:#FEF3C7;color:#92400E">State Exchanges</span>
+        <span class="tag" style="background:#EDE9FE;color:#5B21B6">Forms</span>
+      </div>
+    </div>
+    <div class="card-footer"><span class="card-cta">Open resources</span><div style="display:flex;align-items:center;gap:8px"><span class="badge badge-new">New</span><span class="card-arrow">→</span></div></div>
+  </a>
+
+  <a class="card" href="onboarding.html">
+    <div class="card-header">
+      <div class="card-icon" style="background:#FFFBEB">🚀</div>
+      <div><div class="card-title">New Agent Onboarding</div><div class="card-subtitle">Licensing, contracting, setup checklist</div></div>
+    </div>
+    <div class="card-body">
+      <div class="card-tags">
+        <span class="tag" style="background:#DBEAFE;color:#1E40AF">Licensing</span>
+        <span class="tag" style="background:#D1FAE5;color:#065F46">Contracting</span>
+        <span class="tag" style="background:#FEF3C7;color:#92400E">Tech Setup</span>
+        <span class="tag" style="background:#EDE9FE;color:#5B21B6">30/60/90 Plan</span>
+      </div>
+    </div>
+    <div class="card-footer"><span class="card-cta">Open module</span><div style="display:flex;align-items:center;gap:8px"><span class="badge badge-new">New</span><span class="card-arrow">→</span></div></div>
+  </a>
+
+  <a class="card" href="scripts.html">
+    <div class="card-header">
+      <div class="card-icon" style="background:#FFF1F2">🎙️</div>
+      <div><div class="card-title">Scripts & Objections</div><div class="card-subtitle">Simple Close framework, objection handlers</div></div>
+    </div>
+    <div class="card-body">
+      <div class="card-tags">
+        <span class="tag" style="background:#FEE2E2;color:#991B1B">Simple Close</span>
+        <span class="tag" style="background:#FEF3C7;color:#92400E">Objections</span>
+        <span class="tag" style="background:#D1FAE5;color:#065F46">Closing Lines</span>
+        <span class="tag" style="background:#EDE9FE;color:#5B21B6">Group Scripts</span>
+      </div>
+    </div>
+    <div class="card-footer"><span class="card-cta">Open module</span><div style="display:flex;align-items:center;gap:8px"><span class="badge badge-new">New</span><span class="card-arrow">→</span></div></div>
+  </a>
+
+  <a class="card" href="life.html">
+    <div class="card-header">
+      <div class="card-icon" style="background:#F0FDF4">🛡️</div>
+      <div><div class="card-title">Life Insurance</div><div class="card-subtitle">Term, whole life, IUL, and final expense</div></div>
+    </div>
+    <div class="card-body">
+      <div class="card-tags">
+        <span class="tag" style="background:#D1FAE5;color:#065F46">Term Life</span>
+        <span class="tag" style="background:#DBEAFE;color:#1E40AF">Whole Life</span>
+        <span class="tag" style="background:#F3E8FF;color:#6B21A8">IUL</span>
+        <span class="tag" style="background:#FEF3C7;color:#92400E">Final Expense</span>
+      </div>
+    </div>
+    <div class="card-footer"><span class="card-cta">Open module</span><div style="display:flex;align-items:center;gap:8px"><span class="badge badge-new">New</span><span class="card-arrow">→</span></div></div>
+  </a>
+
+  <a class="card" href="group.html">
+    <div class="card-header">
+      <div class="card-icon" style="background:#EFF6FF">🏢</div>
+      <div><div class="card-title">Group Benefits</div><div class="card-subtitle">Traditional group, ICHRA, QSEHRA, fixed benefit</div></div>
+    </div>
+    <div class="card-body">
+      <div class="card-tags">
+        <span class="tag" style="background:#DBEAFE;color:#1E40AF">Group Health</span>
+        <span class="tag" style="background:#DCFCE7;color:#14532D">ICHRA / QSEHRA</span>
+        <span class="tag" style="background:#FEF3C7;color:#92400E">Small Business</span>
+      </div>
+    </div>
+    <div class="card-footer"><span class="card-cta">Open module</span><div style="display:flex;align-items:center;gap:8px"><span class="badge badge-new">New</span><span class="card-arrow">→</span></div></div>
+  </a>
+
+  <!-- Client Q&A -->
+  <a class="card" href="faq.html">
+    <div class="card-header">
+      <div class="card-icon" style="background:#F0FDF4">💬</div>
+      <div><div class="card-title">Client Q&A</div><div class="card-subtitle">Real questions, Faith's answers</div></div>
+    </div>
+    <div class="card-body">
+      <div class="card-tags">
+        <span class="tag" style="background:#DBEAFE;color:#1E40AF">ACA</span>
+        <span class="tag" style="background:#D1FAE5;color:#065F46">Medicare</span>
+        <span class="tag" style="background:#FEF3C7;color:#92400E">Subsidies</span>
+        <span class="tag" style="background:#EDE9FE;color:#5B21B6">Searchable</span>
+      </div>
+    </div>
+    <div class="card-footer"><span class="card-cta">Search Q&A</span><div style="display:flex;align-items:center;gap:8px"><span class="badge badge-new">New</span><span class="card-arrow">→</span></div></div>
+  </a>
+
+</div>
+
+<div class="chat-section">
+  <h2>🤖 Ask the Training Assistant</h2>
+  <p>Have a question about a product, carrier, process, or script? Type it below for an instant answer — or click a quick question.</p>
+  <div class="chat-input-row">
+    <input class="chat-input" id="chatInput" type="text" placeholder="e.g. What's the difference between NatGen and an ACA plan?" />
+    <button class="chat-btn" onclick="askQuestion()">Ask →</button>
+  </div>
+  <div class="quick-qs">
+    <button class="quick-q" onclick="setQ('What is a gap plan and who needs one?')">What is a gap plan?</button>
+    <button class="quick-q" onclick="setQ('How do I explain NatGen to a client?')">Explaining NatGen</button>
+    <button class="quick-q" onclick="setQ('What carriers do we use for dental and vision?')">Dental/vision carriers</button>
+    <button class="quick-q" onclick="setQ('How does the lead credit system work?')">Lead credits</button>
+    <button class="quick-q" onclick="setQ('What is the difference between Medicare Advantage and Medicare Supplement?')">MA vs Supplement</button>
+    <button class="quick-q" onclick="setQ('How do I calculate an ACA subsidy?')">ACA subsidy</button>
+    <button class="quick-q" onclick="setQ('My client is on GigCare and aging into Medicare, what do I do?')">GigCare + Medicare</button>
+    <button class="quick-q" onclick="setQ('What are our STM plan carriers and how do I quote them?')">STM carriers</button>
+    <button class="quick-q" onclick="setQ('How does Iron Health enrollment work?')">Iron Health process</button>
+    <button class="quick-q" onclick="setQ('Client has no SEP and missed OEP, what are their options?')">No SEP options</button>
+    <button class="quick-q" onclick="setQ('How do I check if a doctor is in network with LifeX?')">LifeX network check</button>
+    <button class="quick-q" onclick="setQ('Client lost their ACA subsidy due to Medicaid review, how do I fix it?')">Lost subsidy fix</button>
+    <button class="quick-q" onclick="setQ('How does a client cancel their ACA Marketplace plan?')">ACA cancellation</button>
+    <button class="quick-q" onclick="setQ('How do I quote Cigna dental in Quotit?')">Cigna dental Quotit</button>
+  </div>
+  <div class="chat-answer" id="chatAnswer"></div>
+</div>
+
+<div class="footer">Faith Insurance Solutions · Compass Health Consultants Network · Agent Training Portal</div>
+
+<script>
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}
+
+const kb={
+  "gap plan":`<strong>Gap Plans (Hospital Indemnity)</strong><br><br>A gap plan pays a fixed cash benefit when a client is hospitalized or has a major medical event — regardless of what their primary insurance pays. It fills the "gap" between what insurance covers and what the client owes out of pocket.<br><br><strong>Who needs one:</strong> Anyone with a high-deductible plan, an ACA plan with a large out-of-pocket max, or a NatGen/STM plan.<br><br><strong>Our carriers:</strong> GTL, Allstate Health, Cigna Supplemental<br><br><strong>Key pitch:</strong> "If you were hospitalized tomorrow, your plan pays most of it — but your deductible is $5,000. This plan puts $5,000 in your pocket to cover that."`,
+  "natgen":`<strong>National General (NatGen)</strong><br><br>NatGen is a short-term/fixed indemnity health plan administered by National General, an Anthem company. It's our flagship U65 non-ACA product.<br><br><strong>Key features:</strong><br>• Lower premiums than ACA plans<br>• Underwritten (requires good health)<br>• Soft application locks in pricing before full underwriting<br><br><strong>Best for:</strong> Healthy individuals who don't qualify for ACA subsidies or want lower premiums.<br><br><strong>Opening script:</strong> "Are you familiar with Anthem? National General is the administrator — they handle all billing and customer service."<br><br><strong>Important:</strong> This is NOT ACA-compliant. Client must understand it is a limited benefit plan.`,
+  "lead credit":`<strong>Lead Credit System</strong><br><br>CHC rewards agents for submitted applications through TopBroker:<br><br>• <strong>5 apps/week</strong> = $150 in lead credits<br>• <strong>10 apps/week</strong> = $300 in lead credits<br>• <strong>4 weeks in a row</strong> = extra $250 bonus<br><br><strong>Rules:</strong><br>• Must submit in TopBroker by <strong>Friday 11pm</strong><br>• Minimum $25 premium per application<br>• ACA plans do NOT qualify`,
+  "dental":`<strong>Dental, Vision & Hearing (DVH)</strong><br><br>We sell standalone DVH coverage as an ancillary add-on to any health plan.<br><br><strong>Carriers:</strong> Ameritas, Dentegra, NCD Dental, Pivot Health<br><br><strong>Strategy:</strong> Always offer DVH as a bundle with the primary plan. It adds value for the client and increases your premium per household.<br><br><strong>Pitch:</strong> "Every health plan I do, I also make sure you have dental and vision — most people overlook it until they need it."`,
+  "medicare advantage":`<strong>Medicare Advantage vs Medicare Supplement</strong><br><br><strong>Medicare Advantage (MA/Part C):</strong><br>• Replaces Original Medicare<br>• Usually $0 premium (government-funded)<br>• HMO or PPO networks — limited providers<br>• Has copays, deductibles, out-of-pocket max<br>• Best for healthy clients wanting low/no premium<br><br><strong>Medicare Supplement (Medigap):</strong><br>• Works alongside Original Medicare<br>• Higher premium ($100–$300+/month)<br>• Covers most or all out-of-pocket costs<br>• No networks — see any Medicare provider nationwide<br>• Best for clients wanting predictable costs<br><br><strong>Tools:</strong> SunFire for MA quoting (110+ carriers), MyHealthPlan for MA/Supp/Part D comparison`,
+  "aca subsidy":`<strong>ACA Subsidy (Premium Tax Credit)</strong><br><br>Subsidies reduce monthly ACA premiums based on household income vs. the Federal Poverty Level (FPL).<br><br><strong>Key rules:</strong><br>• 100–400% FPL qualifies for standard APTC<br>• Enhanced subsidies (ARP) may cover 0% of premium at certain income levels<br>• Always enter annual HOUSEHOLD income (all earners), not just the applicant<br><br><strong>Tool:</strong> Use HealthSherpa to calculate — agency join code: <strong>d3bb</strong><br><br>A small income change can dramatically affect the subsidy amount, so always double-check.`,
+  "gigcare":`<strong>GigCare / Iron Health — Medicare Aging Out</strong><br><br>GigCare was a <strong>full major medical plan</strong> through Iron Health (not fixed indemnity). It is no longer available for new enrollments but existing members can continue their current coverage.<br><br><strong>When a GigCare client's spouse ages into Medicare:</strong><br>• Medicare becomes the primary payer — keeping a major medical plan alongside doesn't make financial sense and most carriers won't coordinate properly<br>• The spouse transitions off GigCare and enrolls in <strong>Medicare Part A + B</strong> during the Initial Enrollment Period (3 months before birthday month through 3 months after)<br>• Then add a <strong>Medicare Supplement or Medicare Advantage</strong> plan<br>• The remaining spouse (under 65) can <strong>stay on GigCare</strong> as long as the plan continues — but since GigCare is discontinued for new enrollments, start positioning them for a replacement at their next renewal<br><br><strong>This is a two-sale opportunity:</strong> Medicare for the aging spouse now + new U65 product (PSM, LifeX, Enroll Prime) for the younger spouse at renewal.<br><br><strong>Replacement options for GigCare clients:</strong> PSM/Compass portal, LifeX, Enroll Prime MedPerformance, Ameristead`,
+  "iron health":`<strong>Iron Health Benefits</strong><br><br>Iron Health offers full major medical PPO plans for self-employed and small business owners. GigCare was their plan for gig workers — no longer available for new enrollments but existing members may continue.<br><br><strong>⚠️ UNIQUE ENROLLMENT WORKFLOW:</strong><br>1. Agent fills out suitability form at discover.ironhealthbenefits.com/suitability/<br>2. Client receives a HIPAA email<br>3. Client must complete the email <strong>within 5 minutes</strong><br>4. Decision is sent to the agent email entered on the form<br><br><strong>Agent tip:</strong> Have the client open their email on their phone BEFORE you submit the suitability form — the 5-minute window is strict.`,
+  "stm":`<strong>STM Plans (Short-Term Medical)</strong><br><br>STM plans are our primary non-ACA option for healthy U65 clients who don't qualify for subsidies or want lower premiums.<br><br><strong>Our STM carriers:</strong><br>• <strong>Allstate Health</strong> — STM and fixed indemnity<br>• <strong>UHONE</strong> (UnitedHealthOne) — STM and hospital indemnity<br>• <strong>Pivot Health</strong> — STM plans<br><br><strong>Important:</strong> STM plans are NOT ACA-compliant. Client must understand coverage limitations. Always bundle with a gap/hospital indemnity plan.<br><br><strong>Quote via:</strong> Individual carrier portals or Quotit`,
+  "no sep":`<strong>Client Has No SEP — What Do I Do?</strong><br><br>If a client missed OEP (ended Jan 15) and has no qualifying life event for a Special Enrollment Period, they CANNOT enroll in an ACA Marketplace plan until the next OEP in November.<br><br><strong>Options for clients with no SEP:</strong><br>• <strong>LifeX, Ameristead, Enroll Prime</strong> — self-employed major medical (non-ACA, underwritten)<br>• <strong>STM plans</strong> — Allstate, UHONE, Pivot (short-term, underwritten)<br>• <strong>Health sharing</strong> — OneShare, Medishare (not insurance, no underwriting)<br><br><strong>Always ask:</strong> Did they lose job coverage, move, get married, or have a baby? Those are SEP triggers. If yes — they DO have a SEP window (60 days from the event).`,
+  "allstate dental":`<strong>Allstate Dental — Copay 2 Plan Issue</strong><br><br>The Allstate Copay 2 dental plan requires a second plan in the cart to enroll — you cannot add it alone.<br><br><strong>Fix:</strong> Add a cheap Plan Enhancer alongside it. The client gets about a 10% discount on the enhancer which usually brings the total cost very close to what the Copay 2 plan alone would have been.<br><br><strong>Note:</strong> This is the only Allstate dental plan with this requirement. All other plans can be enrolled standalone.`,
+  "lifex network":`<strong>LifeX — How to Check If a Doctor Is In-Network</strong><br><br>LifeX is NOT a network itself — it uses underlying networks. Do NOT search for "LifeX" on a provider's website.<br><br><strong>LifeX MM Plans have 3 networks:</strong> Cigna, Multiplan, and one additional. The enrollment portal shows all three networks and includes a link + instructions on how to search each one.<br><br><strong>How to check:</strong><br>1. Go to the LifeX enrollment portal: 1enrollment.com/index.cfm?id=841327<br>2. Pull up the plan details for the MM plan<br>3. Find the network links and search each network separately by doctor name and zip code<br><br><strong>VL plans have 2 networks</strong> — but remember, we do NOT sell VL plans.`,
+  "uhone cancel":`<strong>How to Cancel a UHONE Supplement Plan</strong><br><br>UHC Medicare Supplements sold through us are administered through UHONE — NOT regular UHC.<br><br><strong>To cancel or make changes:</strong> Client goes to <strong>myuhone4me.com</strong> or calls UHONE directly.<br><br><strong>Important:</strong> Do not direct them to uhc.com — that's for group/employer plans. For our supplement clients it's always myuhone4me.com.`,
+  "medicaid denial":`<strong>Client Lost Subsidy Due to Medicaid Review — How to Fix</strong><br><br>When the Marketplace flags a client as potentially Medicaid-eligible, they lose their APTC subsidy until resolved.<br><br><strong>Steps to restore subsidy:</strong><br>1. Client applies for Medicaid and gets a denial letter<br>2. Log into HealthSherpa and update the application income by $1 (this triggers a re-evaluation)<br>3. Note "denied Medicaid" in the application<br>4. Upload the Medicaid denial letter in the application documents section<br><br><strong>Note:</strong> In some state exchanges (like GA Access/Georgia Access), the upload process may differ — check the verifications/documents section of the application.`,
+  "aca cancel":`<strong>How Does a Client Cancel Their ACA Marketplace Plan?</strong><br><br>Clients cancel their own Marketplace plan directly — we cannot cancel it for them in most cases.<br><br><strong>How to cancel:</strong><br>• Call <strong>healthcare.gov</strong> at 1-800-318-2596, OR<br>• Log into healthcare.gov and cancel from their account<br>• State exchange clients (Georgia Access, Virginia, etc.) cancel through their state exchange portal<br><br><strong>Important:</strong> If a client is cancelling due to getting Medicaid, make sure the Medicaid is actually active before cancelling the Marketplace plan — there can be a gap.`,
+  "cigna dental quotit":`<strong>Cigna Dental in Quotit — IFP vs Brokerage</strong><br><br>When quoting Cigna dental in Quotit, make sure you select the correct broker campaign.<br><br><strong>Select: "IFP Dental"</strong> — NOT "Brokerage"<br><br>If you select Brokerage by mistake, you'll end up in the Cigna supplemental section (Medicare Supplement dental) instead of the individual/family dental plans. Start a new quote and select IFP Dental.`,
+  "quoting unlicensed state":`<strong>Can I Quote in a State I'm Not Licensed In?</strong><br><br>Yes — you can quote LifeX and ACA in any state using HealthSherpa regardless of your license status.<br><br>For ancillary products (dental, vision, STM, gap), Quotit only shows plans for states where Faith Insurance Solutions is contracted.<br><br><strong>If you make a sale in a state you're not yet licensed in:</strong> Bring it to Faith — she can write it under her license while you get licensed in that state. You'll add more states over time.<br><br><strong>Always focus on sales</strong> — licensing and paperwork can be handled separately.`,
+  "uhc payment":`<strong>How to Make a UHC Plan Payment</strong><br><br>For UHC Marketplace (ACA) plans, payments are NOT made through HealthSherpa — clients pay directly to UHC.<br><br><strong>UHC payment portal:</strong> <strong>uhcjarvis.com</strong> (for broker access to UHC accounts)<br><br>If a client says their payment isn't going through or isn't reflected, check uhcjarvis first before calling UHC directly.`
+};
+
+function setQ(q){document.getElementById('chatInput').value=q;askQuestion()}
+function askQuestion(){
+  const input=document.getElementById('chatInput');
+  const answer=document.getElementById('chatAnswer');
+  const q=input.value.toLowerCase().trim();
+  if(!q)return;
+  let response=null;
+  for(const[key,val] of Object.entries(kb)){if(q.includes(key)){response=val;break}}
+  if(!response){
+    const context=`I am an insurance agent at Faith Insurance Solutions (part of Compass Health Consultants / CHC network). We sell ACA/Marketplace plans, U65 products (NatGen, gap plans, indemnity), Medicare, and life/ancillary products. Our CRM is "The Atlas" and we also use TopBroker, HealthSherpa (join code d3bb), SunFire, and MyHealthPlan. My question: ${input.value}`;
+    window.open('https://claude.ai/new?q='+encodeURIComponent(context),'_blank');
+    return;
+  }
+  answer.innerHTML=response;
+  answer.classList.add('visible');
+  answer.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+document.getElementById('chatInput').addEventListener('keydown',e=>{if(e.key==='Enter')askQuestion()});
+</script>
+</body>
+</html>

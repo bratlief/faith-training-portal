@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Resources — Faith Insurance Training</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#1E3A5F">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;background:#F0F4F8;color:#1a1a1a;min-height:100vh}
+
+.topbar{background:#1E3A5F;color:white;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.topbar-left{display:flex;align-items:center;gap:14px}
+.back-btn{color:white;text-decoration:none;font-size:13px;opacity:.8;white-space:nowrap;background:none;border:none;cursor:pointer;padding:0}
+.topbar-title{font-size:16px;font-weight:700}
+
+.search-bar{background:white;border-bottom:1px solid #dde3f5;padding:12px 20px;display:flex;gap:10px;align-items:center}
+.search-input{flex:1;padding:9px 14px;border:2px solid #dde3f5;border-radius:20px;font-size:13px;outline:none;max-width:400px}
+.search-input:focus{border-color:#1E3A5F}
+
+.cat-rail{background:white;border-bottom:1px solid #dde3f5;padding:10px 20px;overflow-x:auto;display:flex;gap:8px;align-items:center}
+.cat-btn{padding:7px 14px;border-radius:20px;border:2px solid #C8D5F8;background:#F0F4FF;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;color:#1E3A5F;transition:all .15s}
+.cat-btn.active{background:#1E3A5F;border-color:#1E3A5F;color:white}
+.cat-btn:hover:not(.active){background:#E2EAFF;border-color:#4361ee}
+
+.main{max-width:1100px;margin:0 auto;padding:20px}
+
+.cat-panel{display:none}
+.cat-panel.visible{display:block}
+
+.section-header{font-size:15px;font-weight:800;color:#1E3A5F;margin:20px 0 10px;display:flex;align-items:center;gap:8px}
+.section-header:first-child{margin-top:0}
+
+.resource-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px;margin-bottom:20px}
+
+.resource-card{background:white;border-radius:12px;padding:14px 16px;box-shadow:0 1px 8px rgba(0,0,0,.06);display:flex;flex-direction:column;gap:6px;transition:box-shadow .15s}
+.resource-card:hover{box-shadow:0 4px 16px rgba(0,0,0,.12)}
+.resource-name{font-size:14px;font-weight:700;color:#1E3A5F}
+.resource-desc{font-size:12px;color:#666;line-height:1.4}
+.resource-tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:2px}
+.rtag{font-size:10px;padding:2px 8px;border-radius:20px;font-weight:700}
+.resource-link{display:inline-flex;align-items:center;gap:5px;margin-top:6px;padding:7px 14px;background:#1E3A5F;color:white;border-radius:8px;font-size:12px;font-weight:700;text-decoration:none;width:fit-content}
+.resource-link:hover{background:#2C5282}
+.resource-link-secondary{background:transparent;color:#1E3A5F;border:1.5px solid #1E3A5F;margin-left:6px}
+.resource-link-secondary:hover{background:#EFF6FF}
+
+.alert{border-radius:10px;padding:10px 14px;font-size:12px;line-height:1.5;margin-bottom:14px;font-weight:600}
+.alert-blue{background:#EFF6FF;border-left:4px solid #1E3A5F;color:#1E3A5F}
+
+.footer{text-align:center;padding:20px;font-size:11px;color:#aaa}
+@media(max-width:600px){.main{padding:12px}.resource-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-left">
+    <button class="back-btn" onclick="location.href='index.html'">← Portal</button>
+    <span class="topbar-title">🔗 Resources</span>
+  </div>
+  <div style="font-size:12px;opacity:.7" id="countLabel"></div>
+</div>
+
+<div class="search-bar">
+  <input class="search-input" type="text" id="searchInput" placeholder="🔍  Search carriers, tools, portals..." oninput="filterCards()">
+</div>
+
+<div class="cat-rail" id="catRail">
+  <button class="cat-btn active" onclick="showCat('all')" id="catAll">All</button>
+  <button class="cat-btn" onclick="showCat('quoting')" id="catQuoting">📊 Quoting Tools</button>
+  <button class="cat-btn" onclick="showCat('medicare')" id="catMedicare">🩺 Medicare</button>
+  <button class="cat-btn" onclick="showCat('aca')" id="catAca">📋 ACA / Marketplace</button>
+  <button class="cat-btn" onclick="showCat('u65')" id="catU65">🏥 U65 / STM</button>
+  <button class="cat-btn" onclick="showCat('life')" id="catLife">🧬 Life Insurance</button>
+  <button class="cat-btn" onclick="showCat('dental')" id="catDental">🦷 Dental &amp; Vision</button>
+  <button class="cat-btn" onclick="showCat('group')" id="catGroup">🏢 Group Benefits</button>
+  <button class="cat-btn" onclick="showCat('exchanges')" id="catExchanges">🗺️ State Exchanges</button>
+  <button class="cat-btn" onclick="showCat('forms')" id="catForms">📄 Forms &amp; Enrollment</button>
+  <button class="cat-btn" onclick="showCat('backoffice')" id="catBackoffice">💼 Back Office</button>
+  <button class="cat-btn" onclick="showCat('leadgen')" id="catLeadgen">🎯 Lead Generation</button>
+</div>
+
+<div class="main">
+
+<div id="searchResults" style="display:none"></div>
+
+<!-- ── ALL PANELS ────────────────────────────────────────────────── -->
+
+<!-- QUOTING TOOLS -->
+<div class="cat-panel visible" id="panelAll">
+
+<div class="section-header">📊 Quoting Tools</div>
+<div class="resource-grid">
+  <div class="resource-card" data-cats="quoting medicare">
+    <div class="resource-name">SunFire Platform</div>
+    <div class="resource-desc">Medicare Advantage & Part D quoting and enrollment</div>
+    <div class="resource-tags"><span class="rtag" style="background:#DBEAFE;color:#1E40AF">Medicare</span><span class="rtag" style="background:#D1FAE5;color:#065F46">Part D</span></div>
+    <a class="resource-link" href="https://sunfireinc.com" target="_blank">Open Portal →</a>
+  </div>
+  <div class="resource-card" data-cats="quoting aca">
+    <div class="resource-name">HealthSherpa</div>
+    <div class="resource-desc">ACA/Marketplace enrollment platform. Agency join code: d3bb</div>
+    <div class="resource-tags"><span class="rtag" style="background:#EDE9FE;color:#5B21B6">ACA</span><span class="rtag" style="background:#D1FAE5;color:#065F46">Subsidy Calc</span></div>
+    <a class="resource-link" href="https://www.healthsherpa.com" target="_blank">Open Portal →</a>
+  </div>
+  <div class="resource-card" data-cats="quoting u65 dental">
+    <div class="resource-name">Quotit</div>
+    <div class="resource-desc">Multi-carrier quoting platform for dental, vision, life, and supplemental products</div>
+    <div class="resource-tags"><span class="rtag" style="background:#FEF3C7;color:#92400E">Dental</span><span class="rtag" style="background:#FEE2E2;color:#991B1B">Multi-Line</span></div>
+    <a class="resource-link" href="https://www.quotit.net" target="_blank">Open Portal →</a>
+  </div>
+  <div class="resource-card" data-cats="quoting u65">
+    <div class="resource-name">Enroll Prime</div>
+    <div class="resource-desc">MedPerformance, MedAccess, MedMax enrollment. Sells MedMax, MedAccess, MedPerformance only.</div>
+    <div class="resource-tags"><span class="rtag" style="background:#DBEAFE;color:#1E40AF">MedMax</span><span class="rtag" style="background:#D1FAE5;color:#065F46">MedAccess</span><span class="rtag" style="background:#FEF3C7;color:#92400E">MedPerformance</span></div>
+    <a class="resource-link" href="https://www.1enrollment.com/index.cfm?id=751940&cat=PRIME" target="_blank">Open Portal →</a>
+  </div>
+  <div class="resource-card" data-cats="quoting group">
+    <div class="resource-name">Bennefitter</div>
+    <div class="resource-desc">Group health quoting and enrollment platform</div>
+    <div class="resource-tags"><span class="rtag" style="background:#FEF3C7;color:#92400E">Group</span></div>
+    <a class="resource-link" href="https://ei.benefitter.com/login" target="_blank">Open Portal →</a>
+  </div>
+  <div class="resource-card" data-cats="quoting medicare">
+    <div class="resource-name">MyHealthPlan</div>
+    <div class="resource-desc">Medicare quoting and comparison tool</div>
+    <div class="resource-tags"><span class="rtag" style="background:#DBEAFE;color:#1E40AF">Medicare</span></div>
+    <a class="resource-link" href="https://www.myhealthplan.net" target="_blank">Open Portal →</a>
+  </div>
+  <div class="resource-card" data-cats="quoting u65 medicare">
+    <div class="resource-name">JSA Online</div>
+    <div class="resource-desc">JSA enrollment and quoting portal for supplemental and self-employed major medical products</div>
+    <div class="resource-tags"><span class="rtag" style="background:#DBEAFE;color:#1E40AF">Self-Emp</span><span class="rtag" style="background:#D1FAE5;color:#065F46">Supplemental</span></div>
+    <a class="resource-link" href="https://arc.jsaonline.com/sign-in" target="_blank">Open Portal →</a>
+  </div>
+  <div class="resource-card" data-cats="quoting medicare aca life">
+    <div class="resource-name">Integrity (formerly AgencyBloc)</div>
+    <div class="resource-desc">Multi-line quoting, CRM, and enrollment platform for Medicare, ACA, life, and more</div>
+    <div class="resource-tags"><span class="rtag" style="background:#DBEAFE;color:#1E40AF">Medicare</span><span class="rtag" style="background:#EDE9FE;color:#5B21B6">ACA</span><span class="rtag" style="background:#D1FAE5;color:#065F46">Multi-Line</span></div>
+    <a class="resource-link" href="https://www.integrity.com" target="_blank">Open Portal →</a>
+  </div>
+</div>
+
+<div class="section-header">🩺 Medicare Carriers</div>
+<div class="resource-grid">
+  <div class="resource-card" data-cats="medicare">
+    <div class="resource-name">Aetna (Producer World)</div>
+    <div class="resource-desc">Medicare Supplement and Senior Products broker portal</div>
+    <div class="resource-tags"><span class="rtag" style="background:#DBEAFE;color:#1E40AF">Med Supp</span><span class="rtag" style="background:#D1FAE5;color:#065F46">MA</span></div>
+    <a class="resource-link" href="https://www.aetna.com/producer_public/login.fcc" target="_blank">Open Portal →</a>
+  </div>
+  <div class="resource-card" data-cats="medicare">
+    <div class="resource-name">Humana</div>
+    <div class="resource-desc">Medicare Advantage, Supplement, and Part D. Agent ID: 1770791</div>
+    <div class="resource-tags"><span class="rtag" style="background:#DBEAFE;color:#1E40AF">MA</span><span class="rtag" style="background:#D1FAE5;color:#065F46">Part D</span></div>
+    <a class="resource-link" href="https://account.humana.com/" target="_blank">Open Portal →</a>
+  </div>
+  <div class="resource-card" data-cats="medicare">
+    <div class="resource-name">UHC Jarvis (Medicare)</div>
+    <div class="resource-desc">United Healthcare Medicare broker portal — MA, Supplement, Part D</div>
+    <div class="resource-tags"><span class="rtag" style="background:#DBEAFE;color:#1E40AF">MA</span><span class="rtag" style="background:#D1FAE5;color:#065F46">Med Supp</span></div>
+    <a class="resource-link" href="https://www.uhcjarvis.com/content/jarvis/en/sign_in.html#/sign_in" target="_blank">Open Portal →</a>
+  </div>
+  <div class="resource-card" data-cats="medicare">
+    <div class="resource-name">Wellcare Medicare</div>
+    <div class="resource-desc">Wellcare Medicare Advantage and Part D broker resources</div>
+    <div class="resource-tags"><span class="rtag" style="background:#DBEAFE;color:#1E40AF">MA</span><span class="rtag" style="background:#D1FAE5;color:#065F46">Part D</span></div>
+    <a class="resource-link" href="https://www.wellcare.com/en/broker-resources" target="_blank">Open Portal →</a>
+  </div>
+  <div class="resource-card" data-cats="medicare">
+    <div class="resource-name">Devoted Health</div>
+    <div class="resource-desc">Medicare Advantage. Agent ID: 3050870</div>
+    <div class="resource-tags"><span class="rtag" style="background:#DBEAFE;color:#1E40AF">MA</span></div>
+    <a class="resource-link" href="https://agent.devoted.com/" target="_blank">Open Portal →</a>
+  </div>
+  <div class="resource-card" data-cats="medicare">
+    <div class="resource-name">Cigna Medicare / HealthSpring</div>
+    <div class="resource-desc">Cigna Medicare Advantage broker portal</div>
+    <div class="resource-tags"><span class="rtag" style="background:#DBEAFE;color:#1E40AF">MA</span></div>
+    <a class="resource-link" href="https://healthspringforbrokers.zilverton.com/public/login" target="_blank">Open Portal →</a>
+  </div>
+  <div class="resource-card" data-cats="medicare">
+    <div class="resource-name">Freedom Health / Optimum</div>
+    <div class="resource-desc">Medicare Advantage VIP agent support portal</div>
+    <div class="resource-tags"><span class="rtag" style="background:#DBEAFE;color:#1E40AF">MA</span></div>
+    <a class="resource-link" href="https://vipagentsupport.com/Account/Login" target="_blank">Open Portal →</a>
+  </div>
+  <div class="resource-card" data-cats="medicare">
+    <div class="resource-name">Clover Health</div>
+    <div class="resource-desc">Medicare Advantage agent portal</div>
+    <div class="resource-tags"><span class="rtag" style="background:#DBEAFE;color:#1E40AF">MA</span></div>
+    <a class="resource-link" href="https://miramar-agent.com/identity/login" target="_blank">Open Portal →</a>
+  </div>
+  <div class="resource-card" data-cats="medicare">
+    <div class="resource-name">Florida Blue Medicare</div>
+    <div class="resource-desc">Florida Blue Medicare broker agent portal. Agent: K230-074</div>
+    <div class="resource-tags"><span class="rtag" style="background:#DBEAFE;color:#1E40AF">MA</span></div>
+    <a class="resource-link" href="https://www.floridablue.com/agents" target="_blank">Open Portal →</a>
+  </div>
+  <div class="resource-card" data-cats="medicare">
+    <div class="resource-name">Medica</div>
+    <div class="resource-desc">Medica Medicare broker portal. Agent ID: 130277</div>
+    <div class="resource-tags"><span class="rtag" style="background:#DBEAFE;color:#1E40AF">MA</span><span class="rtag" style="background:#D1FAE5;color:#065F46">Med Supp</span></div>
+    <a class="resource-link" href="https://partner.medica.com/loginn" target="_blank">Open Portal →</a>
+  </div>
+  <div class="resource-card" data-cats="medicare">
+    <div class="resource-name">United American (Med Supps)</div>
+    <div class="resource-desc">Medicare Supplement eservice center. Agent: A17946</div>
+    <div class="resource-tags"><span class="rtag" style="background:#D1FAE5;color:#065F46">Med Supp</span></div>
+    <a class="resource-link" href="https://eservicecenter.unitedamerican.com/Defaultua.aspx" target="_blank">Open Portal →</a>
+  </div>
+  <div class="resource-card" data-cats="medicare">
+    <div class="resource-name">Mutual of Omaha</div>
+    <div class="resource-desc">Medicare Supplement and other products broker portal</div>
+    <div class="resource-tags"><span class="rtag" style="background:#D1FAE5;color:#065F46">Med Supp</span></div>
+    <a class="resource-link" href="https://accounts.mutualofomaha.com/" target="_blank">Open Portal →</a>
+  </div>
+  <div class="resource-card" data-cats="medicare">
+    <div class="resource-name">Physician Mutual</div>
+    <div class="resource-desc">Agent quoting portal for Medicare Supplement products</div>
+    <div class="resource-tags"><span class="rtag" style="background:#D1FAE5;color:#065F46">Med Supp</span></div>
+    <a class="resource-link" href="https://portal.physiciansmutual.com/agent-quoting/health-products" target="_blank">Open Portal →</a>
+  </div>
+  <div class="resource-card" data-cats="medicare">
+    <div class="resource-name">Banker's Fidelity</div>
+    <div class="resource-desc">Medicare Supplement agent portal. Agent: 627116</div>
+    <div class="resource-tags"><span class="rtag" style="background:#D1FAE5;color:#065F46">Med Supp</span></div>
+    <a class="resource-link" href="https://agent.bflic.com/Login/Login?usrtyp=A" target="_blank">Open Portal →</a>
+  </div>
+  <div class="resource-card" data-cats="medicare">
+    <div class="resource-name">Heartland National Life</div>
+    <div class="resource-desc">Medicare Supplement agent portal. Agent: 5151075</div>
+    <div class="resource-tags"><span class="rtag" style="background:#D1FAE5;color:#065F46">Med Supp</span></div>
+    <a class="resource-link" href="https://auth.hnlicagent.com/Identity/Account/Login" target="_blank">Open Portal →</a>
+  </div>
+  <div class="resource-card" data-cats="medicare">
+    <div class="resource-name">Med Mutual Medicare</div>
+    <div class="resource-desc">Medical Mutual Medicare Supplement portal</div>
+    <div class="resource-tags"><span class="rtag" style="background:#D1FAE5;color:#065F46">Med Supp</span></div>
+    <a class="resource-link" href="https://service.iasadmin.com/gateway/login.aspx?pp=pFFD&pn=XU" target="_blank">Open Portal →</a>
+  </div>
+  <div class="resource-card" data-cats="medicare">
+    <div class="resource-name">Manhattan Life</div>
+    <div class="resource-desc">Medicare Supplement producer portal</div>
+    <div class="resource-tags"><span class="rtag" style="background:#D1FAE5;color:#065F46">Med Supp</span></div>
+    <a class="resource-link" href="https://producer.manhattanlife.com/life/account/login.aspx?AsAgent" target="_blank">Open Portal →</a>
+  </div>
+  <div class="resource-card" data-cats="medicare">
+    <div class="resource-name">AvMed Broker Portal</div>
+    <div class="resource-desc">AvMed Medicare broker hub</div>
+    <div class="resource-tags"><span class="rtag" style="background:#DBEAFE;color:#1E40AF">MA</span></div>
+    <a class="resource-link" href="https://myhub.avmed.org/en/AgentInd/page#/Login" target="_blank">Open Portal →</a>
+  </div>
+  <div class="resource-card" data-cats="medicare">
+    <div class="resource-name">HealthFirst</div>
+    <div class="resource-desc">Health First Medicare Advantage portal</div>
+    <div class="resource-tags"><span class="rtag" style="background:#DBEAFE;color:#1E40AF">MA</span></div>
+    <a class="resource-link" href="https://hfhp.evolvenxt.com/" target="_blank">Open Portal →</a>
+  </div>
+  <div class="resource-card" data-cats="medicare">
+    <div class="resource-name">Wellcare Drug Plan (Part D)</div>
+    <div class="resource-desc">Wellcare standalone Part D drug plan enrollment</div>
+    <div class="resource-tags"><span class="rtag" style="background:#D1FAE5;color:#065F46">Part D</span></div>
+    <a class="resource-link" href="https://wellcare.isf.io/2023?AgentCreditCode=fcf24283-c4ab-4b7c-8a6d-2ab03df52b8" target="_blank">Open Portal →</a>
+  </div>
+</div>
+
+<div class="section-header">📋 ACA / Marketplace Carriers</div>
+<div class="resource-grid">
+  <div class="resource-card" data-cats="aca">
+    <div class="resource-name">UHC ACA (UHOne)</div>
+    <div class="resource-desc">United Healthcare ACA individual broker portal. Agent: 6387653</div>
+    <div class="resource-tags"><span class="rtag" style="background:#EDE9FE;color:#5B21B6">ACA</span></div>
+    <a class="resource-link" href="https://www.uhone.com/broker/main/default.aspx" target="_blank">Open Portal →</a>
+  </div>
+  <div class="resource-card" data-cats="aca">
+    <div class="resource-name">Ambetter</div>
+    <div class="resource-desc">Ambetter ACA marketplace broker portal. Agent: 38HT717</div>
+    <div class="resource-tags"><span class="rtag" style="background:#EDE9FE;color:#5B21B6">ACA</span></div>
+    <a class="resource-link" href="https://broker.ambetterhealth.com/s/" target="_blank">Open Portal →</a>
+  </div>
+  <div class="resource-card" data-cats="aca">
+    <div class="resource-name">Anthem Producer Toolbox</div>
+    <div class="resource-desc">Anthem ACA and group broker portal. Agent: AAE524106</div>
+    <div class="resource-tags"><span class="rtag" style="background:#EDE9FE;color:#5B21B6">ACA</span><span class="rtag" style="background:#FEF3C7;color:#92400E">Group</span></div>
+    <a class="resource-link" href="https://brokerportal.anthem.com/apps/ptb/login" target="_blank">Open Portal →</a>
+  </div>
+  <div class="resource-card" data-cats="aca">
+    <div class="resource-name">CareSource</div>
+    <div class="resource-desc">CareSource Marketplace broker portal</div>
+    <div class="resource-tags"><span class="rtag" style="background:#EDE9FE;color:#5B21B6">ACA</span></div>
+    <a class="resource-link" href="https://www.caresource.com/providers/provider-portal/" target="_blank">Open Portal →</a>
+  </div>
+  <div class="resource-card" data-cats="aca">
+    <div class="resource-name">Oscar Health</div>
+    <div class="resource-desc">Oscar/Hioscar ACA broker portal. Agent: BR85078</div>
+    <div class="resource-tags"><span class="rtag" style="background:#EDE9FE;color:#5B21B6">ACA</span></div>
+    <a class="resource-link" href="https://business.hioscar.com/account" target="_blank">Open Portal →</a>
+  </div>
+  <div class="resource-card" data-cats="aca">
+    <div class="resource-name">Molina Healthcare</div>
+    <div class="resource-desc">Molina ACA marketplace broker portal</div>
+    <div class="resource-tags"><span class="rtag" style="background:#EDE9FE;color:#5B21B6">ACA</span></div>
+    <a class="resource-link" href="https://account.evolvenxt.com/" target="_blank">Open Portal →</a>
+  </div>
+  <div class="resource-card" data-cats="aca">
+    <div class="resource-name">Enrollment First</div>
+    <div class="resource-desc">ACA enrollment platform. Agent: 17801407</div>
+    <div class="resource-tags"><span class="rtag" style="background:#EDE9FE;color:#5B21B6">ACA</span></div>
+    <a class="resource-link" href="https://brokers.enrollfirst.com/login" target="_blank">Open Portal →</a>
+  </div>
+  <div class="resource-card" data-cats="aca">
+    <div class="resource-name">Cigna (ACA / Individual)</div>
+    <div class="resource-desc">Cigna for Brokers — ACA and individual health. Agent: 514675</div>
+    <div class="resource-tags"><span class="rtag" style="background:#EDE9FE;color:#5B21B6">ACA</span></div>
+    <a class="resource-link" href="https://cignaforbrokers.com/public/login" target="_blank">Open Portal →</a>
+  </div>
+</div>
+
+<div class="section-header">🏥 U65 / STM / Supplemental</div>
+<div class="resource-grid">
+  <div class="resource-card" data-cats="u65">
+    <div class="resource-name">Allstate / NatGen (STM)</div>
+    <div class="resource-desc">Short-term medical enrollment. Agent: 327715</div>
+    <div class="resource-tags"><span class="rtag" style="background:#FEE2E2;color:#991B1B">STM</span></div>
+    <a class="resource-link" href="https://enroll.natgenhealth.com/quick-quote" target="_blank">Open Portal →</a>
+  </div>
+  <div class="resource-card" data-cats="u65">
+    <div class="resource-name">IronHealth / KMG</div>
+    <div class="resource-desc">GigCare and supplemental health enrollment portal</div>
+    <div class="resource-tags"><span class="rtag" style="background:#DBEAFE;color:#1E40AF">GigCare</span><span class="rtag" style="background:#D1FAE5;color:#065F46">Supplemental</span></div>
+    <a class="resource-link" href="https://enrollment123.com/manage/" target="_blank">Open Portal →</a>
+  </div>
+  <div class="resource-card" data-cats="u65">
+    <div class="resource-name">LifeX Network</div>
+    <div class="resource-desc">LifeX / US Health Center network check and enrollment</div>
+    <div class="resource-tags"><span class="rtag" style="background:#D1FAE5;color:#065F46">Network Check</span></div>
+    <a class="resource-link" href="https://networkpros.ushealthcenter.com/app/login" target="_blank">Open Portal →</a>
+  </div>
+  <div class="resource-card" data-cats="u65">
+    <div class="resource-name">Pivot Health</div>
+    <div class="resource-desc">Short-term and supplemental health. Agent: 65126</div>
+    <div class="resource-tags"><span class="rtag" style="background:#FEE2E2;color:#991B1B">STM</span><span class="rtag" style="background:#D1FAE5;color:#065F46">Supplemental</span></div>
+    <a class="resource-link" href="https://www.pivothealth.com/agent/admin/login/" target="_blank">Open Portal →</a>
+  </div>
+  <div class="resource-card" data-cats="u65">
+    <div class="resource-name">OneShare Health</div>
+    <div class="resource-desc">Health sharing ministry producer portal</div>
+    <div class="resource-tags"><span class="rtag" style="background:#FEF3C7;color:#92400E">Health Sharing</span></div>
+    <a class="resource-link" href="https://producer.onesharehealth.com/home" target="_blank">Open Portal →</a>
+  </div>
+  <div class="resource-card" data-cats="u65">
+    <div class="resource-name">JSA (Allied Benefit)</div>
+    <div class="resource-desc">JSA / Allied Benefit supplemental and self-employed major med</div>
+    <div class="resource-tags"><span class="rtag" style="background:#DBEAFE;color:#1E40AF">Self-Emp</span></div>
+    <a class="resource-link" href="https://arc.jsaonline.com/sign-in" target="_blank">Open Portal →</a>
+  </div>
+  <div class="resource-card" data-cats="u65">
+    <div class="resource-name">UHOne (STM / U65)</div>
+    <div class="resource-desc">United Healthcare short-term and U65 broker portal. Agent: AA5077740</div>
+    <div class="resource-tags"><span class="rtag" style="background:#FEE2E2;color:#991B1B">STM</span></div>
+    <a class="resource-link" href="https://www.uhone.com/broker/main/default.aspx" target="_blank">Open Portal →</a>
+  </div>
+  <div class="resource-card" data-cats="u65">
+    <div class="resource-name">CoreHealth Insurance</div>
+    <div class="resource-desc">CoreHealth U65 supplemental products. Agent: 15999</div>
+    <div class="resource-tags"><span class="rtag" style="background:#D1FAE5;color:#065F46">Supplemental</span></div>
+    <a class="resource-link" href="https://corehealthinsurance.net/" target="_blank">Open Portal →</a>
+  </div>
+  <div class="resource-card" data-cats="u65">
+    <div class="resource-name">SureBridge</div>
+    <div class="resource-desc">Supplemental health products. Agent: C100015658</div>
+    <div class="resource-tags"><span class="rtag" style="background:#D1FAE5;color:#065F46">Supplemental</span><span class="rtag" style="background:#FEF3C7;color:#92400E">Critical Illness</span></div>
+    <a class="resource-link" href="https://surebridgeinsurance.com/" target="_blank">Open Portal →</a>
+  </div>
+</div>
+
+<div class="section-header">🧬 Life Insurance</div>
+<div class="resource-grid">
+  <div class="resource-card" data-cats="life">
+    <div class="resource-name">AIG / American General</div>
+    <div class="resource-desc">Term life and universal life. Agent: 06EJ9</div>
+    <div class="resource-tags"><span class="rtag" style="background:#EDE9FE;color:#5B21B6">Term</span><span class="rtag" style="background:#D1FAE5;color:#065F46">UL</span></div>
+    <a class="resource-link" href="https://www.americangeneraltermlife.com/" target="_blank">Open Portal →</a>
+  </div>
+  <div class="resource-card" data-cats="life">
+    <div class="resource-name">Americo</div>
+    <div class="resource-desc">Americo life insurance agent portal. Agent: MIS03J</div>
+    <div class="resource-tags"><span class="rtag" style="background:#EDE9FE;color:#5B21B6">Life</span></div>
+    <a class="resource-link" href="https://portal.americoagent.com" target="_blank">Open Portal →</a>
+  </div>
+  <div class="resource-card" data-cats="life">
+    <div class="resource-name">American Amicable</div>
+    <div class="resource-desc">Life insurance and annuities. Agent: 1074551</div>
+    <div class="resource-tags"><span class="rtag" style="background:#EDE9FE;color:#5B21B6">Life</span><span class="rtag" style="background:#FEF3C7;color:#92400E">Annuities</span></div>
+    <a class="resource-link" href="https://www.insuranceapplication.com/cgi/webapp/newagent.aspx?agt=0022777437" target="_blank">Open Portal →</a>
+  </div>
+  <div class="resource-card" data-cats="life">
+    <div class="resource-name">Transamerica</div>
+    <div class="resource-desc">Life and annuities. Agent: MLSR61847/0045157683</div>
+    <div class="resource-tags"><span class="rtag" style="background:#EDE9FE;color:#5B21B6">Life</span><span class="rtag" style="background:#FEF3C7;color:#92400E">Annuities</span></div>
+    <a class="resource-link" href="https://secure.transamerica.com/login/sign-in/login.html" target="_blank">Open Portal →</a>
+  </div>
+  <div class="resource-card" data-cats="life">
+    <div class="resource-name">North American Company</div>
+    <div class="resource-desc">Life and annuities. Agent: K6M55</div>
+    <div class="resource-tags"><span class="rtag" style="background:#EDE9FE;color:#5B21B6">Life</span><span class="rtag" style="background:#FEF3C7;color:#92400E">Annuities</span></div>
+    <a class="resource-link" href="https://www.northamericancompany.com/naloginpage" target="_blank">Open Portal →</a>
+  </div>
+  <div class="resource-card" data-cats="life">
+    <div class="resource-name">Foresters Financial</div>
+    <div class="resource-desc">Life insurance producer portal. Agent: 821407</div>
+    <div class="resource-tags"><span class="rtag" style="background:#EDE9FE;color:#5B21B6">Life</span></div>
+    <a class="resource-link" href="https://ezbiz.foresters.com" target="_blank">Open Portal →</a>
+  </div>
+  <div class="resource-card" data-cats="life">
+    <div class="resource-name">Protective Life</div>
+    <div class="resource-desc">Life insurance portal. Contract: 000T0BU031</div>
+    <div class="resource-tags"><span class="rtag" style="background:#EDE9FE;color:#5B21B6">Life</span></div>
+    <a class="resource-link" href="https://www.myprotective.com" target="_blank">Open Portal →</a>
+  </div>
+  <div class="resource-card" data-cats="life">
+    <div class="resource-name">Symetra Life</div>
+    <div class="resource-desc">Life and benefits. Agent: 03-69-9670-01</div>
+    <div class="resource-tags"><span class="rtag" style="background:#EDE9FE;color:#5B21B6">Life</span></div>
+    <a class="resource-link" href="https://sso.symetra.com" target="_blank">Open Portal →</a>
+  </div>
+  <div class="resource-card" data-cats="life">
+    <div class="resource-name">Sentinel Security Life</div>
+    <div class="resource-desc">Life and supplemental products. Agent: T000090094</div>
+    <div class="resource-tags"><span class="rtag" style="background:#EDE9FE;color:#5B21B6">Life</span></div>
+    <a class="resource-link" href="https://sslco.com/agents/" target="_blank">Open Portal →</a>
+  </div>
+  <div class="resource-card" data-cats="life">
+    <div class="resource-name">GTL (Guarantee Trust Life)</div>
+    <div class="resource-desc">Life and supplemental health products</div>
+    <div class="resource-tags"><span class="rtag" style="background:#EDE9FE;color:#5B21B6">Life</span><span class="rtag" style="background:#D1FAE5;color:#065F46">Supplemental</span></div>
+    <a class="resource-link" href="https://eapp.gtlic.com/" target="_blank">Open Portal →</a>
+  </div>
+  <div class="resource-card" data-cats="life">
+    <div class="resource-name">American Equity</div>
+    <div class="resource-desc">Annuities. Agent: 185411</div>
+    <div class="resource-tags"><span class="rtag" style="background:#FEF3C7;color:#92400E">Annuities</span></div>
+    <a class="resource-link" href="https://register.american-equity.com/" target="_blank">Open Portal →</a>
+  </div>
+</div>
+
+<div class="section-header">🦷 Dental &amp; Vision</div>
+<div class="resource-grid">
+  <div class="resource-card" data-cats="dental">
+    <div class="resource-name">Ameritas (Dental/Vision)</div>
+    <div class="resource-desc">Dental and vision producer portal. Agent: AG00254753-01</div>
+    <div class="resource-tags"><span class="rtag" style="background:#FEF3C7;color:#92400E">Dental</span><span class="rtag" style="background:#DBEAFE;color:#1E40AF">Vision</span></div>
+    <a class="resource-link" href="https://producerportal.ameritas.com/landing" target="_blank">Open Portal →</a>
+  </div>
+  <div class="resource-card" data-cats="dental">
+    <div class="resource-name">Cigna Dental</div>
+    <div class="resource-desc">Cigna dental broker portal — also quotable via Quotit</div>
+    <div class="resource-tags"><span class="rtag" style="background:#FEF3C7;color:#92400E">Dental</span></div>
+    <a class="resource-link" href="https://cignaforbrokers.com/public/login" target="_blank">Open Portal →</a>
+  </div>
+  <div class="resource-card" data-cats="dental">
+    <div class="resource-name">Physician Mutual (Dental)</div>
+    <div class="resource-desc">Standalone dental plans agent portal</div>
+    <div class="resource-tags"><span class="rtag" style="background:#FEF3C7;color:#92400E">Dental</span></div>
+    <a class="resource-link" href="https://pmic.my.site.com/agency/login" target="_blank">Open Portal →</a>
+  </div>
+</div>
+
+<div class="section-header">🏢 Group Benefits</div>
+<div class="resource-grid">
+  <div class="resource-card" data-cats="group">
+    <div class="resource-name">Anthem Group (Producer Toolbox)</div>
+    <div class="resource-desc">Anthem group health broker portal</div>
+    <div class="resource-tags"><span class="rtag" style="background:#FEF3C7;color:#92400E">Group Health</span></div>
+    <a class="resource-link" href="https://brokerportal.anthem.com/apps/ptb/login" target="_blank">Open Portal →</a>
+  </div>
+  <div class="resource-card" data-cats="group">
+    <div class="resource-name">Bennefitter</div>
+    <div class="resource-desc">Group quoting and enrollment platform</div>
+    <div class="resource-tags"><span class="rtag" style="background:#FEF3C7;color:#92400E">Group Health</span></div>
+    <a class="resource-link" href="https://ei.benefitter.com/login" target="_blank">Open Portal →</a>
+  </div>
+  <div class="resource-card" data-cats="group">
+    <div class="resource-name">IHP / Zevo Benefits</div>
+    <div class="resource-desc">Group benefits compass portal. Agent: 598594</div>
+    <div class="resource-tags"><span class="rtag" style="background:#FEF3C7;color:#92400E">Group</span></div>
+    <a class="resource-link" href="https://compass.zevobenefits.com/" target="_blank">Open Portal →</a>
+  </div>
+</div>
+
+<div class="section-header">🗺️ State Exchanges &amp; Certifications</div>
+<div class="resource-grid">
+  <div class="resource-card" data-cats="exchanges">
+    <div class="resource-name">AHIP Certification</div>
+    <div class="resource-desc">Annual Medicare certification — required every year before AEP</div>
+    <div class="resource-tags"><span class="rtag" style="background:#FEE2E2;color:#991B1B">Required Annual</span></div>
+    <a class="resource-link" href="https://www.ahip.org/education/medicare-certification" target="_blank">Open Portal →</a>
+  </div>
+  <div class="resource-card" data-cats="exchanges">
+    <div class="resource-name">Colorado Exchange (Connect for Health)</div>
+    <div class="resource-desc">Colorado state ACA marketplace broker portal</div>
+    <div class="resource-tags"><span class="rtag" style="background:#EDE9FE;color:#5B21B6">State Exchange</span></div>
+    <a class="resource-link" href="https://prd.connectforhealthco.com/login-portal/login/brokers" target="_blank">Open Portal →</a>
+  </div>
+  <div class="resource-card" data-cats="exchanges">
+    <div class="resource-name">Georgia Access</div>
+    <div class="resource-desc">Georgia state ACA marketplace</div>
+    <div class="resource-tags"><span class="rtag" style="background:#EDE9FE;color:#5B21B6">State Exchange</span></div>
+    <a class="resource-link" href="https://sso.georgiaaccess.gov" target="_blank">Open Portal →</a>
+  </div>
+  <div class="resource-card" data-cats="exchanges">
+    <div class="resource-name">Get Covered Illinois</div>
+    <div class="resource-desc">Illinois state ACA marketplace and certification</div>
+    <div class="resource-tags"><span class="rtag" style="background:#EDE9FE;color:#5B21B6">State Exchange</span></div>
+    <a class="resource-link" href="https://getcovered.illinois.gov/" target="_blank">Open Portal →</a>
+  </div>
+  <div class="resource-card" data-cats="exchanges">
+    <div class="resource-name">Get Covered NJ</div>
+    <div class="resource-desc">New Jersey state ACA marketplace</div>
+    <div class="resource-tags"><span class="rtag" style="background:#EDE9FE;color:#5B21B6">State Exchange</span></div>
+    <a class="resource-link" href="https://enroll.getcovered.nj.gov/hix/mp" target="_blank">Open Portal →</a>
+  </div>
+  <div class="resource-card" data-cats="exchanges">
+    <div class="resource-name">Pennie (Pennsylvania)</div>
+    <div class="resource-desc">Pennsylvania state ACA marketplace broker login</div>
+    <div class="resource-tags"><span class="rtag" style="background:#EDE9FE;color:#5B21B6">State Exchange</span></div>
+    <a class="resource-link" href="https://pennie.com/broker-assister-login-guide/" target="_blank">Open Portal →</a>
+  </div>
+  <div class="resource-card" data-cats="exchanges">
+    <div class="resource-name">Virginia Marketplace</div>
+    <div class="resource-desc">Virginia state ACA marketplace agent portal</div>
+    <div class="resource-tags"><span class="rtag" style="background:#EDE9FE;color:#5B21B6">State Exchange</span></div>
+    <a class="resource-link" href="https://www.marketplace.virginia.gov/agents" target="_blank">Open Portal →</a>
+  </div>
+  <div class="resource-card" data-cats="exchanges">
+    <div class="resource-name">GeoBlue Travel Insurance</div>
+    <div class="resource-desc">International travel health insurance. Agent: 259293</div>
+    <div class="resource-tags"><span class="rtag" style="background:#DBEAFE;color:#1E40AF">Travel</span></div>
+    <a class="resource-link" href="https://geobluetravelinsurance.com/agentHub/login/login.cfm" target="_blank">Open Portal →</a>
+  </div>
+</div>
+
+<div class="section-header">📄 Forms &amp; Enrollment Links</div>
+<div class="resource-grid">
+  <div class="resource-card" data-cats="forms">
+    <div class="resource-name">Client Intake Application</div>
+    <div class="resource-desc">Faith Insurance Solutions client intake form — share with clients at first contact</div>
+    <div class="resource-tags"><span class="rtag" style="background:#D1FAE5;color:#065F46">Client Intake</span></div>
+    <a class="resource-link" href="https://app.theatlascrm.com/v2/preview/7VL6T6EHcFQ9PrQJyxyw" target="_blank">Open Form →</a>
+  </div>
+  <div class="resource-card" data-cats="forms">
+    <div class="resource-name">Medicare Part B Application</div>
+    <div class="resource-desc">SSA.gov official Medicare Part B online enrollment application</div>
+    <div class="resource-tags"><span class="rtag" style="background:#DBEAFE;color:#1E40AF">Medicare</span><span class="rtag" style="background:#FEE2E2;color:#991B1B">SSA.gov</span></div>
+    <a class="resource-link" href="https://secure.ssa.gov/mpboa/medicare-part-b-online-application/form" target="_blank">Open Form →</a>
+  </div>
+  <div class="resource-card" data-cats="forms">
+    <div class="resource-name">Americas Choice Enrollment</div>
+    <div class="resource-desc">Americas Choice enrollment portal via 1enrollment</div>
+    <div class="resource-tags"><span class="rtag" style="background:#DBEAFE;color:#1E40AF">Enrollment</span></div>
+    <a class="resource-link" href="https://www.1enrollment.com/index.cfm?id=701935" target="_blank">Open Form →</a>
+  </div>
+</div>
+
+<div class="section-header">💼 Back Office &amp; Commissions</div>
+<div class="resource-grid">
+  <div class="resource-card" data-cats="backoffice">
+    <div class="resource-name">The Atlas CRM</div>
+    <div class="resource-desc">Primary CRM for client management and sales tracking</div>
+    <div class="resource-tags"><span class="rtag" style="background:#D1FAE5;color:#065F46">CRM</span></div>
+    <a class="resource-link" href="https://app.theatlascrm.com" target="_blank">Open Portal →</a>
+  </div>
+  <div class="resource-card" data-cats="backoffice">
+    <div class="resource-name">Comtrack IO</div>
+    <div class="resource-desc">Commission tracking and reporting platform</div>
+    <div class="resource-tags"><span class="rtag" style="background:#FEF3C7;color:#92400E">Commissions</span></div>
+    <a class="resource-link" href="http://www.comtrack.io/" target="_blank">Open Portal →</a>
+  </div>
+  <div class="resource-card" data-cats="backoffice">
+    <div class="resource-name">Mutual Protect / Prosperity</div>
+    <div class="resource-desc">Producer gateway for back-office and commission management</div>
+    <div class="resource-tags"><span class="rtag" style="background:#FEF3C7;color:#92400E">Back Office</span></div>
+    <a class="resource-link" href="https://producergateway.com/" target="_blank">Open Portal →</a>
+  </div>
+  <div class="resource-card" data-cats="backoffice">
+    <div class="resource-name">BCBS Nebraska Producer</div>
+    <div class="resource-desc">BCBS Nebraska agent/producer portal. Agent: 40981-50950</div>
+    <div class="resource-tags"><span class="rtag" style="background:#DBEAFE;color:#1E40AF">BCBS</span></div>
+    <a class="resource-link" href="https://social.webcomserver.com/wpm/userHome.do?tenantName=bcbsne" target="_blank">Open Portal →</a>
+  </div>
+  <div class="resource-card" data-cats="backoffice">
+    <div class="resource-name">BCBS of Michigan</div>
+    <div class="resource-desc">BCBS Michigan agent portal</div>
+    <div class="resource-tags"><span class="rtag" style="background:#DBEAFE;color:#1E40AF">BCBS</span></div>
+    <a class="resource-link" href="https://agentportal.bcbsm.com/s/login/" target="_blank">Open Portal →</a>
+  </div>
+  <div class="resource-card" data-cats="backoffice">
+    <div class="resource-name">BCBS of Montana</div>
+    <div class="resource-desc">BCBS Montana producer portal</div>
+    <div class="resource-tags"><span class="rtag" style="background:#DBEAFE;color:#1E40AF">BCBS</span></div>
+    <a class="resource-link" href="https://www.bcbsmt.com/producer" target="_blank">Open Portal →</a>
+  </div>
+  <div class="resource-card" data-cats="backoffice">
+    <div class="resource-name">BCBS of North Carolina</div>
+    <div class="resource-desc">BCBS NC producers resource center</div>
+    <div class="resource-tags"><span class="rtag" style="background:#DBEAFE;color:#1E40AF">BCBS</span></div>
+    <a class="resource-link" href="http://www.bcbsnc.com/producers/" target="_blank">Open Portal →</a>
+  </div>
+  <div class="resource-card" data-cats="backoffice">
+    <div class="resource-name">Principal Financial</div>
+    <div class="resource-desc">Principal financial professional portal</div>
+    <div class="resource-tags"><span class="rtag" style="background:#FEF3C7;color:#92400E">Financial</span></div>
+    <a class="resource-link" href="https://home.finpro.principal.com/" target="_blank">Open Portal →</a>
+  </div>
+</div>
+
+
+<div class="section-header">🎯 Lead Generation</div>
+<div class="resource-grid">
+  <div class="resource-card" data-cats="leadgen">
+    <div class="resource-name">Facebook Groups</div>
+    <div class="resource-desc">Join local Buy/Sell groups, Moms groups, and Networking groups. Engage genuinely — comment, answer questions, build trust before pitching.</div>
+    <div class="resource-tags"><span class="rtag" style="background:#DBEAFE;color:#1E40AF">Social Media</span><span class="rtag" style="background:#D1FAE5;color:#065F46">Free</span></div>
+  </div>
+  <div class="resource-card" data-cats="leadgen">
+    <div class="resource-name">Chamber of Commerce &amp; BNI</div>
+    <div class="resource-desc">Attend local Chamber meetings and BNI (Business Network International) chapters. Great for referral relationships with other business owners.</div>
+    <div class="resource-tags"><span class="rtag" style="background:#FEF3C7;color:#92400E">Networking</span><span class="rtag" style="background:#D1FAE5;color:#065F46">Referrals</span></div>
+  </div>
+  <div class="resource-card" data-cats="leadgen">
+    <div class="resource-name">Senior Center Events</div>
+    <div class="resource-desc">Set up monthly events at local senior centers — birthday parties, bingo night, Taco Tuesday, etc. Ask to speak with the event coordinator and offer to sponsor 1 event per month. Build the relationship before selling.</div>
+    <div class="resource-tags"><span class="rtag" style="background:#EDE9FE;color:#5B21B6">T65 / Medicare</span><span class="rtag" style="background:#FEF3C7;color:#92400E">Community</span></div>
+  </div>
+  <div class="resource-card" data-cats="leadgen">
+    <div class="resource-name">Local Churches</div>
+    <div class="resource-desc">Connect with local churches to offer Medicare seminars or sponsor bulletin boards/billboards. Churches have built-in trust with their congregation — a warm intro goes a long way.</div>
+    <div class="resource-tags"><span class="rtag" style="background:#EDE9FE;color:#5B21B6">T65 / Medicare</span><span class="rtag" style="background:#D1FAE5;color:#065F46">Community</span></div>
+  </div>
+  <div class="resource-card" data-cats="leadgen">
+    <div class="resource-name">Small Business Lists &amp; Cold Calling</div>
+    <div class="resource-desc">Use AI scrapers and Google dorking to build small business call lists. Target contractors, associations, and unions for group and self-employed health coverage. Great source: local business license databases, LinkedIn, and Google Maps scraping.</div>
+    <div class="resource-tags"><span class="rtag" style="background:#FEE2E2;color:#991B1B">Cold Outreach</span><span class="rtag" style="background:#DBEAFE;color:#1E40AF">Group / U65</span></div>
+  </div>
+</div>
+
+</div><!-- end panelAll -->
+
+<div class="footer">Faith Insurance Solutions · All Resources · 813-397-8750</div>
+</div>
+
+<script>
+function showCat(cat){
+  // update active button
+  document.querySelectorAll('.cat-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('cat'+cat.charAt(0).toUpperCase()+cat.slice(1))?.classList.add('active');
+  if(cat==='all'){
+    document.getElementById('catAll').classList.add('active');
+  }
+
+  // filter cards
+  const cards = document.querySelectorAll('.resource-card');
+  let shown = 0;
+  cards.forEach(c=>{
+    const cats = c.dataset.cats || '';
+    const show = cat==='all' || cats.includes(cat);
+    c.style.display = show ? '' : 'none';
+    if(show) shown++;
+  });
+
+  // hide/show section headers based on visible cards
+  document.querySelectorAll('.section-header').forEach(h=>{
+    let next = h.nextElementSibling;
+    let hasVisible = false;
+    while(next && next.classList.contains('resource-grid')){
+      next.querySelectorAll('.resource-card').forEach(c=>{
+        if(c.style.display !== 'none') hasVisible = true;
+      });
+      next = next.nextElementSibling;
+    }
+    h.style.display = hasVisible ? '' : 'none';
+    // also hide the grid if no visible
+    let grid = h.nextElementSibling;
+    while(grid && grid.classList.contains('resource-grid')){
+      const visCount = [...grid.querySelectorAll('.resource-card')].filter(c=>c.style.display!=='none').length;
+      grid.style.display = visCount > 0 ? '' : 'none';
+      grid = grid.nextElementSibling;
+    }
+  });
+
+  document.getElementById('countLabel').textContent = shown + ' resources';
+}
+
+function filterCards(){
+  const q = document.getElementById('searchInput').value.toLowerCase();
+  // activate "All" cat
+  document.querySelectorAll('.cat-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('catAll').classList.add('active');
+
+  let shown = 0;
+  document.querySelectorAll('.resource-card').forEach(c=>{
+    const text = c.innerText.toLowerCase();
+    const show = !q || text.includes(q);
+    c.style.display = show ? '' : 'none';
+    if(show) shown++;
+  });
+
+  document.querySelectorAll('.section-header').forEach(h=>{
+    let grid = h.nextElementSibling;
+    let hasVisible = false;
+    while(grid && grid.classList.contains('resource-grid')){
+      const vis = [...grid.querySelectorAll('.resource-card')].filter(c=>c.style.display!=='none').length;
+      if(vis>0) hasVisible = true;
+      grid.style.display = vis>0 ? '' : 'none';
+      grid = grid.nextElementSibling;
+    }
+    h.style.display = hasVisible ? '' : 'none';
+  });
+
+  document.getElementById('countLabel').textContent = shown + ' resources';
+}
+
+// Init count
+window.addEventListener('DOMContentLoaded',()=>{
+  const total = document.querySelectorAll('.resource-card').length;
+  document.getElementById('countLabel').textContent = total + ' resources';
+});
+</script>
+</body>
+</html>

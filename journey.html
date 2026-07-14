@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#1E3A5F">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="FI Journey">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Faith Insurance Solutions — Prospect to Client Journey</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif; background: #F0F4FF; color: #1a1a1a; min-height: 100vh; }
+
+  /* TOP BAR */
+  .topbar { background: #1E3A5F; color: white; padding: 16px 28px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 8px rgba(0,0,0,0.2); }
+  .topbar h1 { font-size: 17px; font-weight: 700; letter-spacing: 0.3px; }
+  .topbar p { font-size: 12px; opacity: 0.65; margin-top: 2px; }
+  .topbar-right { font-size: 11px; opacity: 0.5; text-align: right; }
+
+  /* JOURNEY RAIL */
+  .journey-rail { background: white; border-bottom: 1px solid #dde3f5; padding: 14px 24px; overflow-x: auto; display: flex; align-items: center; gap: 0; }
+  .stage-pill { display: flex; align-items: center; }
+  .stage-btn { display: flex; flex-direction: column; align-items: center; cursor: pointer; padding: 8px 12px; border-radius: 10px; min-width: 88px; transition: all 0.18s; background: #F0F4FF; border: 2px solid #C8D5F8; }
+  .stage-btn:hover { background: #E2EAFF; border-color: #4361ee; transform: translateY(-1px); }
+  .stage-btn.active { background: #1E3A5F; border-color: #1E3A5F; color: white; transform: translateY(-2px); box-shadow: 0 4px 14px rgba(30,58,95,0.35); }
+  .stage-btn .snum { font-size: 9px; font-weight: 800; letter-spacing: 1px; opacity: 0.6; text-transform: uppercase; }
+  .stage-btn .sname { font-size: 10px; font-weight: 700; margin-top: 2px; text-align: center; line-height: 1.3; }
+  .stage-btn .sicon { font-size: 18px; margin-bottom: 2px; }
+  .arrow { color: #b0bcde; font-size: 14px; padding: 0 2px; flex-shrink: 0; }
+
+  /* MAIN CONTENT */
+  .main { max-width: 1100px; margin: 0 auto; padding: 24px 20px; }
+
+  /* DETAIL CARD */
+  .detail-card { background: white; border-radius: 16px; box-shadow: 0 2px 20px rgba(30,58,95,0.1); overflow: hidden; display: none; }
+  .detail-card.visible { display: block; }
+
+  .card-header { padding: 20px 24px 14px; display: flex; align-items: flex-start; gap: 14px; }
+  .card-icon { font-size: 36px; }
+  .card-title { font-size: 22px; font-weight: 800; color: #1E3A5F; }
+  .card-sub { font-size: 13px; color: #666; margin-top: 3px; }
+
+  .highlight-bar { margin: 0 24px 16px; background: #EEF2FF; border-left: 4px solid #1E3A5F; border-radius: 0 8px 8px 0; padding: 10px 14px; font-size: 13px; font-weight: 600; color: #1E3A5F; }
+
+  /* TABS */
+  .tabs { display: flex; gap: 6px; padding: 0 24px 14px; flex-wrap: wrap; }
+  .tab { padding: 6px 14px; border-radius: 20px; font-size: 12px; font-weight: 600; cursor: pointer; border: 2px solid #dde; color: #555; background: white; transition: all 0.15s; }
+  .tab:hover { border-color: #aab; }
+  .tab[data-tab="steps"].active { background: #1E3A5F; border-color: #1E3A5F; color: white; }
+  .tab[data-tab="ghl"].active { background: #5C2D91; border-color: #5C2D91; color: white; }
+  .tab[data-tab="ai"].active { background: #0070C0; border-color: #0070C0; color: white; }
+  .tab[data-tab="agent"].active { background: #107C10; border-color: #107C10; color: white; }
+  .tab[data-tab="tools"].active { background: #B7410E; border-color: #B7410E; color: white; }
+
+  /* TAB CONTENT */
+  .tab-panel { display: none; padding: 0 24px 24px; }
+  .tab-panel.visible { display: block; }
+
+  .items-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .item-row { display: flex; gap: 10px; align-items: flex-start; font-size: 13.5px; line-height: 1.55; padding: 10px 12px; border-radius: 8px; background: #F8F9FF; }
+  .item-row:nth-child(even) { background: #F3F5FF; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; margin-top: 5px; }
+  .dot-steps { background: #1E3A5F; }
+  .dot-ghl { background: #5C2D91; }
+  .dot-ai { background: #0070C0; }
+  .dot-agent { background: #107C10; }
+  .dot-tools { background: #B7410E; }
+
+  .tool-badge { display: inline-block; background: #FEF3EE; color: #B7410E; border: 1px solid #F4C5AD; border-radius: 20px; padding: 2px 10px; font-size: 11px; font-weight: 700; margin-right: 6px; margin-bottom: 4px; }
+  .tool-row { display: flex; align-items: flex-start; flex-wrap: wrap; gap: 4px; padding: 10px 12px; border-radius: 8px; background: #FFF8F5; border: 1px solid #F8DDD0; font-size: 13px; }
+  .tool-row-label { font-weight: 700; color: #B7410E; font-size: 12px; min-width: 120px; margin-top: 3px; }
+
+  /* WELCOME CARD */
+  .welcome-card { background: white; border-radius: 16px; padding: 40px; text-align: center; box-shadow: 0 2px 20px rgba(30,58,95,0.08); }
+  .welcome-card h2 { font-size: 22px; color: #1E3A5F; margin-bottom: 10px; }
+  .welcome-card p { color: #888; font-size: 14px; }
+  .welcome-card .arrow-hint { font-size: 28px; margin-bottom: 16px; }
+
+  /* LEGEND */
+  .legend { display: flex; gap: 20px; flex-wrap: wrap; margin-top: 20px; padding: 14px 18px; background: white; border-radius: 12px; box-shadow: 0 1px 8px rgba(0,0,0,0.06); }
+  .legend-item { display: flex; align-items: center; gap: 7px; font-size: 12px; color: #555; font-weight: 600; }
+  .leg-dot { width: 11px; height: 11px; border-radius: 50%; }
+
+  /* FOOTER */
+  .footer { text-align: center; padding: 24px; font-size: 11px; color: #aaa; margin-top: 20px; }
+
+  /* ── EDIT MODE ─────────────────────────────────────── */
+  .edit-bar { display:none; background:#fff3cd; border-bottom:2px solid #e6ac00; padding:8px 24px; font-size:13px; color:#7a5c00; font-weight:600; align-items:center; gap:12px; }
+  .edit-bar.visible { display:flex; }
+  .edit-bar span { flex:1; }
+  .edit-btn { padding:6px 16px; border-radius:20px; border:none; cursor:pointer; font-size:12px; font-weight:700; }
+  .btn-edit-on  { background:#1E3A5F; color:white; }
+  .btn-edit-off { background:#888; color:white; }
+  .btn-save     { background:#107C10; color:white; }
+
+  body.editing .item-text { border-bottom:1.5px dashed #4361ee; outline:none; min-width:40px; cursor:text; }
+  body.editing .item-text:focus { background:#f0f7ff; border-radius:3px; }
+  body.editing .highlight-bar { outline:1px dashed #4361ee; cursor:text; }
+  body.editing .highlight-bar:focus { background:#eef6ff; }
+  body.editing .card-title { outline:1px dashed #4361ee; cursor:text; }
+  body.editing .card-title:focus { background:#eef6ff; border-radius:4px; }
+  body.editing .card-sub { outline:1px dashed #999; cursor:text; }
+
+  .del-btn { display:none; margin-left:8px; color:#cc2200; cursor:pointer; font-size:13px; font-weight:900; flex-shrink:0; line-height:1; padding:2px 5px; border-radius:4px; }
+  .del-btn:hover { background:#ffeeee; }
+  body.editing .del-btn { display:inline-block; }
+
+  .add-item-row { display:none; padding:4px 0 0 24px; }
+  body.editing .add-item-row { display:block; }
+  .add-item-btn { background:none; border:1.5px dashed #4361ee; color:#4361ee; border-radius:8px; padding:5px 14px; font-size:12px; font-weight:600; cursor:pointer; width:100%; margin-top:4px; }
+  .add-item-btn:hover { background:#f0f4ff; }
+
+  .tool-del-btn { display:none; color:#cc2200; cursor:pointer; font-size:11px; margin-left:6px; }
+  body.editing .tool-del-btn { display:inline; }
+  body.editing .tool-row-label { outline:1px dashed #999; cursor:text; }
+  body.editing .tool-badge { outline:1px dashed #B7410E; cursor:text; }
+</style>
+
+  <style>
+    /* PWA Mobile Enhancements */
+    @media (max-width: 600px) {
+      .topbar { padding: 10px 14px !important; flex-wrap: wrap; gap: 8px; }
+      .topbar h1 { font-size: 14px !important; }
+      .stage-grid { grid-template-columns: repeat(3, 1fr) !important; gap: 6px !important; }
+      .stage-btn { padding: 8px 4px !important; font-size: 10px !important; }
+      .tab-bar { gap: 4px !important; flex-wrap: wrap; }
+      .tab-btn { padding: 7px 10px !important; font-size: 11px !important; }
+      .content-panel { padding: 16px !important; }
+      .stage-title { font-size: 20px !important; }
+      body { padding-bottom: 80px; }
+    }
+    /* Smooth scrolling for mobile */
+    html { scroll-behavior: smooth; -webkit-overflow-scrolling: touch; }
+    /* Prevent text selection on tap */
+    .stage-btn, .tab-btn { -webkit-tap-highlight-color: transparent; user-select: none; }
+  </style>
+</head>
+<body>
+  <!-- PWA Install Banner -->
+  <div id="install-banner" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#1E3A5F;color:white;padding:14px 20px;z-index:9999;align-items:center;justify-content:space-between;box-shadow:0 -2px 12px rgba(0,0,0,0.3);font-family:Arial,sans-serif;">
+    <div>
+      <div style="font-weight:bold;font-size:15px;">📱 Install this app</div>
+      <div style="font-size:12px;opacity:0.85;margin-top:2px;">Add Faith Insurance Journey to your home screen</div>
+    </div>
+    <div style="display:flex;gap:10px;align-items:center;">
+      <button onclick="document.getElementById('install-banner').style.display='none'" style="background:transparent;color:rgba(255,255,255,0.7);border:none;font-size:22px;cursor:pointer;padding:0 4px;">✕</button>
+      <button onclick="installApp()" style="background:#C9973F;color:white;border:none;padding:10px 20px;border-radius:8px;font-weight:bold;cursor:pointer;font-size:14px;">Install</button>
+    </div>
+  </div>
+
+<div class="topbar">
+  <div style="display:flex;align-items:center;gap:14px;">
+    <a href="index.html" style="color:white;text-decoration:none;font-size:13px;opacity:.8;white-space:nowrap;">← Portal</a>
+    <div>
+      <h1>Faith Insurance Solutions — Prospect → Client Journey</h1>
+      <p>Click a stage to explore process steps, The Atlas actions, AI tools, and agent training</p>
+    </div>
+  </div>
+  <div style="display:flex;align-items:center;gap:10px;">
+    <div class="topbar-right" style="text-align:right;">9 Stages<br>The Atlas Powered</div>
+    <button class="edit-btn btn-edit-on" onclick="toggleEdit()" id="editToggleBtn" title="Enter Edit Mode">✏️ Edit</button>
+  </div>
+</div>
+
+
+<div class="edit-bar" id="editBar">
+  <span>✏️ <strong>Edit Mode ON</strong> — Click any text to edit. Use + to add items, ✕ to delete them.</span>
+  <button class="edit-btn btn-save" onclick="saveToFile()">💾 Download Updated File</button>
+  <button class="edit-btn btn-edit-off" onclick="toggleEdit()">✕ Done Editing</button>
+</div>
+<div class="journey-rail" id="rail"></div>
+
+<div class="main">
+  <div class="welcome-card" id="welcome">
+    <div class="arrow-hint">☝️</div>
+    <h2>Select a stage to get started</h2>
+    <p>Each stage includes the process steps, The Atlas CRM &amp; automation actions, AI tools, and agent training notes.</p>
+  </div>
+
+  <div class="detail-card" id="detail">
+    <div class="card-header">
+      <div class="card-icon" id="d-icon"></div>
+      <div>
+        <div class="card-title" id="d-title"></div>
+        <div class="card-sub" id="d-sub"></div>
+      </div>
+    </div>
+    <div class="highlight-bar" id="d-highlight"></div>
+    <div class="tabs">
+      <div class="tab active" data-tab="steps">📋 Process Steps</div>
+      <div class="tab" data-tab="ghl">🔧 The Atlas</div>
+      <div class="tab" data-tab="ai">🤖 AI Tools</div>
+      <div class="tab" data-tab="agent">🧑‍🏫 Agent Training</div>
+      <div class="tab" data-tab="tools">🛠️ Tech Stack</div>
+    </div>
+    <div class="tab-panel visible" id="panel-steps"></div>
+    <div class="tab-panel" id="panel-ghl"></div>
+    <div class="tab-panel" id="panel-ai"></div>
+    <div class="tab-panel" id="panel-agent"></div>
+    <div class="tab-panel" id="panel-tools"></div>
+  </div>
+
+  <div class="legend">
+    <div class="legend-item"><div class="leg-dot" style="background:#1E3A5F"></div>Process Steps</div>
+    <div class="legend-item"><div class="leg-dot" style="background:#5C2D91"></div>The Atlas CRM</div>
+    <div class="legend-item"><div class="leg-dot" style="background:#0070C0"></div>AI Tools</div>
+    <div class="legend-item"><div class="leg-dot" style="background:#107C10"></div>Agent Training</div>
+    <div class="legend-item"><div class="leg-dot" style="background:#B7410E"></div>Tech Stack</div>
+  </div>
+</div>
+
+<div class="footer">Faith Insurance Solutions — Prospect to Client Journey &nbsp;|&nbsp; Powered by The Atlas &nbsp;|&nbsp; Confidential</div>
+
+<script>
+const stages = [
+  {
+    num:"01", icon:"🎯", name:"Lead Generation",
+    sub:"Fill the top of funnel consistently",
+    highlight:"Speed to lead: first contact within 5 minutes doubles your close rate",
+    steps:[
+      "Identify all lead sources: referrals, social media, paid ads, networking events, purchased lists",
+      "Build a structured referral program with existing clients — offer incentives for warm introductions",
+      "Run targeted ad campaigns on Facebook, Google, and LinkedIn with dedicated landing pages",
+      "Attend community and networking events on a consistent, scheduled basis",
+      "Ensure every lead source routes directly into The Atlas automatically"
+    ],
+    ghl:[
+      "The Atlas Pipeline: New lead auto-enters the 'New Lead' stage with source tag applied",
+      "The Atlas Round Robin: Lead auto-assigned to next available agent in rotation",
+      "The Atlas Workflow: Day 0 welcome SMS + email fires within minutes of lead entry",
+      "The Atlas Tags: Lead tagged by product interest (life, auto, health, commercial, Medicare)",
+      "The Atlas Task: Follow-up task auto-created and assigned to agent within 1 hour"
+    ],
+    ai:[
+      "The Atlas AI (Conversation AI): Chatbot on website captures lead info 24/7 and routes to pipeline",
+      "The Atlas AI: Automatically scores and qualifies incoming leads from ad campaigns",
+      "ChatGPT / Claude: Draft personalized first-touch outreach messages by lead source",
+      "The Atlas AI: Suggests optimal contact time based on lead source and timezone data"
+    ],
+    tools:[
+      { label: "CRM & Pipeline", tools: "The Atlas (Pipelines, Tags, Automations)" },
+      { label: "Lead Capture", tools: "The Atlas Funnels & Landing Pages, Facebook Lead Ads" },
+      { label: "SMS & Email", tools: "The Atlas SMS, Rackspace Email (@chcquotes.com)" },
+      { label: "Social Media", tools: "The Atlas Social Planner, Facebook, Instagram" },
+      { label: "Video Meetings", tools: "Zoom" },
+      { label: "Agent Resources", tools: "CHCagents.com (Quick Links → Training Events)" },
+      { label: "AI Introduction", tools: "Claude (claude.ai) — start here for drafting outreach" }
+    ],
+    agent:[
+      "Log EVERY lead in The Atlas — if it's not in the pipeline, it doesn't exist",
+      "Source quality hierarchy: referrals > organic > paid — prioritize your time accordingly",
+      "The 5-minute rule is non-negotiable: contact within 5 min doubles your close rate",
+      "Practice The Atlas entry workflow until it takes you under 60 seconds per lead",
+      "Lead credits are earned through CHC — must be submitted in TopBroker to qualify"
+    ]
+  },
+  {
+    num:"02", icon:"📞", name:"First Contact",
+    sub:"Speed and persistence win here",
+    highlight:"6 touches over 10 days before moving any lead to long-term nurture",
+    steps:[
+      "Call within 5 minutes of lead arriving in The Atlas — this is the rule, no exceptions",
+      "No answer: leave a brief, confident voicemail then immediately send a text",
+      "Send a personalized email within 1 hour of lead coming in",
+      "Send client intake application link to collect their information: app.theatlascrm.com/v2/preview/7VL6T6EHcFQ9PrQJyxyw",
+      "Minimum 6 contact attempts over 10 days across call, text, and email",
+      "Track every attempt with notes in The Atlas before moving on"
+    ],
+    ghl:[
+      "The Atlas Activity Log: Log every call attempt with timestamp, channel, and outcome",
+      "The Atlas Workflow: Auto-trigger 10-day multi-touch sequence if no response (Day 1, 3, 5, 7, 10)",
+      "The Atlas Pipeline: Update lead stage after each interaction",
+      "The Atlas Calendar: Set callback task for any specific time prospect requests",
+      "The Atlas Tag + Workflow: Tag 'No Response' after full sequence → move to long-term nurture campaign"
+    ],
+    ai:[
+      "The Atlas AI / ChatGPT: Generate personalized voicemail scripts by lead source and product type",
+      "The Atlas AI: Draft text and email follow-ups tailored to each lead's profile",
+      "The Atlas Conversation AI: Handle initial text replies and qualify automatically",
+      "The Atlas AI: Transcribe call recordings and summarize key points to the contact record"
+    ],
+    tools:[
+      { label: "Calling / Dialer", tools: "The Atlas Power Dialer (built-in)" },
+      { label: "Video Calls", tools: "Zoom" },
+      { label: "SMS", tools: "The Atlas SMS (built-in)" },
+      { label: "Email", tools: "Rackspace (@chcquotes.com company email), The Atlas Email" },
+      { label: "Automation", tools: "The Atlas Workflows (multi-touch sequences)" },
+      { label: "Team Chat", tools: "WhatsApp" },
+      { label: "AI Scripts", tools: "Claude (claude.ai) — voicemail scripts, text drafts, email copy" }
+    ],
+    agent:[
+      "Practice your first-contact script until it sounds natural, not like a script",
+      "On voicemail: tone matters more than exact words — confident and warm beats scripted",
+      "Learn the difference between a 'not now' and a true 'no' prospect",
+      "Never let a lead sit in The Atlas without a clearly defined next action attached"
+    ]
+  },
+  {
+    num:"03", icon:"🤝", name:"Appointment Setting",
+    sub:"Qualify fast and get on the calendar",
+    highlight:"Propose specific times — never ask 'when are you free?'",
+    steps:[
+      "Run a 5-10 min qualification call: budget, timeline, current coverage, decision authority",
+      "Identify the core pain point or triggering event behind their inquiry",
+      "Propose a specific time: 'I have Tuesday at 2pm or Wednesday at 10am — which works?'",
+      "Send The Atlas Calendar booking link or confirm time immediately on the call",
+      "Confirm appointment 24 hours before via automated The Atlas text"
+    ],
+    ghl:[
+      "The Atlas Pipeline: Move lead to 'Appointment Set' stage immediately after booking",
+      "The Atlas Notes: Log qualification notes, pain points, and product interest in contact record",
+      "The Atlas Calendar: Book directly into agent calendar; auto-confirmation email/text sent",
+      "The Atlas Workflow: Trigger pre-appointment email with agenda and what to prepare",
+      "The Atlas Workflow: Automated reminder texts at 24h and 2h before appointment"
+    ],
+    ai:[
+      "The Atlas AI Booking Bot: Automatically schedules appointments from text conversations",
+      "ChatGPT / Claude: Suggests qualification questions based on lead source and product type",
+      "The Atlas AI: Drafts pre-appointment educational content tailored to prospect type",
+      "The Atlas Workflow + AI: Agent prep summary sent 30 minutes before every appointment"
+    ],
+    tools:[
+      { label: "Calendar & Booking", tools: "The Atlas Calendar & Booking Links" },
+      { label: "Video Meetings", tools: "Zoom" },
+      { label: "Reminders", tools: "The Atlas Workflows (SMS + email at 24h and 2h)" },
+      { label: "AI Booking Bot", tools: "The Atlas AI Booking Bot (text-to-appt automation)" },
+      { label: "Team Chat", tools: "WhatsApp" },
+      { label: "AI Prep", tools: "Claude (claude.ai) — pre-appointment content and qualification scripts" }
+    ],
+    agent:[
+      "Learn to identify the 'triggering event' — it drives urgency and the close",
+      "Always have your The Atlas calendar link ready — send it immediately on agreement",
+      "Track your appointment set rate in The Atlas monthly reports and work to improve it",
+      "'Tuesday 2pm or Wednesday 10am?' — always offer two specific times"
+    ]
+  },
+  {
+    num:"04", icon:"🔍", name:"Needs Analysis",
+    sub:"The foundation of every good sale",
+    highlight:"A rushed fact-find is the #1 cause of policy lapses — never skip it",
+    steps:[
+      "Review all The Atlas contact notes and history before the appointment",
+      "Build rapport for the first 5 minutes — no business talk yet",
+      "Complete your fact-find form: income, dependents, assets, current coverage, goals",
+      "Ask open-ended questions and actively listen — do not pitch yet",
+      "Identify coverage gaps and the emotional 'why' behind their need",
+      "Confirm all decision-makers are present before proceeding"
+    ],
+    ghl:[
+      "The Atlas Custom Fields: Log fact-find data into structured fields on the contact record",
+      "The Atlas Notes: Document emotional motivators and family situation alongside financial data",
+      "The Atlas Attachments: Upload completed fact-find form directly to the contact record",
+      "The Atlas Pipeline: Update stage to 'Needs Analysis Complete' when done",
+      "The Atlas Workflow: Trigger pre-quote checklist task for agent after stage update"
+    ],
+    ai:[
+      "The Atlas AI / Claude: Analyze fact-find notes and suggest potential coverage gaps",
+      "The Atlas Call AI: Transcribe and summarize the fact-find meeting automatically",
+      "ChatGPT: Cross-reference prospect profile with your product portfolio for fit analysis",
+      "The Atlas AI: Flag if critical fact-find fields are empty before moving to quote stage"
+    ],
+    tools:[
+      { label: "CRM Notes & Fields", tools: "The Atlas Contact Record & Custom Fields" },
+      { label: "Video Meetings", tools: "Zoom (screen share for virtual fact-finds)" },
+      { label: "Documents", tools: "DocHub (completing forms manually), Google Drive (storage)" },
+      { label: "File Storage", tools: "The Atlas (client contact folder), Google Drive, Dropbox" },
+      { label: "AI Analysis", tools: "Claude (claude.ai) — summarize notes, flag coverage gaps, prep quotes" }
+    ],
+    agent:[
+      "This stage is the foundation — a thorough fact-find prevents wrong-fit sales",
+      "Active listening: your goal is to understand completely, not to impress",
+      "Know the product portfolio well enough to mentally map solutions while listening",
+      "Never move to quote without completing the full fact-find — time pressure is not an excuse"
+    ]
+  },
+  {
+    num:"05", icon:"📊", name:"Quote & Presentation",
+    sub:"Tailor the solution, present clearly, ask for the decision",
+    highlight:"Quote-to-close below 40%? Audit your presentation — not your prices",
+    steps:[
+      "Build 2-3 quote options at different price points — give choice, not an ultimatum",
+      "Lead with the benefit to the client, not the premium cost",
+      "Use visual comparison tools to make coverage differences clear",
+      "Address the 'what happens if I don't have this?' scenario directly",
+      "Welcome and invite every question — never rush through the presentation",
+      "Ask for the decision at the end of every single presentation"
+    ],
+    ghl:[
+      "The Atlas Attachments: Log all quote documents to the contact record",
+      "The Atlas Pipeline: Update stage to 'Quote Presented'",
+      "The Atlas Workflow: Auto-trigger 24-48h follow-up task if contact goes quiet",
+      "The Atlas Notes: Log the prospect's specific objections for manager coaching review",
+      "The Atlas Email: Auto-send post-presentation summary email with quote attached"
+    ],
+    ai:[
+      "ChatGPT / Claude: Generate comparison summary documents from fact-find data",
+      "The Atlas AI / ChatGPT: Suggest objection responses based on what was raised",
+      "The Atlas AI: Draft custom follow-up email summarizing the presentation",
+      "[Quoting Platform AI]: Auto-generate quote comparisons across carriers"
+    ],
+    tools:[
+      { label: "Medicare Quoting", tools: "SunFire (110+ carriers), MyHealthPlan (MA, Supp, Part D), Integrity Platform, CSG Actuarial" },
+      { label: "ACA / Health", tools: "HealthSherpa (join code: d3bb), TopBroker, Georgia Access, Virginia Access, Quotit" },
+      { label: "Life Insurance", tools: "iPipeline, JSAonline (Jack Schroeder & Associates)" },
+      { label: "Carrier Portals", tools: "UHC, Humana, Aetna, Cigna, Anthem, Wellcare, Allstate, Manhattan Life, Ameritas, OneShare, America's Choice, IHP, Ambetter, GTL, Kemper, Mutual of Omaha, Florida Blue" },
+      { label: "Presentation", tools: "Zoom (screen share), The Atlas Proposals, DocHub" },
+      { label: "AI Comparison Docs", tools: "Claude (claude.ai) — build side-by-side comparisons and summaries" }
+    ],
+    agent:[
+      "Present 3 options: good, better, best — always anchor on the middle",
+      "'Based on what you shared, here's what I'd do for YOUR family...' — make it personal",
+      "NatGen opener: 'Are you familiar with Anthem? National General is the administrator — they handle all billing and customer service.'",
+      "Key objection handler: 'The price is based on your good health. A soft application locks in your rate — it takes just a few minutes.'",
+      "Know your top 10 objections cold — rehearse your responses daily",
+      "Track quote-to-close ratio in The Atlas. Below 40%? Audit your presentation."
+    ]
+  },
+  {
+    num:"06", icon:"💬", name:"Follow-Up & Objections",
+    sub:"Where average agents quit and great agents win",
+    highlight:"Most sales happen on follow-up contact #4 through #6 — never stop early",
+    steps:[
+      "Follow up within 24 hours if no decision was made after presenting",
+      "Multi-touch approach: call, text, email — vary the medium every time",
+      "Acknowledge objections before addressing — never argue or dismiss",
+      "Bring in a manager or senior agent for high-value or difficult objections",
+      "Provide social proof: testimonials, reviews, carrier ratings",
+      "Set a clear decision deadline with the prospect to create healthy urgency"
+    ],
+    ghl:[
+      "The Atlas Activity Log: Log every follow-up attempt with outcome and notes",
+      "The Atlas Tags: Tag objections by type — builds coaching and product insight data",
+      "The Atlas Workflow: Auto-trigger value-add drip campaign for 'thinking about it' contacts",
+      "The Atlas Pipeline: Flag high-value stalled deals for manager review",
+      "The Atlas Workflow: Set 30/60/90-day automated check-in if prospect goes fully cold"
+    ],
+    ai:[
+      "The Atlas AI / ChatGPT: Draft personalized follow-up messages for every channel",
+      "The Atlas Email AI: Analyze reply sentiment to flag buying signals or risk",
+      "The Atlas Conversation AI: Handle follow-up texts automatically and route to agent when ready",
+      "The Atlas Workflow + AI: Auto-escalate stale deals after set number of days with no contact"
+    ],
+    tools:[
+      { label: "Follow-Up Sequences", tools: "The Atlas Workflows (SMS + email drip)" },
+      { label: "SMS & Email", tools: "The Atlas SMS & Email (built-in)" },
+      { label: "Video", tools: "Zoom (face-to-face follow-up)" },
+      { label: "Team Chat", tools: "WhatsApp" },
+      { label: "CRM Tracking", tools: "The Atlas Pipeline & Activity Log" },
+      { label: "AI Drafting", tools: "Claude (claude.ai) — personalized follow-up messages and objection responses" }
+    ],
+    agent:[
+      "Follow-up is where most agents quit — the best agents never do",
+      "Stall vs. objection: 'I need to think' is a stall. 'I'm worried about X' is an objection. Treat them differently.",
+      "Every follow-up must add value — never send a 'just checking in' message",
+      "Log every objection type in The Atlas — patterns reveal product and training gaps"
+    ]
+  },
+  {
+    num:"07", icon:"✍️", name:"Close & Application",
+    sub:"Assume the sale — always be closing",
+    highlight:"A Closed Lost with a documented reason is data. Learn from every loss.",
+    steps:[
+      "Ask for the close confidently — always assume the sale",
+      "Assumptive close: 'Let's get your application started right now'",
+      "Send client intake form first if not already completed: app.theatlascrm.com/v2/preview/7VL6T6EHcFQ9PrQJyxyw",
+      "Complete the application thoroughly and accurately — errors cause costly delays",
+      "Collect initial payment or set up payment method at the moment of close",
+      "Review completed application with client before submitting to carrier",
+      "Submit to carrier and give the client a clear approval timeline"
+    ],
+    ghl:[
+      "The Atlas Pipeline: Move to 'Closed Won' or 'Closed Lost' with specific reason documented",
+      "The Atlas Custom Fields: Log carrier, product type, premium, and effective date",
+      "The Atlas Workflow: Closed Won → trigger client onboarding sequence automatically",
+      "The Atlas Tag + Workflow: Closed Lost → tag reason code + add to long-term nurture",
+      "The Atlas Reporting: Commission and close rate tracking by agent and product"
+    ],
+    ai:[
+      "The Atlas AI / Claude: Check application notes for errors or missing fields before submission",
+      "The Atlas Forms: Auto-populate application fields from fact-find data stored in custom fields",
+      "ChatGPT: Draft congratulatory and next-steps message for new client",
+      "The Atlas Reporting AI: Generate close rate, pipeline value, and conversion reports"
+    ],
+    tools:[
+      { label: "E-Applications", tools: "Carrier E-App Portals (direct), LifeX (group plans)" },
+      { label: "App Tracking", tools: "TopBroker — ALL applications must be submitted here for lead credits" },
+      { label: "Document Completion", tools: "DocHub" },
+      { label: "Agent Resources", tools: "CHCagents.com, Integrity Platform" },
+      { label: "CRM Update", tools: "The Atlas Pipeline (Closed Won / Closed Lost)" },
+      { label: "Video", tools: "Zoom (remote closes)" },
+      { label: "AI Pre-Check", tools: "Claude (claude.ai) — review application notes for errors before submitting" }
+    ],
+    agent:[
+      "Learn to read buying signals — prospects show readiness before they say yes",
+      "Know the full application and submission process for your top 5 carriers cold",
+      "Practice your close every single day — confidence only comes from repetition",
+      "Close rate in The Atlas doesn't lie — own your numbers and work on them"
+    ]
+  },
+  {
+    num:"08", icon:"🎉", name:"Policy Delivery & Onboarding",
+    sub:"Your last first impression — make it unforgettable",
+    highlight:"The referral ask at policy delivery = highest conversion timing",
+    steps:[
+      "Personally review the policy with the client — never just email it",
+      "Walk through coverage, what's included, and exactly what to do if they need to file a claim",
+      "Set clear expectations for ongoing service, check-ins, and communication",
+      "Introduce yourself as their agent for life — not just for this sale",
+      "Ask for referrals here — this is peak client satisfaction",
+      "Schedule the first annual review before ending the delivery conversation"
+    ],
+    ghl:[
+      "The Atlas Pipeline: Update to 'Active Client' stage",
+      "The Atlas Custom Fields: Log effective date, premium, renewal date",
+      "The Atlas Workflow: Trigger welcome email + SMS sequence with policy summary",
+      "The Atlas Workflow: Set 11-month automated reminder for annual review",
+      "The Atlas Campaign: Add client to referral request campaign with strategic timing"
+    ],
+    ai:[
+      "ChatGPT / Claude: Draft personalized policy delivery email with coverage highlights",
+      "The Atlas AI: Generate one-page policy summary document for client to keep",
+      "The Atlas Workflow + AI: Schedule and draft first annual review outreach",
+      "The Atlas AI: Identify immediate cross-sell opportunities from the policy profile"
+    ],
+    tools:[
+      { label: "Email Delivery", tools: "The Atlas Email, Gmail (Google Workspace)" },
+      { label: "Documents", tools: "DocHub, Google Drive" },
+      { label: "Video", tools: "Zoom (virtual policy delivery)" },
+      { label: "File Storage", tools: "The Atlas (client contact folder), Google Drive, Dropbox" },
+      { label: "Automation", tools: "The Atlas Workflows (welcome sequence, referral campaign)" },
+      { label: "AI Drafting", tools: "Claude (claude.ai) — personalized delivery emails, policy summaries" }
+    ],
+    agent:[
+      "Policy delivery is your last first impression — this determines referrals and retention",
+      "The referral ask timing here is critical — ask at the highest satisfaction moment",
+      "Document every commitment you make to the client in The Atlas notes immediately",
+      "Great onboarding = fewer service calls, fewer lapses, more referrals"
+    ]
+  },
+  {
+    num:"09", icon:"♻️", name:"Ongoing Relationship",
+    sub:"Retain, grow, and build your referral engine",
+    highlight:"5% retention increase = 25–95% profitability boost (Bain & Company)",
+    steps:[
+      "Annual policy review: coverage gaps, life changes, new needs, updated goals",
+      "Proactive outreach at life events: marriage, new baby, home purchase, business launch",
+      "Cross-sell and upsell when appropriate — not every check-in is a sales call",
+      "Ask for referrals systematically — minimum 2 times per year per client",
+      "Send value-add content: newsletters, tips, community news, market updates",
+      "Recognize client milestones: birthdays, policy anniversaries, major life events"
+    ],
+    ghl:[
+      "The Atlas Automation: Birthday and policy anniversary messages sent automatically on schedule",
+      "The Atlas Workflow: Annual review tasks triggered 60 days before each policy anniversary",
+      "The Atlas Tags: Cross-sell opportunity flags updated whenever life changes are logged",
+      "The Atlas CRM: Referral tracking — log who referred whom and track conversion outcomes",
+      "The Atlas Campaign: Re-engagement drip for contacts with no activity in 6+ months"
+    ],
+    ai:[
+      "The Atlas AI / Claude: Identify clients overdue for review or primed for a cross-sell",
+      "The Atlas Reporting AI: Generate client lifetime value reports and retention risk scores",
+      "ChatGPT / Claude: Draft personalized annual review outreach by client segment",
+      "The Atlas AI: Personalize newsletter and email content by client profile and product type"
+    ],
+    tools:[
+      { label: "Retention Automation", tools: "The Atlas Workflows & Campaigns (SMS + email)" },
+      { label: "Annual Review", tools: "The Atlas Calendar + 11-month Workflow trigger" },
+      { label: "Agent Resources", tools: "CHCagents.com, Integrity Platform" },
+      { label: "File Storage", tools: "The Atlas (client contact folder), Google Drive, Dropbox" },
+      { label: "Team Communication", tools: "WhatsApp, Rackspace Email (@chcquotes.com)" },
+      { label: "Training Hub", tools: "The Atlas Courses, CHC University (chcuniversity.com), Atlas University (AtlasUniversity.com), CHCagents.com Training Events, Loom, Google Drive" },
+      { label: "AI", tools: "Claude (claude.ai) — review outreach, client summaries, cross-sell identification" }
+    ],
+    agent:[
+      "Your book of business is your most valuable long-term asset — protect it with great service",
+      "5% retention increase = 25-95% profitability boost — this is where your income compounds",
+      "Referrals are the best leads you'll ever get — systematize the ask, don't leave it to chance",
+      "Use The Atlas to know every client's story. People buy from agents who genuinely care about them."
+    ]
+  }
+];
+
+let activeStage = null;
+let activeTab = 'steps';
+
+function buildRail() {
+  const rail = document.getElementById('rail');
+  stages.forEach((s, i) => {
+    const pill = document.createElement('div');
+    pill.className = 'stage-pill';
+    const btn = document.createElement('div');
+    btn.className = 'stage-btn';
+    btn.id = `btn-${i}`;
+    btn.innerHTML = `<div class="sicon">${s.icon}</div><div class="snum">${s.num}</div><div class="sname">${s.name}</div>`;
+    btn.onclick = () => selectStage(i);
+    pill.appendChild(btn);
+    rail.appendChild(pill);
+    if (i < stages.length - 1) {
+      const arr = document.createElement('div');
+      arr.className = 'arrow';
+      arr.textContent = '›';
+      rail.appendChild(arr);
+    }
+  });
+}
+
+function makeList(items, dotClass, sIdx, tabKey) {
+  const rows = items.map((t,i) => `<li class="item-row" data-s="${sIdx}" data-tab="${tabKey}" data-i="${i}">
+    <span class="dot ${dotClass}"></span>
+    <span class="item-text" contenteditable="false" onblur="syncItem(this,${sIdx},'${tabKey}',${i})" spellcheck="true">${t}</span>
+    <span class="del-btn" onclick="delItem(${sIdx},'${tabKey}',${i})" title="Delete item">✕</span>
+  </li>`).join('');
+  return `<ul class="items-list">${rows}<li class="add-item-row"><button class="add-item-btn" onclick="addItem(${sIdx},'${tabKey}')">+ Add item</button></li></ul>`;
+}
+
+function makeToolRows(tools, sIdx) {
+  return tools.map((t,i) => `<div class="tool-row" data-s="${sIdx}" data-ti="${i}">
+    <span class="tool-row-label" contenteditable="false" onblur="syncToolLabel(this,${sIdx},${i})" title="Edit label">${t.label}</span>
+    ${t.tools.split(',').map((tool,j) => `<span class="tool-badge" contenteditable="false" onblur="syncToolBadge(this,${sIdx},${i},${j})" title="Edit tool name">${tool.trim()}</span>`).join('')}
+    <span class="tool-del-btn" onclick="delTool(${sIdx},${i})" title="Delete row">✕</span>
+  </div>`).join('') +
+  `<div class="add-item-row"><button class="add-item-btn" onclick="addTool(${sIdx})">+ Add tool row</button></div>`;
+}
+
+function selectStage(idx) {
+  if (activeStage !== null) document.getElementById(`btn-${activeStage}`).classList.remove('active');
+  activeStage = idx;
+  document.getElementById(`btn-${idx}`).classList.add('active');
+  const s = stages[idx];
+  document.getElementById('d-icon').textContent = s.icon;
+  document.getElementById('d-title').textContent = `Stage ${s.num}: ${s.name}`;
+  document.getElementById('d-sub').textContent = s.sub;
+  document.getElementById('d-highlight').textContent = '⚡  ' + s.highlight;
+  document.getElementById('panel-steps').innerHTML = makeList(s.steps, 'dot-steps', idx, 'steps');
+  document.getElementById('panel-ghl').innerHTML = makeList(s.ghl, 'dot-ghl', idx, 'ghl');
+  document.getElementById('panel-ai').innerHTML = makeList(s.ai, 'dot-ai', idx, 'ai');
+  document.getElementById('panel-agent').innerHTML = makeList(s.agent, 'dot-agent', idx, 'agent');
+  document.getElementById('panel-tools').innerHTML = makeToolRows(s.tools, idx);
+  applyEditState();
+  document.getElementById('welcome').style.display = 'none';
+  document.getElementById('detail').classList.add('visible');
+  switchTab(activeTab);
+}
+
+function switchTab(tab) {
+  activeTab = tab;
+  document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.tab === tab));
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('visible'));
+  document.getElementById(`panel-${tab}`).classList.add('visible');
+}
+
+document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => switchTab(t.dataset.tab)));
+
+let editModeOn = false;
+
+function toggleEdit() {
+  editModeOn = !editModeOn;
+  document.body.classList.toggle('editing', editModeOn);
+  document.getElementById('editBar').classList.toggle('visible', editModeOn);
+  document.getElementById('editToggleBtn').textContent = editModeOn ? '✕ Exit Edit' : '✏️ Edit';
+  applyEditState();
+}
+
+function applyEditState() {
+  document.querySelectorAll('.item-text, .tool-row-label, .tool-badge').forEach(el => {
+    el.contentEditable = editModeOn ? 'true' : 'false';
+  });
+  // Make highlight and card title editable
+  const hl = document.getElementById('d-highlight');
+  const ct = document.getElementById('d-title');
+  const cs = document.getElementById('d-sub');
+  if (hl) { hl.contentEditable = editModeOn; if(editModeOn) hl.setAttribute('onblur', 'syncHighlight(this)'); }
+  if (ct) { ct.contentEditable = editModeOn; if(editModeOn) ct.setAttribute('onblur', 'syncTitle(this)'); }
+  if (cs) { cs.contentEditable = editModeOn; if(editModeOn) cs.setAttribute('onblur', 'syncSub(this)'); }
+}
+
+function syncItem(el, sIdx, tab, iIdx) {
+  stages[sIdx][tab][iIdx] = el.textContent.trim();
+}
+function syncHighlight(el) {
+  if (activeStage !== null) stages[activeStage].highlight = el.textContent.replace(/^⚡\s+/, '').trim();
+}
+function syncTitle(el) {
+  // just cosmetic, update stage name
+  if (activeStage !== null) {
+    const parts = el.textContent.split(': ');
+    if (parts[1]) stages[activeStage].name = parts[1].trim();
+  }
+}
+function syncSub(el) {
+  if (activeStage !== null) stages[activeStage].sub = el.textContent.trim();
+}
+function syncToolLabel(el, sIdx, tIdx) {
+  stages[sIdx].tools[tIdx].label = el.textContent.trim();
+}
+function syncToolBadge(el, sIdx, tIdx, bIdx) {
+  const badges = document.querySelectorAll(`[data-s="${sIdx}"][data-ti="${tIdx}"] .tool-badge`);
+  const vals = Array.from(badges).map(b => b.textContent.trim());
+  stages[sIdx].tools[tIdx].tools = vals.join(', ');
+}
+
+function delItem(sIdx, tab, iIdx) {
+  if (!confirm('Delete this item?')) return;
+  stages[sIdx][tab].splice(iIdx, 1);
+  selectStage(sIdx);
+  switchTab(activeTab);
+}
+function addItem(sIdx, tab) {
+  stages[sIdx][tab].push('New item — click to edit');
+  selectStage(sIdx);
+  switchTab(tab);
+  // Focus the new item
+  setTimeout(() => {
+    const rows = document.querySelectorAll('.item-text');
+    if (rows.length) { const last = rows[rows.length-1]; last.focus(); last.select ? last.select() : document.execCommand('selectAll'); }
+  }, 80);
+}
+function delTool(sIdx, tIdx) {
+  if (!confirm('Delete this tool row?')) return;
+  stages[sIdx].tools.splice(tIdx, 1);
+  selectStage(sIdx);
+  switchTab('tools');
+}
+function addTool(sIdx) {
+  stages[sIdx].tools.push({ label: 'New Category', tools: 'Tool name' });
+  selectStage(sIdx);
+  switchTab('tools');
+}
+
+function saveToFile() {
+  let src = document.documentElement.outerHTML;
+  // Serialize current stages to JSON and replace in source
+  const stagesJson = JSON.stringify(stages, null, 2);
+  src = src.replace(/const stages = \[[\s\S]*?\];/, 'const stages = ' + stagesJson + ';');
+  const blob = new Blob([src], { type: 'text/html' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'Insurance_Journey_Interactive.html';
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+
+
+buildRail();
+</script>
+
+  <script>
+    // Register service worker
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('sw.js').catch(() => {});
+      });
+    }
+
+    // Install prompt banner
+    let deferredPrompt;
+    window.addEventListener('beforeinstallprompt', e => {
+      e.preventDefault();
+      deferredPrompt = e;
+      const banner = document.getElementById('install-banner');
+      if (banner) banner.style.display = 'flex';
+    });
+    function installApp() {
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        deferredPrompt.userChoice.then(() => {
+          deferredPrompt = null;
+          const banner = document.getElementById('install-banner');
+          if (banner) banner.style.display = 'none';
+        });
+      }
+    }

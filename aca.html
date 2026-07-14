@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>ACA / Marketplace — Faith Insurance Training</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#1E3A5F">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;background:#F0F4F8;color:#1a1a1a;min-height:100vh}
+
+.topbar{background:#1E3A5F;color:white;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.topbar-left{display:flex;align-items:center;gap:14px}
+.back-btn{color:white;text-decoration:none;font-size:13px;opacity:.8;white-space:nowrap;background:none;border:none;cursor:pointer;padding:0}
+.topbar-title{font-size:16px;font-weight:700}
+
+.product-rail{background:white;border-bottom:1px solid #dde3f5;padding:12px 20px;overflow-x:auto;display:flex;gap:8px;align-items:center}
+.prod-btn{padding:8px 16px;border-radius:20px;border:2px solid #C8D5F8;background:#F0F4FF;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;color:#1E3A5F;transition:all .15s}
+.prod-btn.active{background:#1E3A5F;border-color:#1E3A5F;color:white}
+.prod-btn:hover:not(.active){background:#E2EAFF;border-color:#4361ee}
+
+.main{max-width:1000px;margin:0 auto;padding:20px}
+
+.product-panel{display:none}
+.product-panel.visible{display:block}
+
+.prod-header{background:white;border-radius:14px;padding:20px 24px 16px;margin-bottom:16px;box-shadow:0 2px 12px rgba(0,0,0,.07)}
+.prod-icon{font-size:32px;margin-bottom:8px}
+.prod-name{font-size:22px;font-weight:800;color:#1E3A5F}
+.prod-tagline{font-size:13px;color:#666;margin-top:4px;line-height:1.5}
+.prod-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.tag{font-size:10px;padding:3px 10px;border-radius:20px;font-weight:700}
+
+.tabs{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
+.tab{padding:7px 16px;border-radius:20px;border:2px solid #dde;background:white;font-size:12px;font-weight:700;cursor:pointer;color:#555;transition:all .15s}
+.tab.active{background:#1E3A5F;border-color:#1E3A5F;color:white}
+.tab:hover:not(.active){border-color:#aab}
+
+.tab-panel{display:none}
+.tab-panel.visible{display:block}
+
+.section-card{background:white;border-radius:12px;padding:18px 20px;margin-bottom:12px;box-shadow:0 1px 8px rgba(0,0,0,.06)}
+.section-title{font-size:13px;font-weight:700;color:#1E3A5F;margin-bottom:12px}
+.items{list-style:none;display:flex;flex-direction:column;gap:7px}
+.item{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;line-height:1.55;padding:9px 12px;border-radius:8px;background:#F8F9FF}
+.item:nth-child(even){background:#F3F5FF}
+.dot{width:7px;height:7px;border-radius:50%;background:#1E3A5F;flex-shrink:0;margin-top:5px}
+.dot-green{background:#107C10}
+.dot-gold{background:#C9973F}
+.dot-red{background:#CC2200}
+
+.tool-card{background:#FFF8F5;border:1px solid #F8DDD0;border-radius:10px;padding:12px 14px;margin-bottom:8px;display:flex;align-items:flex-start;gap:12px}
+.tool-badge{background:#FEF3EE;color:#B7410E;border:1px solid #F4C5AD;border-radius:20px;padding:2px 10px;font-size:11px;font-weight:700;white-space:nowrap;flex-shrink:0}
+.tool-desc{font-size:13px;color:#333;line-height:1.5}
+.tool-link{display:inline-block;margin-top:6px;font-size:12px;color:#1E3A5F;font-weight:700;text-decoration:none}
+.tool-link:hover{text-decoration:underline}
+
+.alert{border-radius:10px;padding:12px 16px;font-size:13px;line-height:1.6;margin-bottom:12px;font-weight:600}
+.alert-blue{background:#EFF6FF;border-left:4px solid #1E3A5F;color:#1E3A5F}
+.alert-gold{background:#FFFBEB;border-left:4px solid #C9973F;color:#7a5c00}
+.alert-red{background:#FEF2F2;border-left:4px solid #CC2200;color:#7a0000}
+.alert-green{background:#F0FDF4;border-left:4px solid #107C10;color:#065F46}
+
+.fpl-table{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}
+.fpl-table th{background:#1E3A5F;color:white;padding:8px 12px;text-align:left;font-size:12px}
+.fpl-table td{padding:8px 12px;border-bottom:1px solid #f0f4f8}
+.fpl-table tr:nth-child(even) td{background:#F8F9FF}
+
+.check-progress{background:#f0f4f8;border-radius:10px;padding:12px 16px;margin-bottom:16px;display:flex;align-items:center;gap:14px}
+.progress-bar-wrap{flex:1;background:#dde3f5;border-radius:10px;height:8px;overflow:hidden}
+.progress-bar{height:8px;background:#1E3A5F;border-radius:10px;transition:width .3s}
+.progress-text{font-size:13px;font-weight:700;color:#1E3A5F;white-space:nowrap}
+.reset-btn{font-size:11px;color:#999;background:none;border:none;cursor:pointer;text-decoration:underline}
+.check-section{background:white;border-radius:12px;padding:18px 20px;margin-bottom:12px;box-shadow:0 1px 8px rgba(0,0,0,.06)}
+.check-section h3{font-size:13px;font-weight:700;color:#1E3A5F;margin-bottom:12px}
+.check-item{display:flex;align-items:flex-start;gap:10px;padding:8px 0;border-bottom:1px solid #f0f4f8;font-size:13px;line-height:1.5;cursor:pointer}
+.check-item:last-child{border-bottom:none}
+.check-item input[type=checkbox]{width:16px;height:16px;flex-shrink:0;margin-top:2px;cursor:pointer;accent-color:#1E3A5F}
+.check-item.done span{text-decoration:line-through;color:#999}
+
+.footer{text-align:center;padding:20px;font-size:11px;color:#aaa}
+@media(max-width:600px){.main{padding:12px}.topbar-title{font-size:14px}}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-left">
+    <button class="back-btn" onclick="location.href='index.html'">← Portal</button>
+    <span class="topbar-title">📋 ACA / Marketplace</span>
+  </div>
+  <div style="display:flex;gap:8px">
+    <button onclick="location.href='resources.html'" style="padding:6px 14px;border-radius:20px;border:none;background:rgba(255,255,255,.2);color:white;font-size:12px;font-weight:700;cursor:pointer">🔗 Resources</button>
+    <button id="modeOverview" onclick="setMode('overview')" style="padding:6px 14px;border-radius:20px;border:none;background:rgba(255,255,255,.3);color:white;font-size:12px;font-weight:700;cursor:pointer">Overview</button>
+    <button id="modeChecklist" onclick="setMode('checklist')" style="padding:6px 14px;border-radius:20px;border:none;background:rgba(255,255,255,.15);color:white;font-size:12px;font-weight:700;cursor:pointer">✓ Checklist</button>
+  </div>
+</div>
+
+<div class="product-rail">
+  <button class="prod-btn active" onclick="showProduct(0)" id="pb0">ACA Basics</button>
+  <button class="prod-btn" onclick="showProduct(1)" id="pb1">Subsidies</button>
+  <button class="prod-btn" onclick="showProduct(2)" id="pb2">Enrollment Periods</button>
+  <button class="prod-btn" onclick="showProduct(3)" id="pb3">Plan Tiers</button>
+  <button class="prod-btn" onclick="showProduct(4)" id="pb4">HealthSherpa</button>
+  <button class="prod-btn" onclick="showProduct(5)" id="pb5">🗺️ State Exchanges</button>
+  <button class="prod-btn" onclick="showProduct(6)" id="pb6" style="background:#EFF6FF;border-color:#93C5FD;color:#1E3A8A">🏛️ FFM Cert</button>
+  <button class="prod-btn" onclick="showProduct(7)" id="pb7">Scripts</button>
+</div>
+
+<div class="main">
+<div id="overviewMode">
+
+<!-- ACA BASICS -->
+<div class="product-panel visible" id="panel0">
+  <div class="prod-header">
+    <div class="prod-icon">📋</div>
+    <div class="prod-name">ACA / Marketplace Basics</div>
+    <div class="prod-tagline">Affordable Care Act plans sold on the federal or state Marketplace. The only health plans that qualify for government subsidies.</div>
+    <div class="prod-tags">
+      <span class="tag" style="background:#DBEAFE;color:#1E40AF">ACA-Compliant</span>
+      <span class="tag" style="background:#D1FAE5;color:#065F46">Subsidy Eligible</span>
+      <span class="tag" style="background:#FEF3C7;color:#92400E">10 Essential Benefits</span>
+      <span class="tag" style="background:#EDE9FE;color:#5B21B6">HealthSherpa</span>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" onclick="switchTab(this,'basics-what')">What It Is</button>
+    <button class="tab" onclick="switchTab(this,'basics-who')">Who Qualifies</button>
+    <button class="tab" onclick="switchTab(this,'basics-benefits')">10 Essential Benefits</button>
+  </div>
+
+  <div class="tab-panel visible" id="basics-what">
+    <div class="alert alert-blue">ACA plans are the ONLY plans that qualify for APTC subsidies. Always check subsidy eligibility before recommending a non-ACA product.</div>
+    <div class="section-card">
+      <div class="section-title">📋 How ACA Plans Work</div>
+      <ul class="items">
+        <li class="item"><span class="dot"></span>Sold through the federal Marketplace (healthcare.gov) or state-based exchanges — HealthSherpa works for federal marketplace states; state exchange states (CA, CO, CT, DC, ID, KY, MA, MD, ME, MN, NJ, NM, NV, NY, PA, RI, VA, VT, WA) must be enrolled through that state's own exchange portal</li>
+        <li class="item"><span class="dot"></span>Guaranteed issue — cannot be denied for pre-existing conditions</li>
+        <li class="item"><span class="dot"></span>Must cover 10 Essential Health Benefits including preventive care, mental health, maternity</li>
+        <li class="item"><span class="dot"></span>Premium is based on age, location, household size, and income — not health status</li>
+        <li class="item"><span class="dot"></span>APTC subsidies are applied as advance tax credits that reduce the monthly premium</li>
+        <li class="item"><span class="dot"></span>Plans run January 1 – December 31 — coverage is annual</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="tab-panel" id="basics-who">
+    <div class="section-card">
+      <div class="section-title">✅ Who Qualifies for ACA Plans</div>
+      <ul class="items">
+        <li class="item"><span class="dot dot-green"></span>US citizens or lawfully present immigrants</li>
+        <li class="item"><span class="dot dot-green"></span>Not incarcerated</li>
+        <li class="item"><span class="dot dot-green"></span>Not eligible for Medicare (under 65, or 65+ without Medicare eligibility)</li>
+        <li class="item"><span class="dot dot-green"></span>Not offered affordable employer coverage (affordability = less than <strong>9.96%</strong> of household income for employee-only coverage)</li>
+        <li class="item"><span class="dot dot-red"></span>Medicaid-eligible clients do NOT qualify for Marketplace subsidies — they go to Medicaid instead</li>
+        <li class="item"><span class="dot dot-red"></span>DACA recipients are <strong>not eligible</strong> for Marketplace coverage</li>
+      </ul>
+    </div>
+    <div class="section-card">
+      <div class="section-title">⚠️ Employer Coverage Check</div>
+      <ul class="items">
+        <li class="item"><span class="dot dot-gold"></span>If employer offers coverage, client can still get Marketplace plan — but only qualifies for subsidy if employer plan is "unaffordable" or doesn't meet minimum value standard</li>
+        <li class="item"><span class="dot dot-gold"></span>Always ask: "Does your employer offer health insurance? Do you know what it costs for just you?"</li>
+        <li class="item"><span class="dot dot-gold"></span>Family members CAN still get subsidized Marketplace plans even if the employee is covered at work (family glitch fixed in 2023)</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="tab-panel" id="basics-benefits">
+    <div class="section-card">
+      <div class="section-title">✅ 10 Essential Health Benefits (all ACA plans must cover)</div>
+      <ul class="items">
+        <li class="item"><span class="dot dot-green"></span>1. Ambulatory (outpatient) services</li>
+        <li class="item"><span class="dot dot-green"></span>2. Emergency services</li>
+        <li class="item"><span class="dot dot-green"></span>3. Hospitalization</li>
+        <li class="item"><span class="dot dot-green"></span>4. Maternity and newborn care</li>
+        <li class="item"><span class="dot dot-green"></span>5. Mental health and substance use disorder services</li>
+        <li class="item"><span class="dot dot-green"></span>6. Prescription drugs</li>
+        <li class="item"><span class="dot dot-green"></span>7. Rehabilitative and habilitative services</li>
+        <li class="item"><span class="dot dot-green"></span>8. Laboratory services</li>
+        <li class="item"><span class="dot dot-green"></span>9. Preventive and wellness services (many free)</li>
+        <li class="item"><span class="dot dot-green"></span>10. Pediatric services including dental and vision for children</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- SUBSIDIES -->
+<div class="product-panel" id="panel1">
+  <div class="prod-header">
+    <div class="prod-icon">💰</div>
+    <div class="prod-name">Subsidies (APTC & CSR)</div>
+    <div class="prod-tagline">The most powerful selling tool in ACA. Many clients pay $0–$50/month after subsidies. Always calculate before quoting a price.</div>
+    <div class="prod-tags">
+      <span class="tag" style="background:#D1FAE5;color:#065F46">APTC</span>
+      <span class="tag" style="background:#DBEAFE;color:#1E40AF">CSR</span>
+      <span class="tag" style="background:#FEF3C7;color:#92400E">Income-Based</span>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" onclick="switchTab(this,'sub-aptc')">APTC Basics</button>
+    <button class="tab" onclick="switchTab(this,'sub-fpl')">FPL Chart</button>
+    <button class="tab" onclick="switchTab(this,'sub-csr')">CSR</button>
+    <button class="tab" onclick="switchTab(this,'sub-tips')">Agent Tips</button>
+  </div>
+
+  <div class="tab-panel visible" id="sub-aptc">
+    <div class="alert alert-green">Enhanced subsidies from the American Rescue Plan (ARP) are still active — many clients pay $0/month. Always run the subsidy calculation first.</div>
+    <div class="section-card">
+      <div class="section-title">💰 How APTC Works</div>
+      <ul class="items">
+        <li class="item"><span class="dot"></span>APTC = Advanced Premium Tax Credit — reduces the monthly premium the client pays</li>
+        <li class="item"><span class="dot"></span>Based on <strong>MAGI</strong> (Modified Adjusted Gross Income) as a % of the Federal Poverty Level (FPL) — for W-2 employees this is usually line 9 or 11 on their tax return; for self-employed it's income <em>after</em> deductible business expenses; always recommend clients consult a tax professional if unsure</li>
+        <li class="item"><span class="dot"></span>Always enter ANNUAL household income — all earners in the household, not just the applicant</li>
+        <li class="item"><span class="dot"></span>Income is estimated for the upcoming year — client reports actual income at tax time</li>
+        <li class="item"><span class="dot dot-red"></span><strong>Reconciliation warning:</strong> If actual income is higher than estimated, client may owe back some credit at tax time. Even if they update their income mid-year, the subsidy already received in the first part of the year was based on their original estimate — the IRS reconciles on the full <em>annual</em> income, not monthly. Clients should update their Marketplace application immediately when income changes, but warn them they may still owe a small portion back for the months before the update.</li>
+        <li class="item"><span class="dot"></span>If actual income is lower: client gets additional credit as a tax refund</li>
+        <li class="item"><span class="dot"></span>ARP enhanced subsidies: no income cap — even above 400% FPL can qualify</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="tab-panel" id="sub-fpl">
+    <div class="section-card">
+      <div class="section-title">📊 2025 Federal Poverty Level — Key Thresholds</div>
+      <table class="fpl-table">
+        <thead><tr><th>Household Size</th><th>100% FPL</th><th>138% FPL (Medicaid)</th><th>250% FPL (CSR cutoff)</th><th>400% FPL</th></tr></thead>
+        <tbody>
+          <tr><td>1 person</td><td>$15,650</td><td>$21,597</td><td>$39,125</td><td>$62,600</td></tr>
+          <tr><td>2 people</td><td>$21,150</td><td>$29,187</td><td>$52,875</td><td>$84,600</td></tr>
+          <tr><td>3 people</td><td>$26,650</td><td>$36,777</td><td>$66,625</td><td>$106,600</td></tr>
+          <tr><td>4 people</td><td>$32,150</td><td>$44,367</td><td>$80,375</td><td>$128,600</td></tr>
+          <tr><td>5 people</td><td>$37,650</td><td>$51,957</td><td>$94,125</td><td>$150,600</td></tr>
+          <tr><td>6 people</td><td>$43,150</td><td>$59,547</td><td>$107,875</td><td>$172,600</td></tr>
+          <tr><td>7 people</td><td>$48,650</td><td>$67,137</td><td>$121,625</td><td>$194,600</td></tr>
+          <tr><td>8 people</td><td>$54,150</td><td>$74,727</td><td>$135,375</td><td>$216,600</td></tr>
+        </tbody>
+      </table>
+      <div style="font-size:11px;color:#888;margin-top:6px">+$5,500 per additional person beyond 8. Alaska and Hawaii have higher FPL thresholds.</div>
+      <div style="margin-top:12px;font-size:12px;color:#666;line-height:1.6">
+        <strong>Key rules:</strong> Below 100% FPL in non-expansion states = no subsidy, no Medicaid (coverage gap). Below 138% FPL in Medicaid expansion states = Medicaid, not Marketplace. Always check which state the client is in.
+      </div>
+    </div>
+    <div class="alert alert-gold">Always use HealthSherpa to calculate exact subsidy amounts — a $1,000 income difference can change the subsidy significantly.</div>
+  </div>
+
+  <div class="tab-panel" id="sub-csr">
+    <div class="section-card">
+      <div class="section-title">💵 Cost Sharing Reductions (CSR)</div>
+      <ul class="items">
+        <li class="item"><span class="dot dot-green"></span>CSR = extra savings on deductibles, copays, and out-of-pocket max for lower-income clients</li>
+        <li class="item"><span class="dot dot-green"></span>Only available on Silver plans — client must select Silver to receive CSR</li>
+        <li class="item"><span class="dot dot-green"></span>100–150% FPL: most generous CSR — deductibles as low as $0, OOP max very low</li>
+        <li class="item"><span class="dot dot-green"></span>150–200% FPL: strong CSR — significantly reduced cost sharing</li>
+        <li class="item"><span class="dot dot-green"></span>200–250% FPL: moderate CSR — some reduction in cost sharing</li>
+        <li class="item"><span class="dot dot-red"></span>If client picks Gold or Bronze when they qualify for CSR Silver, they lose those cost-sharing savings</li>
+        <li class="item"><span class="dot dot-gold"></span>Always point out CSR Silver to eligible clients — it's one of the best values in ACA</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="tab-panel" id="sub-tips">
+    <div class="section-card">
+      <div class="section-title">💡 Agent Tips on Subsidies</div>
+      <ul class="items">
+        <li class="item"><span class="dot"></span>Run HealthSherpa first — always show the client what they'll pay AFTER subsidy, not the full premium</li>
+        <li class="item"><span class="dot"></span>"Before I tell you the price, I need to check what subsidies you qualify for — most of my clients end up paying far less than they expect."</li>
+        <li class="item"><span class="dot"></span>Small income changes = big subsidy swings. If client is close to a threshold, discuss with them carefully.</li>
+        <li class="item"><span class="dot"></span>Self-employed clients: use NET income (after business deductions) for the subsidy calculation</li>
+        <li class="item"><span class="dot"></span>Reconciliation warning: if client gets a raise, changes jobs, or gains a household member mid-year — they need to update their Marketplace application immediately to avoid owing money at tax time</li>
+        <li class="item"><span class="dot"></span>Always document the income figure used in The Atlas contact notes</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ENROLLMENT PERIODS -->
+<div class="product-panel" id="panel2">
+  <div class="prod-header">
+    <div class="prod-icon">📅</div>
+    <div class="prod-name">Enrollment Periods</div>
+    <div class="prod-tagline">OEP runs Nov 1 – Dec 15. Outside of that, clients need a qualifying event for a SEP. Know the triggers cold.</div>
+    <div class="prod-tags">
+      <span class="tag" style="background:#D1FAE5;color:#065F46">OEP</span>
+      <span class="tag" style="background:#FEF3C7;color:#92400E">SEP</span>
+      <span class="tag" style="background:#FEE2E2;color:#991B1B">FFM Cert Required</span>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" onclick="switchTab(this,'ep-oep')">OEP</button>
+    <button class="tab" onclick="switchTab(this,'ep-sep')">SEP Triggers</button>
+    <button class="tab" onclick="switchTab(this,'ep-ffm')">FFM Certification</button>
+  </div>
+
+  <div class="tab-panel visible" id="ep-oep">
+    <div class="section-card">
+      <div class="section-title">📅 Open Enrollment Period (OEP)</div>
+      <ul class="items">
+        <li class="item"><span class="dot dot-green"></span><strong>Dates:</strong> November 1 – December 15 each year</li>
+        <li class="item"><span class="dot dot-green"></span>Enroll by Dec 15 for January 1 effective date</li>
+        <li class="item"><span class="dot dot-green"></span>Enroll Dec 16 – Jan 15 for February 1 effective date</li>
+        <li class="item"><span class="dot dot-gold"></span>OEP is your biggest ACA season — start prospecting in October</li>
+        <li class="item"><span class="dot dot-gold"></span>Existing clients auto-renew if you don't actively enroll them — always do a review to make sure they're on the best plan for the new year</li>
+        <li class="item"><span class="dot dot-red"></span>Outside of OEP and SEP: no enrollment allowed — set client expectations immediately</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="tab-panel" id="ep-sep">
+    <div class="section-card">
+      <div class="section-title">⚡ Common SEP Qualifying Events</div>
+      <ul class="items">
+        <li class="item"><span class="dot dot-gold"></span><strong>Lost job-based coverage</strong> — most common. Client has 60 days from loss of coverage.</li>
+        <li class="item"><span class="dot dot-gold"></span><strong>Got married</strong> — 60 days from marriage date</li>
+        <li class="item"><span class="dot dot-gold"></span><strong>Had a baby / adopted a child</strong> — 60 days from birth/adoption</li>
+        <li class="item"><span class="dot dot-gold"></span><strong>Moved to a new state or zip code</strong> — 60 days from move</li>
+        <li class="item"><span class="dot dot-gold"></span><strong>Gained citizenship or lawful status</strong></li>
+        <li class="item"><span class="dot dot-gold"></span><strong>Released from incarceration</strong></li>
+        <li class="item"><span class="dot dot-red"></span>Voluntarily dropping coverage does NOT qualify for SEP — client must wait for OEP</li>
+        <li class="item"><span class="dot dot-red"></span>SEP window is 60 days from the event — document the qualifying event date carefully in HealthSherpa and The Atlas</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="tab-panel" id="ep-ffm">
+    <div class="section-card">
+      <div class="section-title">🎓 FFM Certification</div>
+      <ul class="items">
+        <li class="item"><span class="dot dot-red"></span>FFM (Federally Facilitated Marketplace) certification is REQUIRED to enroll clients in ACA Marketplace plans</li>
+        <li class="item"><span class="dot dot-red"></span>Must complete the annual FFM training through CMS before each plan year</li>
+        <li class="item"><span class="dot"></span>Training is available at cms.gov — typically opens in September for the following plan year</li>
+        <li class="item"><span class="dot"></span>Without FFM cert: you can still help clients but cannot enroll them directly — they would need to self-enroll</li>
+        <li class="item"><span class="dot dot-gold"></span>Keep your FFM cert current — it's required and it's the foundation of your ACA business</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- PLAN TIERS -->
+<div class="product-panel" id="panel3">
+  <div class="prod-header">
+    <div class="prod-icon">🏆</div>
+    <div class="prod-name">ACA Plan Metal Tiers</div>
+    <div class="prod-tagline">Bronze, Silver, Gold, Platinum — each represents a different cost-sharing split between client and insurer. Silver is usually the sweet spot with subsidies.</div>
+    <div class="prod-tags">
+      <span class="tag" style="background:#FEF3C7;color:#92400E">Bronze</span>
+      <span class="tag" style="background:#D1FAE5;color:#065F46">Silver</span>
+      <span class="tag" style="background:#DBEAFE;color:#1E40AF">Gold</span>
+      <span class="tag" style="background:#EDE9FE;color:#5B21B6">Platinum</span>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" onclick="switchTab(this,'tiers-overview')">Plan Tiers</button>
+    <button class="tab" onclick="switchTab(this,'tiers-choose')">Which to Recommend</button>
+  </div>
+
+  <div class="tab-panel visible" id="tiers-overview">
+    <div class="section-card">
+      <div class="section-title">📊 Metal Tier Comparison</div>
+      <ul class="items">
+        <li class="item"><span class="dot dot-gold"></span><strong>Bronze (60/40):</strong> Insurer pays 60%, you pay 40%. Lowest premium, highest deductible ($5,000–$9,000+). Best for healthy clients who rarely use care.</li>
+        <li class="item"><span class="dot dot-green"></span><strong>Silver (70/30):</strong> Insurer pays 70%, you pay 30%. Mid-range premium and deductible. ONLY tier that qualifies for CSR savings. Usually the best value for subsidy-eligible clients.</li>
+        <li class="item"><span class="dot dot-gold"></span><strong>Gold (80/20):</strong> Insurer pays 80%, you pay 20%. Higher premium, lower deductible. Good for clients with chronic conditions or high healthcare use.</li>
+        <li class="item"><span class="dot dot-red"></span><strong>Platinum (90/10):</strong> Insurer pays 90%, you pay 10%. Highest premium, lowest deductible. Rarely the best value — usually only for very high healthcare users.</li>
+      </ul>
+    </div>
+    <div class="alert alert-gold">The metal tier does NOT affect the quality of care — all ACA plans cover the same 10 essential benefits. The tier only affects how costs are split between client and insurer.</div>
+  </div>
+
+  <div class="tab-panel" id="tiers-choose">
+    <div class="section-card">
+      <div class="section-title">💡 Which Tier to Recommend</div>
+      <ul class="items">
+        <li class="item"><span class="dot dot-green"></span><strong>CSR-eligible (100–250% FPL):</strong> Always Silver first — CSR makes Silver behave like Gold or Platinum at lower premiums</li>
+        <li class="item"><span class="dot dot-green"></span><strong>Healthy, low income, no CSR:</strong> Bronze — lowest premium, rarely uses coverage</li>
+        <li class="item"><span class="dot dot-green"></span><strong>Moderate healthcare use, above 250% FPL:</strong> Compare Silver vs Gold — run total estimated annual cost</li>
+        <li class="item"><span class="dot dot-green"></span><strong>Chronic conditions, frequent care:</strong> Gold — lower out-of-pocket when they use it</li>
+        <li class="item"><span class="dot dot-red"></span><strong>Never recommend Platinum</strong> without a compelling specific reason — Gold almost always offers better overall value</li>
+        <li class="item"><span class="dot dot-gold"></span>When in doubt: run the math — add annual premium + estimated out-of-pocket cost for each tier in HealthSherpa</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- HEALTHSHERPA -->
+<div class="product-panel" id="panel4">
+  <div class="prod-header">
+    <div class="prod-icon">💻</div>
+    <div class="prod-name">HealthSherpa — Quoting & Enrollment</div>
+    <div class="prod-tagline">Our exclusive ACA quoting and enrollment platform. Agency join code: d3bb. All ACA enrollments go through HealthSherpa.</div>
+    <div class="prod-tags">
+      <span class="tag" style="background:#EDE9FE;color:#5B21B6">Primary Tool</span>
+      <span class="tag" style="background:#D1FAE5;color:#065F46">Join Code: d3bb</span>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" onclick="switchTab(this,'hs-overview')">Overview</button>
+    <button class="tab" onclick="switchTab(this,'hs-workflow')">Enrollment Workflow</button>
+    <button class="tab" onclick="switchTab(this,'hs-tips')">Tips & Pitfalls</button>
+  </div>
+
+  <div class="tab-panel visible" id="hs-overview">
+    <div class="tool-card">
+      <span class="tool-badge">HealthSherpa</span>
+      <div class="tool-desc">ACA quoting, subsidy calculation & enrollment<br>Agency join code: <strong>d3bb</strong><br><a class="tool-link" href="https://healthsherpa.com" target="_blank">healthsherpa.com ↗</a></div>
+    </div>
+    <div class="section-card">
+      <div class="section-title">📋 What HealthSherpa Does</div>
+      <ul class="items">
+        <li class="item"><span class="dot"></span>Calculates exact subsidy (APTC) based on household income and size</li>
+        <li class="item"><span class="dot"></span>Shows all available ACA plans in client's zip code with after-subsidy premiums</li>
+        <li class="item"><span class="dot"></span>Filters plans by doctor network, drug formulary, deductible, premium</li>
+        <li class="item"><span class="dot"></span>Enrolls clients directly — applications go straight to the Marketplace</li>
+        <li class="item"><span class="dot"></span>Tracks your book of ACA clients — renewals, changes, cancellations</li>
+        <li class="item"><span class="dot"></span>All enrollments through HealthSherpa credit to your agency when clients use join code d3bb</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="tab-panel" id="hs-workflow">
+    <div class="section-card">
+      <div class="section-title">📋 Standard ACA Enrollment Workflow</div>
+      <ul class="items">
+        <li class="item"><span class="dot dot-green"></span>Step 1: Get client info — name, DOB, SSN, household members, annual income estimate</li>
+        <li class="item"><span class="dot dot-green"></span>Step 2: Open HealthSherpa — enter zip code, household size, estimated income</li>
+        <li class="item"><span class="dot dot-green"></span>Step 3: Review subsidy amount — show client their AFTER-subsidy premium options</li>
+        <li class="item"><span class="dot dot-green"></span>Step 4: Filter by current doctors and prescriptions if needed</li>
+        <li class="item"><span class="dot dot-green"></span>Step 5: Present 2–3 plan options — explain bronze vs silver vs gold trade-offs</li>
+        <li class="item"><span class="dot dot-green"></span>Step 6: If CSR-eligible (Silver), highlight the CSR Silver option specifically</li>
+        <li class="item"><span class="dot dot-green"></span>Step 7: Complete application in HealthSherpa — verify all household members and income</li>
+        <li class="item"><span class="dot dot-green"></span>Step 8: Submit — client will receive confirmation from Marketplace</li>
+        <li class="item"><span class="dot dot-green"></span>Step 9: Log enrollment in The Atlas — note plan, premium, effective date, income used</li>
+        <li class="item"><span class="dot dot-green"></span>Step 10: Remind client to pay first premium directly to carrier to activate coverage</li>
+      </ul>
+    </div>
+    <div class="alert alert-red">Coverage is NOT active until the client pays their first premium to the carrier. Always remind them — many clients assume enrollment = coverage.</div>
+  </div>
+
+  <div class="tab-panel" id="hs-tips">
+    <div class="section-card">
+      <div class="section-title">💡 Tips & Common Pitfalls</div>
+      <ul class="items">
+        <li class="item"><span class="dot dot-gold"></span>Always use household income, not just the applicant's income — includes all earners in the home</li>
+        <li class="item"><span class="dot dot-gold"></span>Self-employed income: use net income after business deductions, not gross revenue</li>
+        <li class="item"><span class="dot dot-red"></span>Do NOT round income up to avoid Medicaid — this is fraud. Use the client's best estimate.</li>
+        <li class="item"><span class="dot dot-red"></span>If client is Medicaid-eligible, they go to Medicaid — cannot get Marketplace subsidy</li>
+        <li class="item"><span class="dot dot-gold"></span>Warn clients about mid-year income changes — they MUST update their Marketplace application immediately. Important: even after updating, the IRS reconciles on <em>annual</em> income, not monthly — so they may still owe back a portion of the subsidy received before the update. Set this expectation upfront so tax time isn't a surprise.</li>
+        <li class="item"><span class="dot dot-gold"></span>Clients who get an SEP must document the qualifying event — HealthSherpa will prompt for this</li>
+        <li class="item"><span class="dot"></span>First premium must go directly to the carrier — HealthSherpa does not collect premiums</li>
+        <li class="item"><span class="dot"></span>ACA does NOT cover dental or vision for adults — always offer a standalone dental/vision plan</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- STATE EXCHANGES -->
+<div class="product-panel" id="panel5">
+  <div class="prod-header">
+    <div class="prod-icon">🗺️</div>
+    <div class="prod-name">State-Based Exchanges</div>
+    <div class="prod-tagline">These states run their own exchanges — do NOT use HealthSherpa for enrollment here. Go directly to the state portal. Subsidy eligibility rules are the same as federal marketplace.</div>
+    <div class="prod-tags">
+      <span class="tag" style="background:#FEE2E2;color:#991B1B">Not HealthSherpa</span>
+      <span class="tag" style="background:#DBEAFE;color:#1E40AF">State Portals</span>
+    </div>
+  </div>
+
+  <div class="alert alert-red">⚠️ HealthSherpa only works for <strong>federal marketplace states</strong> (healthcare.gov). If your client lives in one of the states below, you must enroll through that state's portal directly.</div>
+
+  <div class="section-card">
+    <div class="section-title">🔗 State Exchange Links</div>
+    <table style="width:100%;border-collapse:collapse;font-size:13px">
+      <thead>
+        <tr style="background:#1E3A5F">
+          <th style="text-align:left;padding:9px 12px;color:white">State</th>
+          <th style="text-align:left;padding:9px 12px;color:white">Exchange Name</th>
+          <th style="text-align:left;padding:9px 12px;color:white">Agent/Broker Portal</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td style="padding:8px 12px;border-bottom:1px solid #F1F5F9;font-weight:700">California</td><td style="padding:8px 12px;border-bottom:1px solid #F1F5F9">Covered California</td><td style="padding:8px 12px;border-bottom:1px solid #F1F5F9"><a href="https://www.coveredca.com/agent" target="_blank" style="color:#4361ee;font-weight:700">coveredca.com/agent ↗</a></td></tr>
+        <tr style="background:#F8FAFC"><td style="padding:8px 12px;border-bottom:1px solid #F1F5F9;font-weight:700">Colorado</td><td style="padding:8px 12px;border-bottom:1px solid #F1F5F9">Connect for Health Colorado</td><td style="padding:8px 12px;border-bottom:1px solid #F1F5F9"><a href="https://connectforhealthco.com/brokers" target="_blank" style="color:#4361ee;font-weight:700">connectforhealthco.com ↗</a></td></tr>
+        <tr><td style="padding:8px 12px;border-bottom:1px solid #F1F5F9;font-weight:700">Connecticut</td><td style="padding:8px 12px;border-bottom:1px solid #F1F5F9">Access Health CT</td><td style="padding:8px 12px;border-bottom:1px solid #F1F5F9"><a href="https://www.accesshealthct.com/brokers" target="_blank" style="color:#4361ee;font-weight:700">accesshealthct.com ↗</a></td></tr>
+        <tr style="background:#F8FAFC"><td style="padding:8px 12px;border-bottom:1px solid #F1F5F9;font-weight:700">Washington DC</td><td style="padding:8px 12px;border-bottom:1px solid #F1F5F9">DC Health Link</td><td style="padding:8px 12px;border-bottom:1px solid #F1F5F9"><a href="https://dchealthlink.com/brokers" target="_blank" style="color:#4361ee;font-weight:700">dchealthlink.com ↗</a></td></tr>
+        <tr><td style="padding:8px 12px;border-bottom:1px solid #F1F5F9;font-weight:700">Idaho</td><td style="padding:8px 12px;border-bottom:1px solid #F1F5F9">Your Health Idaho</td><td style="padding:8px 12px;border-bottom:1px solid #F1F5F9"><a href="https://www.yourhealthidaho.org/agents-brokers" target="_blank" style="color:#4361ee;font-weight:700">yourhealthidaho.org ↗</a></td></tr>
+        <tr style="background:#F8FAFC"><td style="padding:8px 12px;border-bottom:1px solid #F1F5F9;font-weight:700">Kentucky</td><td style="padding:8px 12px;border-bottom:1px solid #F1F5F9">kynect</td><td style="padding:8px 12px;border-bottom:1px solid #F1F5F9"><a href="https://kynect.ky.gov" target="_blank" style="color:#4361ee;font-weight:700">kynect.ky.gov ↗</a></td></tr>
+        <tr><td style="padding:8px 12px;border-bottom:1px solid #F1F5F9;font-weight:700">Maine</td><td style="padding:8px 12px;border-bottom:1px solid #F1F5F9">CoverME.gov</td><td style="padding:8px 12px;border-bottom:1px solid #F1F5F9"><a href="https://coverme.gov/agents" target="_blank" style="color:#4361ee;font-weight:700">coverme.gov ↗</a></td></tr>
+        <tr style="background:#F8FAFC"><td style="padding:8px 12px;border-bottom:1px solid #F1F5F9;font-weight:700">Maryland</td><td style="padding:8px 12px;border-bottom:1px solid #F1F5F9">Maryland Health Connection</td><td style="padding:8px 12px;border-bottom:1px solid #F1F5F9"><a href="https://www.marylandhealthconnection.gov/brokers" target="_blank" style="color:#4361ee;font-weight:700">marylandhealthconnection.gov ↗</a></td></tr>
+        <tr><td style="padding:8px 12px;border-bottom:1px solid #F1F5F9;font-weight:700">Massachusetts</td><td style="padding:8px 12px;border-bottom:1px solid #F1F5F9">Massachusetts Health Connector</td><td style="padding:8px 12px;border-bottom:1px solid #F1F5F9"><a href="https://www.mahealthconnector.org/brokers" target="_blank" style="color:#4361ee;font-weight:700">mahealthconnector.org ↗</a></td></tr>
+        <tr style="background:#F8FAFC"><td style="padding:8px 12px;border-bottom:1px solid #F1F5F9;font-weight:700">Minnesota</td><td style="padding:8px 12px;border-bottom:1px solid #F1F5F9">MNsure</td><td style="padding:8px 12px;border-bottom:1px solid #F1F5F9"><a href="https://www.mnsure.org/brokers" target="_blank" style="color:#4361ee;font-weight:700">mnsure.org ↗</a></td></tr>
+        <tr><td style="padding:8px 12px;border-bottom:1px solid #F1F5F9;font-weight:700">Nevada</td><td style="padding:8px 12px;border-bottom:1px solid #F1F5F9">Nevada Health Link</td><td style="padding:8px 12px;border-bottom:1px solid #F1F5F9"><a href="https://www.nevadahealthlink.com/brokers" target="_blank" style="color:#4361ee;font-weight:700">nevadahealthlink.com ↗</a></td></tr>
+        <tr style="background:#F8FAFC"><td style="padding:8px 12px;border-bottom:1px solid #F1F5F9;font-weight:700">New Jersey</td><td style="padding:8px 12px;border-bottom:1px solid #F1F5F9">Get Covered NJ</td><td style="padding:8px 12px;border-bottom:1px solid #F1F5F9"><a href="https://www.getcoverednj.com/brokers" target="_blank" style="color:#4361ee;font-weight:700">getcoverednj.com ↗</a></td></tr>
+        <tr><td style="padding:8px 12px;border-bottom:1px solid #F1F5F9;font-weight:700">New Mexico</td><td style="padding:8px 12px;border-bottom:1px solid #F1F5F9">beWellnm</td><td style="padding:8px 12px;border-bottom:1px solid #F1F5F9"><a href="https://www.bewellnm.com/agents" target="_blank" style="color:#4361ee;font-weight:700">bewellnm.com ↗</a></td></tr>
+        <tr style="background:#F8FAFC"><td style="padding:8px 12px;border-bottom:1px solid #F1F5F9;font-weight:700">New York</td><td style="padding:8px 12px;border-bottom:1px solid #F1F5F9">NY State of Health</td><td style="padding:8px 12px;border-bottom:1px solid #F1F5F9"><a href="https://nystateofhealth.ny.gov/agent" target="_blank" style="color:#4361ee;font-weight:700">nystateofhealth.ny.gov ↗</a></td></tr>
+        <tr><td style="padding:8px 12px;border-bottom:1px solid #F1F5F9;font-weight:700">Pennsylvania</td><td style="padding:8px 12px;border-bottom:1px solid #F1F5F9">Pennie</td><td style="padding:8px 12px;border-bottom:1px solid #F1F5F9"><a href="https://pennie.com/agents-brokers" target="_blank" style="color:#4361ee;font-weight:700">pennie.com ↗</a></td></tr>
+        <tr style="background:#F8FAFC"><td style="padding:8px 12px;border-bottom:1px solid #F1F5F9;font-weight:700">Rhode Island</td><td style="padding:8px 12px;border-bottom:1px solid #F1F5F9">HealthSource RI</td><td style="padding:8px 12px;border-bottom:1px solid #F1F5F9"><a href="https://healthsourceri.com/agents" target="_blank" style="color:#4361ee;font-weight:700">healthsourceri.com ↗</a></td></tr>
+        <tr><td style="padding:8px 12px;border-bottom:1px solid #F1F5F9;font-weight:700">Virginia</td><td style="padding:8px 12px;border-bottom:1px solid #F1F5F9">Marketplace Virginia</td><td style="padding:8px 12px;border-bottom:1px solid #F1F5F9"><a href="https://marketplace.virginia.gov/brokers" target="_blank" style="color:#4361ee;font-weight:700">marketplace.virginia.gov ↗</a></td></tr>
+        <tr style="background:#F8FAFC"><td style="padding:8px 12px;border-bottom:1px solid #F1F5F9;font-weight:700">Vermont</td><td style="padding:8px 12px;border-bottom:1px solid #F1F5F9">Vermont Health Connect</td><td style="padding:8px 12px;border-bottom:1px solid #F1F5F9"><a href="https://portal.healthconnect.vermont.gov" target="_blank" style="color:#4361ee;font-weight:700">healthconnect.vermont.gov ↗</a></td></tr>
+        <tr><td style="padding:8px 12px;font-weight:700">Washington</td><td style="padding:8px 12px">Washington Healthplanfinder</td><td style="padding:8px 12px"><a href="https://www.wahealthplanfinder.org/brokers" target="_blank" style="color:#4361ee;font-weight:700">wahealthplanfinder.org ↗</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="section-card">
+    <div class="section-title">💡 All Other States</div>
+    <div style="font-size:13px;color:#555;line-height:1.7">All other states use the <strong>federal Marketplace</strong> at <a href="https://www.healthcare.gov" target="_blank" style="color:#4361ee;font-weight:700">healthcare.gov</a> — enroll through <strong>HealthSherpa</strong> (agency code: <strong>d3bb</strong>) for those clients.</div>
+  </div>
+</div>
+
+<!-- FFM CERTIFICATION -->
+<div class="product-panel" id="panel6">
+  <div class="prod-header">
+    <div class="prod-icon">🏛️</div>
+    <div class="prod-name">FFM Certification — Annual Requirement</div>
+    <div class="prod-tagline">You must complete FFM certification every year before selling ACA Marketplace plans. It's a 2-part process through CMS.</div>
+    <div class="prod-tags">
+      <span class="tag" style="background:#DBEAFE;color:#1E3A8A">Required — Annual</span>
+      <span class="tag" style="background:#FEE2E2;color:#991B1B">Do Before Selling</span>
+    </div>
+  </div>
+
+  <div style="background:#FEF2F2;border:1.5px solid #FECACA;border-radius:12px;padding:14px 18px;margin-bottom:18px">
+    <div style="font-weight:700;color:#991B1B;margin-bottom:4px">⚠️ Creating a CMS account alone is NOT enough</div>
+    <div style="font-size:14px;color:#7F1D1D">You must also add the <strong>FFM Agent Broker role</strong> and complete <strong>identity proofing</strong>. Both steps are required to satisfy Part II.</div>
+  </div>
+
+  <div style="background:#EFF6FF;border:1px solid #BFDBFE;border-radius:12px;padding:14px 18px;margin-bottom:18px;font-size:14px;color:#1E3A5F">
+    <strong>📋 Have these ready before you start:</strong> &nbsp; Your <strong>NPN</strong> (National Producer Number) &nbsp;·&nbsp; Your <strong>MLN User ID</strong> (from Part I training below)
+  </div>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:18px">
+    <div style="background:white;border:1.5px solid #BFDBFE;border-radius:12px;padding:16px">
+      <div style="font-weight:700;color:#1E3A5F;font-size:15px;margin-bottom:6px">Part I — Complete FFM Training</div>
+      <div style="font-size:13px;color:#475569;margin-bottom:12px">Complete the Agent/Broker web-based training on the Marketplace Learning Network (MLN). You'll get your MLN User ID here.</div>
+      <a href="https://MarketplaceLearningNetworkLMS.com" target="_blank"
+        style="display:inline-block;background:#1E3A5F;color:white;padding:8px 16px;border-radius:8px;font-size:13px;font-weight:700;text-decoration:none;margin-bottom:10px">
+        📚 MLN Training Site →
+      </a>
+      <div style="font-size:13px;color:#475569">Group / agency code: <strong style="color:#1E3A5F;font-size:15px">WFG</strong></div>
+    </div>
+    <div style="background:white;border:1.5px solid #BFDBFE;border-radius:12px;padding:16px">
+      <div style="font-weight:700;color:#1E3A5F;font-size:15px;margin-bottom:6px">Part II — CMS Portal Registration</div>
+      <div style="font-size:13px;color:#475569;margin-bottom:12px">Log into the CMS Enterprise Portal, add the FFM Agent Broker role, and complete Experian identity proofing.</div>
+      <a href="https://portal.cms.gov/" target="_blank"
+        style="display:inline-block;background:#1E3A5F;color:white;padding:8px 16px;border-radius:8px;font-size:13px;font-weight:700;text-decoration:none;margin-bottom:10px">
+        🏛️ CMS Enterprise Portal →
+      </a>
+      <div style="font-size:13px;color:#475569">Use your NPN + MLN User ID to validate</div>
+    </div>
+  </div>
+
+  <div style="font-weight:700;font-size:15px;color:#1E3A5F;margin-bottom:12px">Step-by-Step: CMS Portal (Part II)</div>
+
+  <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:18px">
+    <div style="background:white;border:1px solid #E2E8F0;border-radius:10px;overflow:hidden;display:flex">
+      <div style="background:#1E3A5F;color:white;font-weight:700;font-size:13px;padding:12px 14px;min-width:80px;display:flex;align-items:center;justify-content:center;text-align:center">STEP 1</div>
+      <div style="padding:12px 14px;font-size:13px;color:#334155">Go to <a href="https://portal.cms.gov/" target="_blank" style="color:#3B82F6;font-weight:600">portal.cms.gov</a> → click <strong>"Login to CMS Secure Portal"</strong>. Accept the Terms &amp; Conditions, then log in with your CMS User ID and password.</div>
+    </div>
+    <div style="background:white;border:1px solid #E2E8F0;border-radius:10px;overflow:hidden;display:flex">
+      <div style="background:#1E3A5F;color:white;font-weight:700;font-size:13px;padding:12px 14px;min-width:80px;display:flex;align-items:center;justify-content:center;text-align:center">STEP 2</div>
+      <div style="padding:12px 14px;font-size:13px;color:#334155">Click <strong>"Request Access Now"</strong> → then <strong>"Request New System Access"</strong> from the left menu.</div>
+    </div>
+    <div style="background:white;border:1px solid #E2E8F0;border-radius:10px;overflow:hidden;display:flex">
+      <div style="background:#1E3A5F;color:white;font-weight:700;font-size:13px;padding:12px 14px;min-width:80px;display:flex;align-items:center;justify-content:center;text-align:center">STEP 3</div>
+      <div style="padding:12px 14px;font-size:13px;color:#334155">System: select <strong>"FFM – FFM System"</strong> · Role: select <strong>"FFM Agent Broker"</strong> · Enter your <strong>NPN</strong> and <strong>MLN User ID</strong> to validate.</div>
+    </div>
+    <div style="background:white;border:1px solid #E2E8F0;border-radius:10px;overflow:hidden;display:flex">
+      <div style="background:#1E3A5F;color:white;font-weight:700;font-size:13px;padding:12px 14px;min-width:80px;display:flex;align-items:center;justify-content:center;text-align:center">STEP 4</div>
+      <div style="padding:12px 14px;font-size:13px;color:#334155">Complete <strong>Identity Proofing</strong>: read the screens, agree to T&amp;C, verify your personal info, and answer the Experian challenge questions. This does <em>not</em> affect your credit score.</div>
+    </div>
+    <div style="background:white;border:1px solid #E2E8F0;border-radius:10px;overflow:hidden;display:flex">
+      <div style="background:#059669;color:white;font-weight:700;font-size:13px;padding:12px 14px;min-width:80px;display:flex;align-items:center;justify-content:center;text-align:center">DONE</div>
+      <div style="padding:12px 14px;font-size:13px;color:#334155">Click <strong>Next</strong> → <strong>OK</strong> on the Successful Completion screen. Verify in <em>My Access → View and Manage My Access</em> that you see <strong>Federally Facilitated Marketplace — Agent/Broker</strong> with your NPN and training expiration date.</div>
+    </div>
+  </div>
+
+  <div style="background:#FFFBEB;border:1px solid #FDE68A;border-radius:10px;padding:12px 16px;font-size:13px;color:#78350F">
+    ⚠️ MLN training results take <strong>up to 2 business days</strong> to sync with CMS. Complete Part I first, then wait before attempting Part II. If validation fails, email <a href="mailto:FFMProducer-AssisterHelpDesk@cms.hhs.gov" style="color:#B45309">FFMProducer-AssisterHelpDesk@cms.hhs.gov</a> with your name, NPN, and MLN User ID.
+  </div>
+</div>
+
+<!-- SCRIPTS -->
+<div class="product-panel" id="panel7">
+  <div class="prod-header">
+    <div class="prod-icon">🎙️</div>
+    <div class="prod-name">ACA Scripts & Objections</div>
+    <div class="prod-tagline">Word-for-word openers, subsidy reveals, and objection handlers for ACA conversations.</div>
+    <div class="prod-tags">
+      <span class="tag" style="background:#FEE2E2;color:#991B1B">Scripts</span>
+      <span class="tag" style="background:#D1FAE5;color:#065F46">Objections</span>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" onclick="switchTab(this,'sc-open')">Opening</button>
+    <button class="tab" onclick="switchTab(this,'sc-subsidy')">Subsidy Reveal</button>
+    <button class="tab" onclick="switchTab(this,'sc-obj')">Objections</button>
+  </div>
+
+  <div class="tab-panel visible" id="sc-open">
+    <div class="section-card">
+      <div class="section-title">🎙️ Opening Script</div>
+      <ul class="items">
+        <li class="item"><span class="dot"></span>"Before I quote you anything, I need to run your information through the subsidy calculator — most of my clients end up paying way less than they expected."</li>
+        <li class="item"><span class="dot"></span>"ACA plans are the only plans where the government helps pay your premium — and right now the credits are better than they've ever been."</li>
+        <li class="item"><span class="dot"></span>"Do you know what your estimated household income will be this year? That's the key number I need to find out what you qualify for."</li>
+      </ul>
+    </div>
+    <div class="section-card">
+      <div class="section-title">📞 Needs Analysis Questions</div>
+      <ul class="items">
+        <li class="item"><span class="dot"></span>"How many people are in your household?"</li>
+        <li class="item"><span class="dot"></span>"What's your estimated annual household income for this year?"</li>
+        <li class="item"><span class="dot"></span>"Do you have any doctors you want to make sure are covered?"</li>
+        <li class="item"><span class="dot"></span>"Do you take any prescription medications regularly?"</li>
+        <li class="item"><span class="dot"></span>"Are you currently uninsured or transitioning off another plan?"</li>
+        <li class="item"><span class="dot"></span>"What's more important to you — lower monthly premium or lower out-of-pocket when you use it?"</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="tab-panel" id="sc-subsidy">
+    <div class="section-card">
+      <div class="section-title">💰 Revealing the Subsidy</div>
+      <ul class="items">
+        <li class="item"><span class="dot dot-green"></span>"Based on your income and household size, you qualify for $X per month in government subsidies. That brings your premium down from $X to $X."</li>
+        <li class="item"><span class="dot dot-green"></span>"I'm showing you a Silver plan here — it's the one that qualifies for extra savings on your deductible and copays on top of the premium reduction."</li>
+        <li class="item"><span class="dot dot-green"></span>"This plan covers the same thing a $500/month plan covers — you're just getting help paying for it."</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="tab-panel" id="sc-obj">
+    <div class="section-card">
+      <div class="section-title">🛡️ Common Objections</div>
+      <ul class="items">
+        <li class="item"><span class="dot dot-gold"></span>"I make too much to qualify" → "Since the American Rescue Plan, there's no income cap on subsidies. Let me run your numbers — you might be surprised."</li>
+        <li class="item"><span class="dot dot-gold"></span>"I'm healthy, I don't need insurance" → "ACA plans cover preventive care at $0 — annual checkups, screenings, vaccines. You're paying for peace of mind and the unexpected, not just doctor visits."</li>
+        <li class="item"><span class="dot dot-gold"></span>"My employer offers insurance" → "Let me check if your employer plan is considered 'affordable' by the ACA — if it costs more than 9.96% of your household income, you may still qualify for Marketplace coverage here."</li>
+        <li class="item"><span class="dot dot-gold"></span>"I'll just wait until I get sick" → "You can't enroll outside of open enrollment unless you have a qualifying life event. If you get sick in March and OEP ended in December, you're out of options until next November."</li>
+        <li class="item"><span class="dot dot-gold"></span>"The deductible is too high" → "Let's look at a Silver plan with CSR — if your income qualifies, the deductible can be as low as $0–$500, which is better than most employer plans."</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+</div><!-- /overviewMode -->
+
+<!-- CHECKLIST MODE -->
+<div id="checklistMode" style="display:none">
+  <div class="check-progress">
+    <div class="progress-bar-wrap"><div class="progress-bar" id="progressBar" style="width:0%"></div></div>
+    <span class="progress-text" id="progressText">0 / 0 complete</span>
+    <button class="reset-btn" onclick="resetChecklist()">Reset</button>
+  </div>
+  <div class="check-section"><h3>ACA Basics</h3><div id="cl-basics"></div></div>
+  <div class="check-section"><h3>Subsidies</h3><div id="cl-subsidies"></div></div>
+  <div class="check-section"><h3>Enrollment Periods</h3><div id="cl-enrollment"></div></div>
+  <div class="check-section"><h3>Plan Tiers</h3><div id="cl-tiers"></div></div>
+  <div class="check-section"><h3>HealthSherpa</h3><div id="cl-hs"></div></div>
+</div>
+
+</div>
+<div class="footer">Faith Insurance Solutions · ACA / Marketplace Module · Agent Training Portal</div>
+
+<script>
+const checklistData = {
+  "cl-basics": [
+    "ACA plans are the ONLY plans eligible for APTC subsidies — always check subsidy eligibility first",
+    "ACA plans are guaranteed issue — cannot be denied for pre-existing conditions",
+    "Know the 10 Essential Health Benefits that all ACA plans must cover",
+    "Know who qualifies: citizens/lawful residents, not on Medicare, not Medicaid-eligible",
+    "Know the employer coverage rule: must check if employer plan is 'affordable'"
+  ],
+  "cl-subsidies": [
+    "APTC = Advanced Premium Tax Credit — reduces monthly premium",
+    "Subsidy is based on household income vs FPL — always use ANNUAL household income",
+    "ARP enhanced subsidies: no income cap — even above 400% FPL can qualify",
+    "CSR (Cost Sharing Reductions): only available on Silver plans — reduces deductibles and copays",
+    "Know the key FPL thresholds for your state (Medicaid cutoff, 250% for CSR, etc.)",
+    "Warn clients: if income changes mid-year, they must update their Marketplace application"
+  ],
+  "cl-enrollment": [
+    "OEP: November 1 – December 15. Enroll by Dec 15 for Jan 1 effective date. Coverage ends at end of plan year.",
+    "Outside OEP: must have a qualifying SEP event — 60 days from the event",
+    "Common SEP triggers: lost job coverage, moved, married, had baby, gained lawful status",
+    "FFM certification is required to enroll clients — keep it current",
+    "Voluntary coverage drop does NOT trigger SEP — client must wait for OEP"
+  ],
+  "cl-tiers": [
+    "Bronze: lowest premium, highest deductible — best for healthy low-use clients",
+    "Silver: mid-range — ONLY tier that qualifies for CSR savings",
+    "Gold: higher premium, lower deductible — best for frequent healthcare users",
+    "For CSR-eligible clients: always lead with Silver CSR — it behaves like Gold at lower premium",
+    "The tier does not affect quality of care — all ACA plans cover the same 10 benefits"
+  ],
+  "cl-hs": [
+    "HealthSherpa account set up with agency join code: d3bb",
+    "Bookmarked HealthSherpa: healthsherpa.com",
+    "Know the 10-step enrollment workflow in HealthSherpa",
+    "Always remind client: first premium must be paid directly to carrier to activate coverage",
+    "Log every ACA enrollment in The Atlas — plan, premium, effective date, income used",
+    "ACA does not cover adult dental/vision — always offer standalone dental/vision add-on"
+  ]
+};
+
+function setMode(m) {
+  document.getElementById('overviewMode').style.display = m==='overview'?'block':'none';
+  document.getElementById('checklistMode').style.display = m==='checklist'?'block':'none';
+  if(m==='checklist') renderChecklist();
+}
+
+function showProduct(idx) {
+  document.querySelectorAll('.product-panel').forEach((p,i)=>p.classList.toggle('visible',i===idx));
+  document.querySelectorAll('.prod-btn').forEach((b,i)=>b.classList.toggle('active',i===idx));
+}
+
+function switchTab(btn, panelId) {
+  const tabGroup = btn.closest('.tabs');
+  tabGroup.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  btn.classList.add('active');
+  let el = tabGroup;
+  while(el=el.nextElementSibling){
+    if(el.classList.contains('tab-panel')) el.classList.remove('visible');
+    else break;
+  }
+  document.getElementById(panelId).classList.add('visible');
+}
+
+function renderChecklist() {
+  for(const [id,items] of Object.entries(checklistData)){
+    const wrap=document.getElementById(id);
+    if(!wrap) continue;
+    wrap.innerHTML=items.map((item,i)=>{
+      const key=id+'_'+i;
+      const checked=localStorage.getItem(key)==='1';
+      return `<div class="check-item${checked?' done':''}" onclick="toggleCheck('${key}',this)">
+        <input type="checkbox" ${checked?'checked':''} onclick="event.stopPropagation();toggleCheck('${key}',this.closest('.check-item'))">
+        <span>${item}</span></div>`;
+    }).join('');
+  }
+  updateProgress();
+}
+
+function toggleCheck(key,el){
+  const cb=el.querySelector('input[type=checkbox]');
+  const checked=!cb.checked;
+  cb.checked=checked;
+  el.classList.toggle('done',checked);
+  localStorage.setItem(key,checked?'1':'0');
+  updateProgress();
+}
+
+function updateProgress(){
+  let total=0,done=0;
+  for(const [id,items] of Object.entries(checklistData)){
+    items.forEach((_,i)=>{total++;if(localStorage.getItem(id+'_'+i)==='1')done++;});
+  }
+  document.getElementById('progressBar').style.width=(total?(done/total*100):0)+'%';
+  document.getElementById('progressText').textContent=done+' / '+total+' complete';
+}
+
+function resetChecklist(){
+  if(!confirm('Reset all checklist progress?')) return;
+  for(const [id,items] of Object.entries(checklistData)){
+    items.forEach((_,i)=>localStorage.removeItem(id+'_'+i));
+  }
+  renderChecklist();
+}
+</script>
+</body>
+</html>

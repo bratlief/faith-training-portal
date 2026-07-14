@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>New Agent Onboarding — Faith Insurance Training</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#1E3A5F">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;background:#F0F4F8;color:#1a1a1a;min-height:100vh}
+.topbar{background:#1E3A5F;color:white;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.topbar-left{display:flex;align-items:center;gap:14px}
+.back-btn{color:white;text-decoration:none;font-size:13px;opacity:.8;white-space:nowrap;background:none;border:none;cursor:pointer;padding:0}
+.topbar-title{font-size:16px;font-weight:700}
+.product-rail{background:white;border-bottom:1px solid #dde3f5;padding:12px 20px;overflow-x:auto;display:flex;gap:8px;align-items:center}
+.prod-btn{padding:8px 16px;border-radius:20px;border:2px solid #C8D5F8;background:#F0F4FF;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;color:#1E3A5F;transition:all .15s}
+.prod-btn.active{background:#1E3A5F;border-color:#1E3A5F;color:white}
+.prod-btn:hover:not(.active){background:#E2EAFF;border-color:#4361ee}
+.main{max-width:1000px;margin:0 auto;padding:20px}
+.product-panel{display:none}
+.product-panel.visible{display:block}
+.prod-header{background:white;border-radius:14px;padding:20px 24px 16px;margin-bottom:16px;box-shadow:0 2px 12px rgba(0,0,0,.07)}
+.prod-icon{font-size:32px;margin-bottom:8px}
+.prod-name{font-size:22px;font-weight:800;color:#1E3A5F}
+.prod-tagline{font-size:13px;color:#666;margin-top:4px;line-height:1.5}
+.prod-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.tag{font-size:10px;padding:3px 10px;border-radius:20px;font-weight:700}
+.section-card{background:white;border-radius:12px;padding:18px 20px;margin-bottom:12px;box-shadow:0 1px 8px rgba(0,0,0,.06)}
+.section-title{font-size:13px;font-weight:700;color:#1E3A5F;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.script-block{background:#F0F7FF;border-left:4px solid #4361ee;border-radius:0 10px 10px 0;padding:14px 18px;margin-bottom:10px}
+.script-label{font-size:10px;font-weight:800;color:#4361ee;text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px}
+.script-text{font-size:14px;line-height:1.7;color:#1a1a1a}
+.script-text strong{color:#1E3A5F}
+.note-block{background:#FFFBEB;border-left:4px solid #C9973F;border-radius:0 10px 10px 0;padding:12px 16px;margin-bottom:10px;font-size:13px;line-height:1.6;color:#7a5c00}
+.note-label{font-size:10px;font-weight:800;color:#C9973F;text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px}
+.alert{border-radius:10px;padding:12px 16px;font-size:13px;line-height:1.6;margin-bottom:12px;font-weight:600}
+.alert-blue{background:#EFF6FF;border-left:4px solid #1E3A5F;color:#1E3A5F}
+.alert-green{background:#F0FFF4;border-left:4px solid #107C10;color:#064e17}
+.alert-red{background:#FEF2F2;border-left:4px solid #CC2200;color:#7a0000}
+.step-flow{display:flex;flex-direction:column;gap:0}
+.step-row{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid #eef2ff}
+.step-row:last-child{border-bottom:none}
+.step-num{width:32px;height:32px;border-radius:50%;background:#1E3A5F;color:white;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px}
+.step-num.green{background:#107C10}
+.step-num.gold{background:#C9973F}
+.step-content{flex:1;font-size:13px;line-height:1.6}
+.step-content strong{color:#1E3A5F;display:block;font-size:12px;margin-bottom:4px;text-transform:uppercase;letter-spacing:.3px}
+.carrier-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-bottom:12px}
+.carrier-card{background:#F8F9FF;border-radius:10px;padding:14px 16px;border:2px solid #dde3f5}
+.carrier-card-title{font-size:11px;font-weight:800;color:#1E3A5F;text-transform:uppercase;margin-bottom:8px;letter-spacing:.3px}
+.carrier-card a{display:block;font-size:12px;color:#4361ee;text-decoration:none;padding:3px 0}
+.carrier-card a:hover{text-decoration:underline}
+.badge{display:inline-block;font-size:10px;font-weight:700;padding:2px 8px;border-radius:10px;margin-left:6px;vertical-align:middle}
+.badge-green{background:#D1FAE5;color:#065F46}
+.badge-gold{background:#FEF3C7;color:#92400E}
+.plan-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:12px}
+.plan-card{background:#F8F9FF;border-radius:10px;padding:14px;border:2px solid #dde3f5;text-align:center}
+.plan-card .plan-day{font-size:22px;font-weight:900;color:#1E3A5F}
+.plan-card .plan-label{font-size:10px;color:#888;margin-bottom:8px}
+.plan-card ul{list-style:none;text-align:left;display:flex;flex-direction:column;gap:5px}
+.plan-card li{font-size:11px;color:#333;display:flex;gap:6px;align-items:flex-start}
+.plan-card li::before{content:"✓";color:#107C10;font-weight:700;flex-shrink:0}
+.items{list-style:none;display:flex;flex-direction:column;gap:7px}
+.item{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;line-height:1.55;padding:9px 12px;border-radius:8px;background:#F8F9FF}
+.item:nth-child(even){background:#F3F5FF}
+.dot{width:7px;height:7px;border-radius:50%;background:#1E3A5F;flex-shrink:0;margin-top:5px}
+.tool-card{background:white;border-radius:12px;padding:16px 18px;margin-bottom:10px;border:2px solid #dde3f5;display:flex;gap:14px;align-items:flex-start}
+.tool-icon{font-size:28px;flex-shrink:0}
+.tool-name{font-size:14px;font-weight:800;color:#1E3A5F;margin-bottom:3px}
+.tool-desc{font-size:12px;color:#555;line-height:1.5;margin-bottom:6px}
+.footer{text-align:center;padding:20px;font-size:11px;color:#aaa}
+@media(max-width:600px){.main{padding:12px}.plan-grid{grid-template-columns:1fr}.carrier-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-left">
+    <button class="back-btn" onclick="location.href='index.html'">← Portal</button>
+    <span class="topbar-title">🚀 New Agent Onboarding</span>
+  </div>
+  <div style="display:flex;gap:8px">
+    <button onclick="location.href='resources.html'" style="padding:6px 14px;border-radius:20px;border:none;background:rgba(255,255,255,.2);color:white;font-size:12px;font-weight:700;cursor:pointer">🔗 Resources</button>
+  </div>
+</div>
+
+<div class="product-rail">
+  <button class="prod-btn active" onclick="showProduct(0)" id="pb0">Overview</button>
+  <button class="prod-btn" onclick="showProduct(1)" id="pb1">📋 Licensing</button>
+  <button class="prod-btn" onclick="showProduct(2)" id="pb2">🤝 Carrier Contracting</button>
+  <button class="prod-btn" onclick="showProduct(3)" id="pb3">💻 Tech Setup</button>
+  <button class="prod-btn" onclick="showProduct(4)" id="pb4">🗓️ 30/60/90 Plan</button>
+  <button class="prod-btn" onclick="showProduct(5)" id="pb5" style="background:#EFF6FF;border-color:#93C5FD;color:#1E3A8A">🏛️ FFM Certification</button>
+  <button class="prod-btn" onclick="showProduct(6)" id="pb6" style="background:#FFF8E1;border-color:#F6C90E;color:#7a5c00">🏠 Internal Team</button>
+</div>
+
+<div class="main">
+
+<!-- ── PANEL 0: OVERVIEW ──────────────────────────────────────────── -->
+<div class="product-panel visible" id="panel0">
+  <div class="prod-header">
+    <div class="prod-icon">🚀</div>
+    <div class="prod-name">Welcome to Faith Insurance Solutions</div>
+    <div class="prod-tagline">Everything you need to get licensed, contracted, and writing business. Follow the tabs in order — they're built to walk you through from Day 1 to your first policy.</div>
+    <div class="prod-tags">
+      <span class="tag" style="background:#DCFCE7;color:#14532D">New Agents</span>
+      <span class="tag" style="background:#DBEAFE;color:#1E40AF">Step by Step</span>
+      <span class="tag" style="background:#F3E8FF;color:#6B21A8">Faith Insurance Solutions</span>
+    </div>
+  </div>
+
+  <div class="section-card">
+    <div class="section-title">🗺️ Your Onboarding Roadmap</div>
+    <div class="step-flow">
+      <div class="step-row">
+        <div class="step-num">1</div>
+        <div class="step-content"><strong>Get Licensed (2–6 weeks)</strong>Complete your pre-licensing education, pass your state exam, and submit your license application. You cannot sell or get contracted without this.</div>
+      </div>
+      <div class="step-row">
+        <div class="step-num">2</div>
+        <div class="step-content"><strong>Get Contracted with Carriers (1–2 weeks)</strong>Once licensed, apply to write business with each carrier through their portal or NIPR. Follow the contracting order — some carriers have appointment fees.</div>
+      </div>
+      <div class="step-row">
+        <div class="step-num">3</div>
+        <div class="step-content"><strong>Set Up Your Tech Stack (1–2 days)</strong>Get access to your quoting tools, CRM, and carrier portals. Without your tools you can't quote, enroll, or track clients.</div>
+      </div>
+      <div class="step-row">
+        <div class="step-num">4</div>
+        <div class="step-content"><strong>Learn the Products (Ongoing)</strong>Work through the Medicare, ACA, Life, and Group modules in this portal. Know what you're selling before you talk to a client.</div>
+      </div>
+      <div class="step-row">
+        <div class="step-num">5</div>
+        <div class="step-content"><strong>Follow the 30/60/90 Plan</strong>Use the plan in the last tab as your daily roadmap. The first 90 days build habits that will define your whole career.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-card">
+    <div class="section-title">⏱️ Typical Timeline to First Sale</div>
+    <div class="alert alert-blue">Most new agents write their first policy 3–5 weeks after starting. Licensing takes the longest — start immediately.</div>
+    <table style="width:100%;border-collapse:collapse;font-size:13px">
+      <thead>
+        <tr style="background:#F8FAFC">
+          <th style="text-align:left;padding:8px 10px;border-bottom:2px solid #E2E8F0;color:#1E3A5F">Milestone</th>
+          <th style="text-align:left;padding:8px 10px;border-bottom:2px solid #E2E8F0;color:#1E3A5F">Timeline</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td style="padding:8px 10px;border-bottom:1px solid #F1F5F9">Pre-licensing course</td><td style="padding:8px 10px;border-bottom:1px solid #F1F5F9">1–2 weeks (self-paced)</td></tr>
+        <tr style="background:#F8FAFC"><td style="padding:8px 10px;border-bottom:1px solid #F1F5F9">State exam</td><td style="padding:8px 10px;border-bottom:1px solid #F1F5F9">Schedule within days of finishing course</td></tr>
+        <tr><td style="padding:8px 10px;border-bottom:1px solid #F1F5F9">License issued</td><td style="padding:8px 10px;border-bottom:1px solid #F1F5F9">3–10 business days after passing</td></tr>
+        <tr style="background:#F8FAFC"><td style="padding:8px 10px;border-bottom:1px solid #F1F5F9">Carrier contracting</td><td style="padding:8px 10px;border-bottom:1px solid #F1F5F9">5–10 business days per carrier</td></tr>
+        <tr><td style="padding:8px 10px">First sale ready</td><td style="padding:8px 10px;font-weight:700;color:#107C10">~3–5 weeks from Day 1</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="section-card">
+    <div class="section-title">📞 Questions? Contact Faith</div>
+    <div style="font-size:13px;color:#555;line-height:1.8">
+      <strong style="color:#1E3A5F">Faith Bratlie</strong> — Faith Insurance Solutions<br>
+      📞 813-397-8750<br>
+      ✉️ faith@faithinsurancesolutions.com
+    </div>
+  </div>
+</div>
+
+<!-- ── PANEL 1: LICENSING ─────────────────────────────────────────── -->
+<div class="product-panel" id="panel1">
+  <div class="prod-header">
+    <div class="prod-icon">📋</div>
+    <div class="prod-name">Getting Licensed</div>
+    <div class="prod-tagline">You cannot sell insurance or get contracted without a state license. This is Step 1 — do it before everything else.</div>
+  </div>
+
+  <div class="section-card">
+    <div class="section-title">🎯 What License Do You Need?</div>
+    <div class="alert alert-blue">For health and life insurance, you need a <strong>Life & Health (L&H) license</strong> in your resident state. You can add non-resident licenses later to sell in other states.</div>
+    <div class="step-flow">
+      <div class="step-row">
+        <div class="step-num">1</div>
+        <div class="step-content"><strong>Choose Your Pre-Licensing Course</strong>Most states require 20–40 hours of pre-licensing education. Use <strong>Kaplan, ExamFX, or America's Professor</strong> — all are available online and self-paced. Shoot for finishing within 1–2 weeks.</div>
+      </div>
+      <div class="step-row">
+        <div class="step-num">2</div>
+        <div class="step-content"><strong>Study for the State Exam</strong>Focus on: types of insurance, policy provisions, state regulations, and ethics. Use the practice exams in your course — aim for 80%+ on practice tests before booking the real exam.</div>
+      </div>
+      <div class="step-row">
+        <div class="step-num">3</div>
+        <div class="step-content"><strong>Schedule & Pass Your Exam</strong>Book through <strong>Pearson VUE</strong> or <strong>PSI Exams</strong> (check your state). Exam fee is typically $40–$150. Passing score is usually 70%. You can retake if needed — most people pass on 1st or 2nd attempt.</div>
+      </div>
+      <div class="step-row">
+        <div class="step-num">4</div>
+        <div class="step-content"><strong>Apply for Your License</strong>Apply through your state's DOI (Department of Insurance) — most use <strong>NIPR.com</strong>. You'll need: exam passing certificate, application fee ($30–$200), and sometimes a background check. License is usually issued in 3–10 business days.</div>
+      </div>
+      <div class="step-row">
+        <div class="step-num green">5</div>
+        <div class="step-content"><strong>Tell Faith You're Licensed!</strong>Once your license number is issued, reach out immediately — you can start carrier contracting that same day.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-card">
+    <div class="section-title">🌎 Adding Non-Resident Licenses</div>
+    <div class="alert alert-blue">Faith Insurance Solutions is licensed in <strong>40+ states</strong>. Once you have your resident license, you can add non-resident licenses to expand your market — this takes 1–3 days per state and costs $20–$100 per state.</div>
+    <div class="note-block">
+      <div class="note-label">💡 When to Add Non-Resident Licenses</div>
+      Start with your resident state. After your first 30 days, talk to Faith about which additional states make sense based on your lead sources. ACA/Marketplace leads often come from multiple states — you'll want to be licensed wherever you're getting leads.
+    </div>
+  </div>
+
+  <div class="section-card">
+    <div class="section-title">📚 Recommended Pre-Licensing Resources</div>
+    <ul class="items">
+      <li class="item"><div class="dot"></div><strong>Kaplan Financial Education</strong> — kaplanfinancial.com · Industry standard, detailed explanations</li>
+      <li class="item"><div class="dot"></div><strong>ExamFX</strong> — examfx.com · Great practice tests, pass guarantee</li>
+      <li class="item"><div class="dot"></div><strong>America's Professor</strong> — americasprofessor.com · Video-based, good for visual learners</li>
+      <li class="item"><div class="dot"></div><strong>NIPR.com</strong> — nipr.com · Apply for your license and non-resident licenses here</li>
+    </ul>
+  </div>
+
+  <div class="section-card">
+    <div class="section-title">📋 Licensing Checklist</div>
+    <ul class="items">
+      <li class="item"><div class="dot"></div>Enrolled in pre-licensing course</li>
+      <li class="item"><div class="dot"></div>Completed required pre-licensing hours</li>
+      <li class="item"><div class="dot"></div>Scoring 80%+ on practice exams</li>
+      <li class="item"><div class="dot"></div>Exam scheduled with Pearson VUE / PSI</li>
+      <li class="item"><div class="dot"></div>Exam passed ✓</li>
+      <li class="item"><div class="dot"></div>License application submitted on NIPR</li>
+      <li class="item"><div class="dot"></div>License number received</li>
+      <li class="item"><div class="dot"></div>Faith notified — ready for contracting</li>
+    </ul>
+  </div>
+
+</div>
+
+<!-- ── PANEL 2: CARRIER CONTRACTING ──────────────────────────────── -->
+<div class="product-panel" id="panel2">
+  <div class="prod-header">
+    <div class="prod-icon">🤝</div>
+    <div class="prod-name">Carrier Contracting</div>
+    <div class="prod-tagline">You must be contracted (appointed) with each carrier before you can sell their products. Start with the highest-priority carriers first — contracting takes 5–10 business days per carrier.</div>
+  </div>
+
+  <div class="alert alert-blue" style="margin-bottom:12px">💡 You need your license number before contracting. Most contracting is done through <strong>Surancebay / SureLC</strong> or directly on the carrier's agent portal.</div>
+
+  <div class="section-card">
+    <div class="section-title">🥇 Contract First — Highest Priority</div>
+    <div class="carrier-grid">
+      <div class="carrier-card">
+        <div class="carrier-card-title">🏥 ACA / Marketplace</div>
+        <a href="https://www.enrollprime.com" target="_blank">Enroll Prime</a>
+        <a href="https://www.healthsherpa.com" target="_blank">HealthSherpa (agency join: d3bb)</a>
+        <a href="https://1enrollment.com/index.cfm?id=751940&cat=PRIME" target="_blank">1Enrollment / Enroll Prime</a>
+        <div style="font-size:11px;color:#888;margin-top:6px">These are your primary ACA enrollment platforms — get access to these on Day 1.</div>
+      </div>
+      <div class="carrier-card">
+        <div class="carrier-card-title">🌟 Medicare (SunFire)</div>
+        <a href="https://sunfireinc.com" target="_blank">SunFire Platform</a>
+        <a href="https://integrity.com" target="_blank">Integrity</a>
+        <div style="font-size:11px;color:#888;margin-top:6px">SunFire is your Medicare quoting and enrollment platform. Contact Faith for your SunFire login setup.</div>
+      </div>
+      <div class="carrier-card">
+        <div class="carrier-card-title">💛 United Healthcare</div>
+        <a href="https://www.uhcproducer.com" target="_blank">UHC Producer Portal</a>
+        <div style="font-size:11px;color:#888;margin-top:6px">Contracts for UHC/UHOne individual and Medicare products.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-card">
+    <div class="section-title">🥈 Contract Second — Individual Health</div>
+    <div class="carrier-grid">
+      <div class="carrier-card">
+        <div class="carrier-card-title">🔷 Allstate Health</div>
+        <a href="https://www.allstatehealthsolutions.com" target="_blank">Allstate Health Solutions</a>
+        <div style="font-size:11px;color:#888;margin-top:6px">STM and supplemental products</div>
+      </div>
+      <div class="carrier-card">
+        <div class="carrier-card-title">🔷 Manhattan Life</div>
+        <a href="https://www.manhattanlife.com/agent" target="_blank">Manhattan Life Agent Portal</a>
+        <div style="font-size:11px;color:#888;margin-top:6px">Fixed benefit plans</div>
+      </div>
+      <div class="carrier-card">
+        <div class="carrier-card-title">🔷 Pivot Health / NatGen</div>
+        <a href="https://www.pivothealth.com/agents" target="_blank">Pivot Health Agents</a>
+        <div style="font-size:11px;color:#888;margin-top:6px">STM plans</div>
+      </div>
+      <div class="carrier-card">
+        <div class="carrier-card-title">🔷 CoreHealth</div>
+        <a href="https://www.corehealth.us" target="_blank">CoreHealth Portal</a>
+        <div style="font-size:11px;color:#888;margin-top:6px">Fixed benefit plans</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-card">
+    <div class="section-title">🥉 Contract Third — Life & Supplemental</div>
+    <div class="carrier-grid">
+      <div class="carrier-card">
+        <div class="carrier-card-title">🛡️ Mutual of Omaha</div>
+        <a href="https://www.mutualofomaha.com/producer" target="_blank">MoO Producer Portal</a>
+        <div style="font-size:11px;color:#888;margin-top:6px">Life insurance — top priority life carrier</div>
+      </div>
+      <div class="carrier-card">
+        <div class="carrier-card-title">🛡️ AIG / Corebridge</div>
+        <a href="https://www.aig.com/agent" target="_blank">AIG Agent Portal</a>
+        <div style="font-size:11px;color:#888;margin-top:6px">Term & permanent life</div>
+      </div>
+      <div class="carrier-card">
+        <div class="carrier-card-title">🛡️ Transamerica</div>
+        <a href="https://www.transamerica.com/agent" target="_blank">Transamerica Agent Portal</a>
+        <div style="font-size:11px;color:#888;margin-top:6px">Term & permanent life</div>
+      </div>
+      <div class="carrier-card">
+        <div class="carrier-card-title">🦷 Ameritas</div>
+        <a href="https://www.ameritas.com/agent" target="_blank">Ameritas Producer Portal</a>
+        <div style="font-size:11px;color:#888;margin-top:6px">Dental & vision</div>
+      </div>
+      <div class="carrier-card">
+        <div class="carrier-card-title">🦷 Cigna</div>
+        <a href="https://cignaforbrokers.com" target="_blank">Cigna for Brokers</a>
+        <div style="font-size:11px;color:#888;margin-top:6px">Supplemental + dental/vision</div>
+      </div>
+      <div class="carrier-card">
+        <div class="carrier-card-title">🦷 Physicians Mutual</div>
+        <a href="https://www.physiciansmutual.com/agent" target="_blank">Physicians Mutual Agents</a>
+        <div style="font-size:11px;color:#888;margin-top:6px">Dental plans</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-card">
+    <div class="section-title">📋 Contracting Checklist</div>
+    <ul class="items">
+      <li class="item"><div class="dot"></div>License number confirmed</li>
+      <li class="item"><div class="dot"></div>Enroll Prime / HealthSherpa access set up</li>
+      <li class="item"><div class="dot"></div>SunFire account created (contact Faith)</li>
+      <li class="item"><div class="dot"></div>UHC/UHOne contracted</li>
+      <li class="item"><div class="dot"></div>Allstate Health contracted</li>
+      <li class="item"><div class="dot"></div>Manhattan Life contracted</li>
+      <li class="item"><div class="dot"></div>Pivot Health contracted</li>
+      <li class="item"><div class="dot"></div>Mutual of Omaha contracted</li>
+      <li class="item"><div class="dot"></div>AIG contracted</li>
+      <li class="item"><div class="dot"></div>All appointments confirmed active in state DOI</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ── PANEL 3: TECH SETUP ────────────────────────────────────────── -->
+<div class="product-panel" id="panel3">
+  <div class="prod-header">
+    <div class="prod-icon">💻</div>
+    <div class="prod-name">Tech Stack Setup</div>
+    <div class="prod-tagline">These are the tools you'll use every single day. Get all of them set up before your first call.</div>
+  </div>
+
+  <div class="section-card">
+    <div class="section-title">🔧 Core Tools — Set Up Immediately</div>
+
+    <div class="tool-card">
+      <div class="tool-icon">📋</div>
+      <div>
+        <div class="tool-name">Atlas CRM <span class="badge badge-green">Priority #1</span></div>
+        <div class="tool-desc">Your client management system. Every prospect and client goes in here. Contact Faith for your login — do not use a personal spreadsheet.</div>
+        <a href="https://app.theatlascrm.com" target="_blank" style="font-size:12px;color:#4361ee;text-decoration:none;font-weight:700">→ app.theatlascrm.com</a>
+      </div>
+    </div>
+
+    <div class="tool-card">
+      <div class="tool-icon">🔥</div>
+      <div>
+        <div class="tool-name">SunFire Platform <span class="badge badge-green">Medicare Quoting</span></div>
+        <div class="tool-desc">Quote and enroll Medicare Advantage, Part D, and Medicare Supplement plans. Contact Faith for your SunFire setup — it's tied to your NPN number.</div>
+        <a href="https://sunfireinc.com" target="_blank" style="font-size:12px;color:#4361ee;text-decoration:none;font-weight:700">→ sunfireinc.com</a>
+      </div>
+    </div>
+
+    <div class="tool-card">
+      <div class="tool-icon">🏥</div>
+      <div>
+        <div class="tool-name">HealthSherpa <span class="badge badge-green">ACA Quoting</span></div>
+        <div class="tool-desc">Quote and enroll ACA/Marketplace plans. Sign up as an agent and join the Faith Insurance Solutions agency using code <strong>d3bb</strong>.</div>
+        <a href="https://www.healthsherpa.com" target="_blank" style="font-size:12px;color:#4361ee;text-decoration:none;font-weight:700">→ healthsherpa.com</a>
+        &nbsp;&nbsp;<span style="font-size:11px;background:#DCFCE7;color:#14532D;padding:2px 8px;border-radius:6px;font-weight:700">Agency Code: d3bb</span>
+      </div>
+    </div>
+
+    <div class="tool-card">
+      <div class="tool-icon">⚡</div>
+      <div>
+        <div class="tool-name">Enroll Prime <span class="badge badge-gold">ACA + Private</span></div>
+        <div class="tool-desc">Quote and enroll both on-exchange ACA plans and off-exchange private market plans. One of your primary enrollment tools for individual health.</div>
+        <a href="https://1enrollment.com/index.cfm?id=751940&cat=PRIME" target="_blank" style="font-size:12px;color:#4361ee;text-decoration:none;font-weight:700">→ 1enrollment.com (Faith's link)</a>
+      </div>
+    </div>
+
+    <div class="tool-card">
+      <div class="tool-icon">📊</div>
+      <div>
+        <div class="tool-name">JSA Online <span class="badge badge-gold">Quoting</span></div>
+        <div class="tool-desc">Additional quoting platform for supplemental and ancillary products.</div>
+        <a href="https://arc.jsaonline.com" target="_blank" style="font-size:12px;color:#4361ee;text-decoration:none;font-weight:700">→ arc.jsaonline.com</a>
+      </div>
+    </div>
+
+    <div class="tool-card">
+      <div class="tool-icon">🏛️</div>
+      <div>
+        <div class="tool-name">Integrity Platform <span class="badge badge-gold">Medicare + Life</span></div>
+        <div class="tool-desc">Quoting and enrollment platform for Medicare and life insurance products.</div>
+        <a href="https://integrity.com" target="_blank" style="font-size:12px;color:#4361ee;text-decoration:none;font-weight:700">→ integrity.com</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-card">
+    <div class="section-title">📱 Communication & Daily Essentials</div>
+    <ul class="items">
+      <li class="item"><div class="dot"></div><strong>Phone with voicemail set up</strong> — Professional voicemail greeting. Calls are your livelihood.</li>
+      <li class="item"><div class="dot"></div><strong>Email signature set up</strong> — Name, title (Licensed Insurance Agent), phone, and your state license number.</li>
+      <li class="item"><div class="dot"></div><strong>Calendar app</strong> — Block time daily for calls. Use Google Calendar or Outlook — sync it to your phone.</li>
+      <li class="item"><div class="dot"></div><strong>E-Signature access</strong> — Some carriers use DocuSign or their own e-sign. Confirm with Faith which you'll need.</li>
+    </ul>
+  </div>
+
+  <div class="section-card">
+    <div class="section-title">📋 Tech Setup Checklist</div>
+    <ul class="items">
+      <li class="item"><div class="dot"></div>Atlas CRM login received from Faith</li>
+      <li class="item"><div class="dot"></div>SunFire account active</li>
+      <li class="item"><div class="dot"></div>HealthSherpa account — agency code d3bb entered</li>
+      <li class="item"><div class="dot"></div>Enroll Prime account active</li>
+      <li class="item"><div class="dot"></div>JSA Online account active</li>
+      <li class="item"><div class="dot"></div>Integrity Platform account active</li>
+      <li class="item"><div class="dot"></div>All carrier portals bookmarked</li>
+      <li class="item"><div class="dot"></div>Professional voicemail recorded</li>
+      <li class="item"><div class="dot"></div>Email signature set up with license number</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ── PANEL 4: 30/60/90 PLAN ─────────────────────────────────────── -->
+<div class="product-panel" id="panel4">
+  <div class="prod-header">
+    <div class="prod-icon">🗓️</div>
+    <div class="prod-name">Your First 30/60/90 Days</div>
+    <div class="prod-tagline">The first 90 days set the foundation for your entire career. Stay focused, stay consistent. This plan is built around activity — the income follows.</div>
+  </div>
+
+  <div class="section-card">
+    <div class="section-title">📅 The Plan at a Glance</div>
+    <div class="plan-grid">
+      <div class="plan-card">
+        <div class="plan-day">30</div>
+        <div class="plan-label">Days — Foundation</div>
+        <ul>
+          <li>Get licensed & contracted</li>
+          <li>Tech stack fully set up</li>
+          <li>Complete all training modules</li>
+          <li>Shadow Faith on calls</li>
+          <li>Write your first policy</li>
+        </ul>
+      </div>
+      <div class="plan-card">
+        <div class="plan-day">60</div>
+        <div class="plan-label">Days — Momentum</div>
+        <ul>
+          <li>5+ policies written</li>
+          <li>Lead sources identified</li>
+          <li>Daily call block established</li>
+          <li>CRM actively maintained</li>
+          <li>Referral system started</li>
+        </ul>
+      </div>
+      <div class="plan-card">
+        <div class="plan-day">90</div>
+        <div class="plan-label">Days — Consistency</div>
+        <ul>
+          <li>10–15+ policies written</li>
+          <li>Predictable weekly activity</li>
+          <li>Pipeline of warm leads</li>
+          <li>Non-resident licenses added</li>
+          <li>First referral clients</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-card">
+    <div class="section-title">📆 Days 1–30: Foundation</div>
+    <div class="step-flow">
+      <div class="step-row">
+        <div class="step-num">W1</div>
+        <div class="step-content"><strong>Week 1 — Get Legal & Set Up</strong>Finalize licensing if not done. Start carrier contracting. Set up all tech tools. Complete the Onboarding, Medicare, and ACA training modules in this portal. Meet with Faith to review expectations.</div>
+      </div>
+      <div class="step-row">
+        <div class="step-num">W2</div>
+        <div class="step-content"><strong>Week 2 — Learn the Products</strong>Complete Life Insurance and Scripts & Objections modules. Shadow Faith on at least 3 live calls. Practice the Needs Analysis questions until they feel natural. Role-play with a partner.</div>
+      </div>
+      <div class="step-row">
+        <div class="step-num">W3</div>
+        <div class="step-content"><strong>Week 3 — First Calls</strong>Start working leads with Faith's coaching. Goal: 20 dials per day minimum. Log every contact in Atlas CRM. Focus on completing the Needs Analysis — don't worry about closing yet. Just get comfortable on the phone.</div>
+      </div>
+      <div class="step-row">
+        <div class="step-num">W4</div>
+        <div class="step-content"><strong>Week 4 — First Policy</strong>Goal: write your first policy. Review your call recordings. Identify your top 3 objections and practice the rebuttals. Set up your first follow-up pipeline in CRM.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-card">
+    <div class="section-title">📆 Days 31–60: Momentum</div>
+    <div class="step-flow">
+      <div class="step-row">
+        <div class="step-num">M2</div>
+        <div class="step-content"><strong>Build Your Daily Routine</strong>Establish a set call block — morning is best. 20–30 dials minimum per day. Review yesterday's pipeline before starting. End every day by updating CRM and scheduling your next-day follow-ups.</div>
+      </div>
+      <div class="step-row">
+        <div class="step-num">M2</div>
+        <div class="step-content"><strong>Identify Lead Sources</strong>Talk to Faith about which lead programs are available to you. Consider: Facebook groups, referrals, Chamber of Commerce, senior centers. Which source is producing the most conversations?</div>
+      </div>
+      <div class="step-row">
+        <div class="step-num">M2</div>
+        <div class="step-content"><strong>Track Your Numbers</strong>Know your: dials per day, contact rate, quote rate, close rate. Improving these metrics by small percentages each week compounds into major income growth.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-card">
+    <div class="section-title">📆 Days 61–90: Consistency</div>
+    <div class="step-flow">
+      <div class="step-row">
+        <div class="step-num">M3</div>
+        <div class="step-content"><strong>Add Non-Resident Licenses</strong>If your leads are coming from multiple states, talk to Faith about which non-resident licenses to add. This expands your market significantly.</div>
+      </div>
+      <div class="step-row">
+        <div class="step-num">M3</div>
+        <div class="step-content"><strong>Build Your Referral System</strong>Every client you've written is a referral source. Call each client 30 days post-enrollment to check in. Ask: "Is there anyone you know who might benefit from a similar review?" Most won't say yes immediately — but they'll remember you when someone asks.</div>
+      </div>
+      <div class="step-row">
+        <div class="step-num">M3</div>
+        <div class="step-content"><strong>Review & Reset</strong>Meet with Faith at the 90-day mark. Review your numbers. What's working? What's not? Set your 90-day targets for the next quarter. The agents who win long-term are the ones who consistently analyze and adjust.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-card">
+    <div class="section-title">📊 Daily Activity Targets</div>
+    <table style="width:100%;border-collapse:collapse;font-size:13px">
+      <thead>
+        <tr style="background:#F8FAFC">
+          <th style="text-align:left;padding:8px 10px;border-bottom:2px solid #E2E8F0;color:#1E3A5F">Activity</th>
+          <th style="text-align:left;padding:8px 10px;border-bottom:2px solid #E2E8F0;color:#1E3A5F">Days 1–30</th>
+          <th style="text-align:left;padding:8px 10px;border-bottom:2px solid #E2E8F0;color:#1E3A5F">Days 31–90</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td style="padding:8px 10px;border-bottom:1px solid #F1F5F9">Dials per day</td><td style="padding:8px 10px;border-bottom:1px solid #F1F5F9">20+</td><td style="padding:8px 10px;border-bottom:1px solid #F1F5F9">30+</td></tr>
+        <tr style="background:#F8FAFC"><td style="padding:8px 10px;border-bottom:1px solid #F1F5F9">Live conversations</td><td style="padding:8px 10px;border-bottom:1px solid #F1F5F9">5–8</td><td style="padding:8px 10px;border-bottom:1px solid #F1F5F9">8–12</td></tr>
+        <tr><td style="padding:8px 10px;border-bottom:1px solid #F1F5F9">Needs analyses completed</td><td style="padding:8px 10px;border-bottom:1px solid #F1F5F9">2–3</td><td style="padding:8px 10px;border-bottom:1px solid #F1F5F9">4–6</td></tr>
+        <tr style="background:#F8FAFC"><td style="padding:8px 10px">CRM updated same day</td><td style="padding:8px 10px">100%</td><td style="padding:8px 10px">100%</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ── PANEL 5: FFM CERTIFICATION ─────────────────────────────────── -->
+<div class="product-panel" id="panel5">
+  <div class="prod-header">
+    <div class="prod-icon">🏛️</div>
+    <div class="prod-name">FFM Certification — CMS Agent Broker Registration</div>
+    <div class="prod-tagline">Step-by-step walkthrough for adding the FFM Agent Broker role and completing identity proofing on the CMS Enterprise Portal. Based on Compass Health Consultants training.</div>
+    <div class="prod-tags">
+      <span class="tag" style="background:#DBEAFE;color:#1E3A8A">Required — Annual</span>
+      <span class="tag" style="background:#D1FAE5;color:#065F46">ACA Marketplace</span>
+    </div>
+  </div>
+
+  <!-- WHY THIS MATTERS -->
+  <div style="background:#FEF2F2;border:1.5px solid #FECACA;border-radius:12px;padding:16px 20px;margin-bottom:20px">
+    <div style="font-weight:700;color:#991B1B;margin-bottom:6px">⚠️ Important — Creating a CMS Account Is NOT Enough</div>
+    <div style="font-size:14px;color:#7F1D1D">You must also <strong>add the FFM Agent Broker role</strong> AND <strong>complete identity proofing</strong> to satisfy the Part II requirement. If you skipped these steps, you are not fully registered — follow the steps below.</div>
+  </div>
+
+  <!-- WHAT YOU NEED -->
+  <div style="background:#EFF6FF;border-radius:12px;padding:16px 20px;margin-bottom:20px;border:1px solid #BFDBFE">
+    <div style="font-weight:700;font-size:15px;color:#1E3A8A;margin-bottom:10px">📋 Before You Start — Have These Ready</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:14px">
+      <div style="background:white;border-radius:8px;padding:12px;border:1px solid #DBEAFE">
+        <div style="font-weight:700;color:#1E3A5F;margin-bottom:4px">NPN (National Producer Number)</div>
+        <div style="color:#475569">Your state license NPN — look it up at <a href="https://nipr.com" target="_blank" style="color:#3B82F6">nipr.com</a> if needed</div>
+      </div>
+      <div style="background:white;border-radius:8px;padding:12px;border:1px solid #DBEAFE">
+        <div style="font-weight:700;color:#1E3A5F;margin-bottom:4px">MLN User ID</div>
+        <div style="color:#475569">Created when you completed the FFM training at <a href="https://MarketplaceLearningNetworkLMS.com" target="_blank" style="color:#3B82F6">MarketplaceLearningNetworkLMS.com</a> (Part I)</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STEP-BY-STEP -->
+  <div style="font-weight:700;font-size:16px;color:#1E3A5F;margin-bottom:14px">Step-by-Step: Add FFM Agent Broker Role</div>
+
+  <!-- STEP 1 -->
+  <div style="background:white;border:1.5px solid #E2E8F0;border-radius:12px;margin-bottom:14px;overflow:hidden">
+    <div style="background:#1E3A5F;color:white;padding:10px 16px;font-weight:700;font-size:14px">
+      STEP 1 — Access the CMS Enterprise Portal
+    </div>
+    <div style="padding:14px 16px;font-size:14px;color:#334155">
+      <div style="margin-bottom:8px">Go to <a href="https://portal.cms.gov/" target="_blank" style="color:#3B82F6;font-weight:600">https://portal.cms.gov/</a></div>
+      <div style="margin-bottom:8px">Click <strong>"Login to CMS Secure Portal"</strong> on the right side of the page.</div>
+      <div style="background:#F8FAFC;border-radius:8px;padding:10px 14px;color:#475569">
+        💡 If you don't have an account yet, click <strong>"New User Registration"</strong> — but make sure you complete the MLN training (Part I) first so your training record has time to sync (up to 2 business days).
+      </div>
+    </div>
+  </div>
+
+  <!-- STEP 2 -->
+  <div style="background:white;border:1.5px solid #E2E8F0;border-radius:12px;margin-bottom:14px;overflow:hidden">
+    <div style="background:#1E3A5F;color:white;padding:10px 16px;font-weight:700;font-size:14px">
+      STEP 2 — Log In &amp; Accept Terms
+    </div>
+    <div style="padding:14px 16px;font-size:14px;color:#334155">
+      <div style="margin-bottom:6px">① Read and click <strong>"I Accept"</strong> on the Terms and Conditions screen.</div>
+      <div>② Enter your CMS User ID and password on the next screen, then click <strong>"Log In."</strong></div>
+    </div>
+  </div>
+
+  <!-- STEP 3 -->
+  <div style="background:white;border:1.5px solid #E2E8F0;border-radius:12px;margin-bottom:14px;overflow:hidden">
+    <div style="background:#1E3A5F;color:white;padding:10px 16px;font-weight:700;font-size:14px">
+      STEP 3 — Request Access to the FFM
+    </div>
+    <div style="padding:14px 16px;font-size:14px;color:#334155">
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <div>① On the portal dashboard, click <strong>"Request Access Now"</strong> (right panel).</div>
+        <div>② In the "My Access" menu on the left, click <strong>"Request New System Access."</strong></div>
+        <div>③ Under <em>System Description</em>, select <strong>"FFM – FFM System"</strong> from the dropdown.</div>
+        <div>④ Under <em>Role</em>, select <strong>"FFM Agent Broker"</strong> from the dropdown.</div>
+        <div>⑤ Enter your <strong>NPN</strong> and <strong>MLN User ID</strong> in the validation fields, then submit.</div>
+      </div>
+      <div style="background:#FFFBEB;border:1px solid #FDE68A;border-radius:8px;padding:10px 14px;margin-top:10px;color:#78350F">
+        ⚠️ Your MLN training results can take <strong>up to 2 business days</strong> to appear. If the system can't validate you, wait and try again. You can also email <a href="mailto:FFMProducer-AssisterHelpDesk@cms.hhs.gov" style="color:#B45309">FFMProducer-AssisterHelpDesk@cms.hhs.gov</a> and include your name, NPN, and MLN User ID.
+      </div>
+    </div>
+  </div>
+
+  <!-- STEP 4 -->
+  <div style="background:white;border:1.5px solid #E2E8F0;border-radius:12px;margin-bottom:14px;overflow:hidden">
+    <div style="background:#1E3A5F;color:white;padding:10px 16px;font-weight:700;font-size:14px">
+      STEP 4 — Complete Identity Proofing (Experian)
+    </div>
+    <div style="padding:14px 16px;font-size:14px;color:#334155">
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <div>① Read through the Identity Verification information screens.</div>
+        <div>② Read and check <strong>"I agree to the Terms and Conditions"</strong> — required to proceed.</div>
+        <div>③ Verify your personal information (legal name, address, DOB, phone, email).</div>
+        <div>④ Answer the <strong>Verify Identity</strong> challenge questions — these are pulled from your Experian credit report (e.g., past addresses, lenders). This does <strong>not</strong> affect your credit score.</div>
+      </div>
+      <div style="background:#F0FDF4;border:1px solid #BBF7D0;border-radius:8px;padding:10px 14px;margin-top:10px;color:#14532D">
+        ✅ If your info matches, you'll see <strong>"You have successfully completed the Remote Identity Proofing process."</strong>
+      </div>
+    </div>
+  </div>
+
+  <!-- STEP 5 -->
+  <div style="background:white;border:1.5px solid #E2E8F0;border-radius:12px;margin-bottom:14px;overflow:hidden">
+    <div style="background:#1E3A5F;color:white;padding:10px 16px;font-weight:700;font-size:14px">
+      STEP 5 — Confirm Successful Completion
+    </div>
+    <div style="padding:14px 16px;font-size:14px;color:#334155">
+      <div style="margin-bottom:8px">① Click <strong>"Next"</strong> to proceed to the Successful Completion screen.</div>
+      <div style="margin-bottom:10px">② Click <strong>"OK"</strong> to finish.</div>
+      <div style="background:#F0FDF4;border:1px solid #BBF7D0;border-radius:8px;padding:10px 14px;color:#14532D">
+        🎉 Your Agent Broker role is now assigned. Go to <strong>My Access → View and Manage My Access</strong> to confirm you see <em>"Federally Facilitated Marketplace — Agent/Broker"</em> in the Systems table with your MLN UID, training expiration date, and NPN.
+      </div>
+    </div>
+  </div>
+
+  <!-- VERIFICATION -->
+  <div style="background:#F0FDF4;border:1.5px solid #BBF7D0;border-radius:12px;padding:16px 20px;margin-bottom:20px">
+    <div style="font-weight:700;font-size:15px;color:#14532D;margin-bottom:8px">✅ How to Verify It Worked</div>
+    <div style="font-size:14px;color:#166534">After completing, go to <strong>My Access → View and Manage My Access</strong>. You should see a row showing:<br><br>
+      <strong>System:</strong> Federally Facilitated Marketplace &nbsp;|&nbsp; <strong>My Roles:</strong> Agent/Broker &nbsp;|&nbsp; <strong>Additional Details:</strong> MLN UID, TRN EXP date, NPN
+    </div>
+  </div>
+
+  <!-- QUICK LINKS -->
+  <div style="background:#F8FAFC;border-radius:12px;padding:16px 20px">
+    <div style="font-weight:700;font-size:15px;color:#1E3A5F;margin-bottom:10px">🔗 Quick Links</div>
+    <div style="display:flex;flex-wrap:wrap;gap:10px;font-size:13px">
+      <a href="https://portal.cms.gov/" target="_blank" style="background:white;border:1px solid #CBD5E1;border-radius:8px;padding:8px 14px;color:#1E3A5F;text-decoration:none;font-weight:600">🏛️ CMS Enterprise Portal</a>
+      <a href="https://MarketplaceLearningNetworkLMS.com" target="_blank" style="background:white;border:1px solid #CBD5E1;border-radius:8px;padding:8px 14px;color:#1E3A5F;text-decoration:none;font-weight:600">📚 FFM Training (MLN)</a>
+      <a href="https://npino.com/npi-lookup/" target="_blank" style="background:white;border:1px solid #CBD5E1;border-radius:8px;padding:8px 14px;color:#1E3A5F;text-decoration:none;font-weight:600">🔍 Look Up Your NPN</a>
+      <a href="mailto:FFMProducer-AssisterHelpDesk@cms.hhs.gov" style="background:white;border:1px solid #CBD5E1;border-radius:8px;padding:8px 14px;color:#1E3A5F;text-decoration:none;font-weight:600">📧 FFM Help Desk</a>
+    </div>
+  </div>
+
+</div>
+
+<!-- ── PANEL 6: INTERNAL TEAM ─────────────────────────────────────── -->
+<div class="product-panel" id="panel6">
+  <div class="prod-header">
+    <div class="prod-icon">🏠</div>
+    <div class="prod-name">Faith Insurance — Internal Team</div>
+    <div class="prod-tagline">Compensation structure, team expectations, and internal processes. Internal use only.</div>
+    <div class="prod-tags">
+      <span class="tag" style="background:#FEF9C3;color:#713F12">Internal Only</span>
+    </div>
+  </div>
+
+  <div id="pin-lock-ob" style="background:#fff;border:2px solid #F6C90E;border-radius:14px;padding:36px;text-align:center;max-width:380px;margin:32px auto">
+    <div style="font-size:2rem;margin-bottom:8px">🔒</div>
+    <div style="font-weight:700;font-size:16px;margin-bottom:6px;color:#1E3A5F">Internal Team Access</div>
+    <div style="font-size:13px;color:#666;margin-bottom:20px">Enter your 4-digit PIN to continue</div>
+    <input id="pin-input-ob" type="password" inputmode="numeric" maxlength="4" placeholder="••••"
+      style="width:120px;text-align:center;font-size:24px;letter-spacing:8px;border:2px solid #ddd;border-radius:10px;padding:10px;outline:none"
+      onkeydown="if(event.key==='Enter')checkPinOb()">
+    <br><br>
+    <button onclick="checkPinOb()" style="background:#1E3A5F;color:white;border:none;border-radius:10px;padding:10px 28px;font-size:14px;font-weight:700;cursor:pointer">Unlock →</button>
+    <div id="pin-error-ob" style="color:#DC2626;font-size:12px;margin-top:10px;display:none">Incorrect PIN. Try again.</div>
+  </div>
+
+  <div id="internal-content-ob" style="display:none">
+    <div class="section-card">
+      <div class="section-title">💰 Commission Structure</div>
+      <div class="alert alert-blue">Update this section with your actual commission rates and payment schedule.</div>
+      <table style="width:100%;border-collapse:collapse;font-size:13px">
+        <thead>
+          <tr style="background:#F8FAFC">
+            <th style="text-align:left;padding:8px 10px;border-bottom:2px solid #E2E8F0;color:#1E3A5F">Product Line</th>
+            <th style="text-align:left;padding:8px 10px;border-bottom:2px solid #E2E8F0;color:#1E3A5F">Commission Rate</th>
+            <th style="text-align:left;padding:8px 10px;border-bottom:2px solid #E2E8F0;color:#1E3A5F">When Paid</th>
+            <th style="text-align:left;padding:8px 10px;border-bottom:2px solid #E2E8F0;color:#1E3A5F">Chargeback Period</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td style="padding:8px 10px;border-bottom:1px solid #F1F5F9">ACA / Marketplace</td><td style="padding:8px 10px;border-bottom:1px solid #F1F5F9">[Add rate]</td><td style="padding:8px 10px;border-bottom:1px solid #F1F5F9">[Add timing]</td><td style="padding:8px 10px;border-bottom:1px solid #F1F5F9">[Add period]</td></tr>
+          <tr style="background:#F8FAFC"><td style="padding:8px 10px;border-bottom:1px solid #F1F5F9">Medicare Advantage</td><td style="padding:8px 10px;border-bottom:1px solid #F1F5F9">[Add rate]</td><td style="padding:8px 10px;border-bottom:1px solid #F1F5F9">[Add timing]</td><td style="padding:8px 10px;border-bottom:1px solid #F1F5F9">[Add period]</td></tr>
+          <tr><td style="padding:8px 10px;border-bottom:1px solid #F1F5F9">Medicare Supplement</td><td style="padding:8px 10px;border-bottom:1px solid #F1F5F9">[Add rate]</td><td style="padding:8px 10px;border-bottom:1px solid #F1F5F9">[Add timing]</td><td style="padding:8px 10px;border-bottom:1px solid #F1F5F9">[Add period]</td></tr>
+          <tr style="background:#F8FAFC"><td style="padding:8px 10px;border-bottom:1px solid #F1F5F9">STM / Fixed Benefit</td><td style="padding:8px 10px;border-bottom:1px solid #F1F5F9">[Add rate]</td><td style="padding:8px 10px;border-bottom:1px solid #F1F5F9">[Add timing]</td><td style="padding:8px 10px;border-bottom:1px solid #F1F5F9">[Add period]</td></tr>
+          <tr><td style="padding:8px 10px;border-bottom:1px solid #F1F5F9">Life Insurance</td><td style="padding:8px 10px;border-bottom:1px solid #F1F5F9">[Add rate]</td><td style="padding:8px 10px;border-bottom:1px solid #F1F5F9">[Add timing]</td><td style="padding:8px 10px;border-bottom:1px solid #F1F5F9">[Add period]</td></tr>
+          <tr style="background:#F8FAFC"><td style="padding:8px 10px">Group Benefits</td><td style="padding:8px 10px">[Add rate]</td><td style="padding:8px 10px">[Add timing]</td><td style="padding:8px 10px">[Add period]</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="section-card">
+      <div class="section-title">📋 Team Expectations & Processes</div>
+      <div class="alert alert-blue">Update this section with your team's specific expectations and workflow.</div>
+      <ul class="items">
+        <li class="item"><div class="dot"></div><strong>Lead distribution:</strong> [Describe how leads are assigned — first come first served, round robin, etc.]</li>
+        <li class="item"><div class="dot"></div><strong>Follow-up rules:</strong> [How quickly must leads be contacted? What's the follow-up sequence?]</li>
+        <li class="item"><div class="dot"></div><strong>CRM requirements:</strong> [What must be logged in Atlas CRM and when?]</li>
+        <li class="item"><div class="dot"></div><strong>Reporting:</strong> [Weekly activity reports? Team calls? Check-ins with Faith?]</li>
+        <li class="item"><div class="dot"></div><strong>Compliance:</strong> [Recording calls, required disclosures, scope of appointment, etc.]</li>
+        <li class="item"><div class="dot"></div><strong>Chargeback responsibility:</strong> [How are chargebacks handled within the team?]</li>
+      </ul>
+    </div>
+
+    <div class="section-card">
+      <div class="section-title">📞 Internal Contacts</div>
+      <div style="font-size:13px;color:#555;line-height:1.9">
+        <strong style="color:#1E3A5F">Faith Bratlie</strong><br>
+        📞 813-397-8750<br>
+        ✉️ faith@faithinsurancesolutions.com
+      </div>
+    </div>
+
+    <div style="text-align:right;margin-top:12px">
+      <button onclick="lockInternalOb()" style="background:#f1f5f9;border:1px solid #cbd5e1;border-radius:8px;padding:6px 16px;font-size:12px;color:#64748b;cursor:pointer">🔒 Lock</button>
+    </div>
+  </div>
+</div>
+
+</div><!-- end .main -->
+
+<div class="footer">Faith Insurance Solutions · New Agent Onboarding · 813-397-8750</div>
+
+<script>
+const INTERNAL_PIN = '1234';
+
+function showProduct(n){
+  document.querySelectorAll('.product-panel').forEach((p,i)=>{ p.classList.toggle('visible',i===n); });
+  document.querySelectorAll('.prod-btn').forEach((b,i)=>{ b.classList.toggle('active',i===n); });
+}
+
+function checkPinOb(){
+  const val = document.getElementById('pin-input-ob').value;
+  if(val === INTERNAL_PIN){
+    document.getElementById('pin-lock-ob').style.display='none';
+    document.getElementById('internal-content-ob').style.display='block';
+    sessionStorage.setItem('faith-internal-unlocked','1');
+  } else {
+    document.getElementById('pin-error-ob').style.display='block';
+    document.getElementById('pin-input-ob').value='';
+    document.getElementById('pin-input-ob').focus();
+  }
+}
+
+function lockInternalOb(){
+  sessionStorage.removeItem('faith-internal-unlocked');
+  document.getElementById('pin-lock-ob').style.display='block';
+  document.getElementById('internal-content-ob').style.display='none';
+  document.getElementById('pin-input-ob').value='';
+  document.getElementById('pin-error-ob').style.display='none';
+}
+
+if(sessionStorage.getItem('faith-internal-unlocked')==='1'){
+  const lock=document.getElementById('pin-lock-ob');
+  const content=document.getElementById('internal-content-ob');
+  if(lock) lock.style.display='none';
+  if(content) content.style.display='block';
+}
+</script>
+</body>
+</html>

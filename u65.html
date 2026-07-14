@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+  <title>U65 Products — Faith Insurance Training</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#1E3A5F">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:Arial,sans-serif;background:#F0F4F8;min-height:100vh}
+    /* TOP BAR */
+    .topbar{background:#1E3A5F;color:white;padding:14px 20px;display:flex;align-items:center;gap:14px;position:sticky;top:0;z-index:100;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+    .back-btn{background:rgba(255,255,255,.15);border:none;color:white;padding:7px 14px;border-radius:8px;cursor:pointer;font-size:13px;font-weight:600}
+    .back-btn:hover{background:rgba(255,255,255,.25)}
+    .topbar-title{flex:1;font-weight:700;font-size:16px}
+    .view-toggle{display:flex;background:rgba(255,255,255,.15);border-radius:8px;overflow:hidden}
+    .view-btn{border:none;color:white;padding:7px 14px;cursor:pointer;font-size:12px;font-weight:600;background:transparent}
+    .view-btn.active{background:rgba(255,255,255,.25)}
+    /* PRODUCT NAV */
+    .product-nav{display:flex;gap:0;overflow-x:auto;background:white;border-bottom:2px solid #E2E8F0;padding:0 16px;-webkit-overflow-scrolling:touch}
+    .product-nav::-webkit-scrollbar{display:none}
+    .prod-btn{border:none;background:transparent;padding:14px 16px;cursor:pointer;font-size:13px;font-weight:600;color:#666;white-space:nowrap;border-bottom:3px solid transparent;transition:all .2s}
+    .prod-btn.active{color:#1E3A5F;border-bottom-color:#C9973F}
+    /* MAIN CONTENT */
+    .content-area{max-width:900px;margin:0 auto;padding:20px}
+    /* OVERVIEW MODE */
+    .product-header{background:white;border-radius:14px;padding:24px;margin-bottom:16px;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+    .product-header h2{font-size:22px;color:#1E3A5F;margin-bottom:6px}
+    .product-header .tagline{font-size:14px;color:#555;margin-bottom:16px;line-height:1.6}
+    .product-header .tags{display:flex;flex-wrap:wrap;gap:8px}
+    .ptag{font-size:11px;padding:4px 10px;border-radius:20px;font-weight:700}
+    /* TABS */
+    .tab-bar{display:flex;gap:4px;margin-bottom:16px;flex-wrap:wrap}
+    .tab-btn{border:none;background:white;padding:9px 16px;border-radius:8px;cursor:pointer;font-size:13px;font-weight:600;color:#666;border:2px solid #E2E8F0;transition:all .2s}
+    .tab-btn.active{background:#1E3A5F;color:white;border-color:#1E3A5F}
+    .tab-content{background:white;border-radius:14px;padding:20px;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+    .tab-pane{display:none}
+    .tab-pane.active{display:block}
+    .section-label{font-size:10px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:#999;margin-bottom:10px;margin-top:18px}
+    .section-label:first-child{margin-top:0}
+    .item-row{padding:10px 0;border-bottom:1px solid #F0F4F8;display:flex;align-items:flex-start;gap:10px;line-height:1.6;font-size:14px;color:#333}
+    .item-row:last-child{border-bottom:none}
+    .bullet{width:6px;height:6px;border-radius:50%;background:#C9973F;flex-shrink:0;margin-top:8px}
+    /* CHECKLIST MODE */
+    .checklist-view{display:none}
+    .checklist-view.active{display:block}
+    .checklist-section{background:white;border-radius:14px;margin-bottom:16px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+    .checklist-header{background:#1E3A5F;color:white;padding:14px 20px;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:space-between}
+    .check-count{font-size:12px;opacity:.7}
+    .checklist-items{padding:8px 16px}
+    .check-item{display:flex;align-items:flex-start;gap:12px;padding:12px 0;border-bottom:1px solid #F8FAFC;cursor:pointer}
+    .check-item:last-child{border-bottom:none}
+    .check-item input[type=checkbox]{width:18px;height:18px;cursor:pointer;flex-shrink:0;accent-color:#1E3A5F;margin-top:2px}
+    .check-item label{font-size:14px;color:#333;cursor:pointer;line-height:1.5;flex:1}
+    .check-item.done label{text-decoration:line-through;color:#999}
+    .progress-bar-wrap{background:#F0F4F8;padding:16px 24px}
+    .progress-label{font-size:12px;color:#666;margin-bottom:6px;display:flex;justify-content:space-between}
+    .progress-bar{background:#E2E8F0;border-radius:99px;height:8px;overflow:hidden}
+    .progress-fill{background:linear-gradient(90deg,#1E3A5F,#C9973F);height:100%;border-radius:99px;transition:width .3s}
+    .reset-btn{margin-top:10px;background:transparent;border:1px solid #ccc;padding:6px 14px;border-radius:8px;font-size:12px;cursor:pointer;color:#666}
+    /* Carrier grid */
+    .carrier-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin-top:8px}
+    .carrier-card{background:#F8FAFC;border-radius:10px;padding:12px;border:1px solid #E2E8F0}
+    .carrier-name{font-weight:700;font-size:13px;color:#1E3A5F}
+    .carrier-detail{font-size:11px;color:#666;margin-top:3px;line-height:1.4}
+
+    /* Edit Mode */
+    .edit-bar{display:none;background:#F59E0B;color:#1E3A5F;padding:10px 20px;font-weight:700;font-size:13px;align-items:center;justify-content:space-between;gap:10px}
+    .edit-bar.visible{display:flex}
+    .edit-bar button{background:#1E3A5F;color:white;border:none;padding:7px 14px;border-radius:8px;cursor:pointer;font-size:12px;font-weight:700}
+    .item-row[contenteditable=true]{outline:2px dashed #C9973F;border-radius:4px;padding:4px 6px;cursor:text}
+    .del-btn{display:none;background:#FEE2E2;border:none;color:#991B1B;border-radius:4px;padding:2px 7px;cursor:pointer;font-size:12px;font-weight:700;flex-shrink:0}
+    .add-item-btn{display:none;background:#EFF6FF;border:1px dashed #93C5FD;color:#1E40AF;padding:7px 14px;border-radius:8px;cursor:pointer;font-size:12px;font-weight:600;width:100%;margin-top:8px;text-align:left}
+    body.edit-mode .del-btn{display:inline-block}
+    body.edit-mode .add-item-btn{display:block}
+    body.edit-mode .item-row .bullet{margin-top:10px}
+    @media(max-width:600px){.content-area{padding:12px}.topbar-title{font-size:14px}}
+  </style>
+</head>
+<body>
+
+<div class="topbar">
+  <button class="back-btn" onclick="location.href='index.html'">← Portal</button>
+  <span class="topbar-title">🏥 U65 Products</span>
+  <div class="view-toggle">
+    <button class="view-btn active" id="btnOverview" onclick="setView('overview')">Overview</button>
+    <button class="view-btn" id="btnChecklist" onclick="setView('checklist')">Checklist</button>
+  </div>
+  <button onclick="location.href='resources.html'" style="background:rgba(255,255,255,.2);border:none;color:white;padding:7px 14px;border-radius:8px;cursor:pointer;font-size:13px;font-weight:600;margin-left:6px">🔗 Resources</button>
+  <button id="editBtn" onclick="toggleEdit()" style="background:rgba(255,255,255,.15);border:none;color:white;padding:7px 14px;border-radius:8px;cursor:pointer;font-size:13px;font-weight:600;margin-left:6px">✏️ Edit</button>
+</div>
+
+<!-- EDIT BAR -->
+<div class="edit-bar" id="editBar">
+  <span>✏️ Edit mode — click any text to edit</span>
+  <div style="display:flex;gap:8px">
+    <button onclick="saveToFile()">💾 Download Updated File</button>
+    <button onclick="toggleEdit()" style="background:rgba(0,0,0,.15)">✕ Done</button>
+  </div>
+</div>
+<!-- PRODUCT NAV -->
+<div class="product-nav" id="productNav"></div>
+
+<!-- OVERVIEW VIEW -->
+<div class="overview-view" id="overviewView">
+  <div class="content-area" id="overviewContent"></div>
+</div>
+
+<!-- CHECKLIST VIEW -->
+<div class="checklist-view" id="checklistView">
+  <div class="content-area">
+    <div class="progress-bar-wrap" style="background:white;border-radius:14px;margin-bottom:16px;box-shadow:0 2px 8px rgba(0,0,0,.06);padding:20px 24px">
+      <div class="progress-label"><span>Overall Mastery</span><span id="progressPct">0%</span></div>
+      <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+      <button class="reset-btn" onclick="resetAll()">Reset all checkboxes</button>
+    </div>
+    <div id="checklistContent"></div>
+  </div>
+</div>
+
+<script>
+const products = [
+  {
+    id: "stm",
+    name: "STM Plans",
+    emoji: "🔵",
+    tagline: "Short-Term Medical (STM) plans — non-ACA U65 products with lower premiums and underwriting. Best for healthy clients who don't qualify for ACA subsidies. Carriers: Allstate, UHONE, Pivot.",
+    tags: [{t:"Non-ACA",c:"#FEE2E2",tc:"#991B1B"},{t:"Underwritten",c:"#FEF3C7",tc:"#92400E"},{t:"STM",c:"#DBEAFE",tc:"#1E40AF"},{t:"Allstate · UHONE · Pivot",c:"#EDE9FE",tc:"#5B21B6"}],
+    tabs: {
+      "What It Is": [
+        {s:"Overview", items:[
+          "Short-Term Medical (STM) plans — our primary non-ACA U65 product line, available through Allstate, UHONE, and Pivot",
+          "NOT ACA-compliant — does not cover pre-existing conditions, not creditable coverage",
+          "Lower monthly premiums than ACA plans — often 40–60% less for healthy clients",
+          "Pays fixed benefit amounts for covered services (hospitalization, surgery, ER, doctor visits)",
+          "Underwritten: client must be in good health to qualify"
+        ]},
+        {s:"Best Clients", items:[
+          "Healthy individuals who don't qualify for ACA subsidies (income too high) — run HealthSherpa first to confirm",
+          "Self-employed or 1099 workers without employer coverage",
+          "People between jobs who need temporary or longer-term coverage",
+          "Clients frustrated by high ACA premiums with little or no subsidy",
+          "Anyone healthy enough to qualify who wants predictable lower monthly costs"
+        ]}
+      ],
+      "How to Pitch": [
+        {s:"Opening Script", items:[
+          "'We work with a few different STM carriers — Allstate, UnitedHealthcare, and Pivot. All offer fixed benefit plans where your premium is based on YOUR health, not everyone else's claims.'",
+          "'The monthly cost is significantly lower than a marketplace plan. The trade-off is it does require you to be in good health to qualify.'",
+          "'We always pair this with a gap plan so your deductible exposure is fully covered — I'll show you both together.'"
+        ]},
+        {s:"Key Close", items:[
+          "'The price is based on your good health today. A soft application locks in your rate before we run full underwriting — it only takes a few minutes.'",
+          "'Think of it this way: you're paying for the coverage you actually use, not subsidizing everyone else's claims.'",
+          "Always pair with a gap plan and dental/vision — Allstate alone leaves the deductible exposed"
+        ]},
+        {s:"Compliance Notes", items:[
+          "MUST disclose this is NOT ACA-compliant and does NOT cover pre-existing conditions",
+          "Client must sign disclosure acknowledging limited benefit nature",
+          "Never describe it as 'comprehensive insurance' or imply it replaces ACA coverage",
+          "Cannot be positioned as an ACA alternative without full disclosure"
+        ]}
+      ],
+      "Carriers & Quoting": [
+        {s:"Primary Carriers", items:[
+          "Allstate Health Solutions — flagship fixed indemnity product, quote through carrier portal",
+          "Philadelphia American Life — competitive STM and limited benefit options, fast underwriting"
+        ]},
+        {s:"Carrier Selection Guide", items:[
+          "Allstate — best brand recognition, good for clients who want a familiar name",
+          "Philadelphia American — good backup when other carriers decline or for specific state markets"
+        ]},
+        {s:"Quoting Process", items:[
+          "Start with a soft application to lock in rate before full underwriting",
+          "Quote all three STM carriers (Allstate, UHONE, Pivot) — present best fit based on price and network",
+          "Present 2–3 benefit levels / deductible options side by side",
+          "Always add gap plan quote on same call — bundle increases conversion and premium"
+        ]}
+      ],
+      "Objections": [
+        {s:"Common Objections", items:[
+          "'I want real insurance' → 'This is underwritten by Allstate — one of the most trusted names in insurance. The difference is the premium is based on your health, so it's much more affordable.'",
+          "'It doesn't cover pre-existing conditions' → 'That's right, which is why we only recommend this to healthy individuals. If you have ongoing conditions, an ACA plan would be the better fit.'",
+          "'What if I get sick?' → 'That's exactly what the gap plan covers — it pays you cash for hospital stays so your out-of-pocket is fully protected.'",
+          "'Is this legitimate?' → 'These plans are backed by Allstate, UnitedHealthcare, and Pivot — all major carriers rated A or better by AM Best.'"
+        ]}
+      ]
+    },
+    checklist: {
+      "Know the Product": [
+        "Can explain what STM plans are and are NOT in under 60 seconds",
+        "Understand underwriting requirements (health questions)",
+        "Know the difference between fixed indemnity and major medical",
+        "Know the disclosure requirements cold",
+        "Know the benefit structure (what triggers a payout)"
+      ],
+      "Pitch & Close": [
+        "Memorized the STM opening script and can present all 3 carriers",
+        "Practiced the soft application close for each carrier",
+        "Know how to handle the 'real insurance' objection",
+        "Know how to handle the pre-existing condition objection",
+        "Always bundle with gap plan (UHONE/Manhattan/Allstate HI) on every STM quote"
+      ],
+      "Quoting & Submission": [
+        "Logged into carrier portals for Allstate, UHONE, and Pivot",
+        "Run a practice quote on all 3 STM carriers",
+        "Know how to present 2–3 benefit level options",
+        "Know submission process in TopBroker",
+        "Understand chargeback risk if client misrepresents health"
+      ]
+    }
+  },
+{
+    id: "selfmed",
+    name: "Self-Emp Major Med",
+    emoji: "💼",
+    tagline: "Major medical solutions for self-employed and 1099 workers. ACA marketplace plans, association health plans, and health sharing options — find the right fit for each client's income and health situation.",
+    tags: [{t:"ACA / Marketplace",c:"#DBEAFE",tc:"#1E40AF"},{t:"Association Plans",c:"#D1FAE5",tc:"#065F46"},{t:"Health Sharing",c:"#FEF3C7",tc:"#92400E"},{t:"Self-Employed",c:"#EDE9FE",tc:"#5B21B6"}],
+    tabs: {
+      "What It Is": [
+        {s:"Overview", items:[
+          "Self-employed clients have no employer-sponsored coverage — they must buy their own major medical",
+          "Three main pathways: ACA marketplace plans, association health plans, and health sharing ministries",
+          "ACA plans may have subsidies (APTC) based on income — always check HealthSherpa first",
+          "Association plans offer group-like rates through professional or trade organizations",
+          "Health sharing (e.g. OneShare) is a non-insurance alternative for faith-based clients"
+        ]},
+        {s:"How to Qualify the Client", items:[
+          "First question: 'What is your estimated annual household income?' — determines ACA subsidy eligibility",
+          "Second question: 'Do you have any ongoing health conditions?' — determines best product type",
+          "Third question: 'Do you have any professional memberships or associations?' — opens association plan options",
+          "Fourth question: 'Are you faith-based and open to a health sharing option?' — opens OneShare conversation",
+          "Always run HealthSherpa first — if they have a subsidy, ACA is usually the best starting point"
+        ]}
+      ],
+      "ACA for Self-Employed": [
+        {s:"Key Points", items:[
+          "Self-employed clients can deduct 100% of health insurance premiums on federal taxes",
+          "ACA subsidies (APTC) reduce monthly premium — run HealthSherpa with their income to calculate",
+          "Agency HealthSherpa join code: d3bb",
+          "Self-employed clients use 'estimated annual income' — net profit, not gross revenue",
+          "Silver plans often best for subsidy-eligible clients — cost sharing reductions (CSR) apply at 100–250% FPL"
+        ]},
+        {s:"Best ACA Carriers (U65)", items:[
+          "Ambetter — strong ACA carrier in many states, competitive premiums",
+          "Anthem / BCBS — broad network, trusted brand",
+          "Cigna — good network and customer service",
+          "Aetna — strong in many markets",
+          "Florida Blue — Florida-specific, dominant in that market",
+          "Georgia Access / Virginia Access — state marketplace portals for GA and VA"
+        ]},
+        {s:"PSM Plans — Compass Portal", items:[
+          "PSM (Preferred Solutions Medical) — our primary self-employed major medical product line through Compass",
+          "Three product families: RBP Plans, Livelihood Plans (Aetna network), and MaxGuard limited medical",
+          "RBP (Reference Based Pricing) Plans use PHCS Practitioner & Ancillary Network — tiers: Titanium ($500) → Diamond ($1000) → Platinum ($1500) → Gold ($2500) → Silver ($3500) → Bronze ($5000) → Copper ($7350)",
+          "Livelihood Plans (EPO & PPO) use Aetna Network — multiple deductible options from $1,800 up to $8,300; HSA-eligible options available",
+          "MaxGuard — limited medical with First Health Network, tiers: $300, $600, $900, $2,000, $2,500",
+          "Also includes: FlexProtect (accident & income protection), Simple Scripts, NCD Dental/Vision, Rx Valet"
+        ]},
+        {s:"PSM Enrollment Link", items:[
+          "✅ Your personal enrollment portal: 1enrollment.com/index.cfm?id=690858",
+          "Agents use this link to quote AND enroll clients directly — brochures and costs available on each plan",
+          "Select the plan family, choose state, and click Info/Brochure/Cost/Enroll for each plan",
+          "Always bundle: PSM plan + FlexProtect + NCD Dental/Vision for a complete package"
+        ]},
+        {s:"Iron Health Benefits", items:[
+          "Iron Health offers comprehensive Major Medical PPO and Minimum Essential Coverage plans for self-employed and small business owners",
+          "Uses major nationwide networks — large-company savings for individuals and small businesses",
+          "⚠️ UNIQUE WORKFLOW — Iron Health requires a suitability process before enrollment (see Enrollment Process tab)",
+          "✅ Suitability form: discover.ironhealthbenefits.com/suitability/"
+        ]},
+        {s:"LifeX (MVP Portal)", items:[
+          "LifeX major medical plans for self-employed clients — available through your Compass MVP portal",
+          "APPROVED plans only: Classic, Value, and HSA major medical + Copay PPO plans",
+          "Classic tiers: MM 1000, MM 2500, MM 3500, MM 4900+ — traditional major medical deductible plans",
+          "Value tier: MM 7250+ — higher deductible, lower premium option",
+          "HSA plans: HSA 3500, HSA 5000, HSA 8300 — tax-advantaged, good for healthy self-employed clients",
+          "Copay PPO: $500, $750, $1000, $1500 deductible — best for clients who want predictable copay structure",
+          "⛔ DO NOT SELL VL plans — VL $500/$750/$1000/$1500 are not approved for sale",
+          "✅ Enrollment portal: 1enrollment.com/index.cfm?id=841327"
+        ]},
+        {s:"Ameristead", items:[
+          "Ameristead — self-employed major medical, 7 plan tiers: Value, Bronze, Silver, Gold, Platinum, HSA, Diamond",
+          "Competitive pricing for self-employed clients who need more comprehensive coverage than STM",
+          "HSA plan available for clients who want a tax-advantaged account alongside their coverage",
+          "Diamond is the newest and highest tier — best for clients wanting comprehensive benefits",
+          "✅ Your Ameristead enrollment portal: 1enrollment.com/index.cfm?id=974305"
+        ]},
+        {s:"Enroll Prime — MedPerformance", items:[
+          "MedPerformance — Major Medical on CIGNA Network (our most comprehensive Enroll Prime product)",
+          "Plan tiers: 3500 Classic, 5000 Classic, 5000 HSA, 7350 Value",
+          "Full major medical benefits with CIGNA network access — broad nationwide coverage",
+          "Enrollment cutoff: 20th of month | Effective: 1st of following month",
+          "Best for: clients who want a true major medical plan with a recognizable network"
+        ]},
+        {s:"Enroll Prime — MedAccess", items:[
+          "MedAccess — MVP plans on First Health Network",
+          "Plan tiers: MVP and MVP PRO — First Health",
+          "Good mid-tier option between MedMax and MedPerformance",
+          "Enrollment cutoff: Last day of month | ⚠️ Effective: 1st of month AFTER 60 days — plan ahead",
+          "Best for: clients who need flexible enrollment timing or want First Health network"
+        ]},
+        {s:"Enroll Prime — MedMax", items:[
+          "MedMax — DVP plans on First Health Network (FHN)",
+          "Plan tiers: DVP 250+, 500+, 750+, 1000+, 1500+ — number = annual deductible",
+          "Lower premiums than MedPerformance — good for price-sensitive but healthy clients",
+          "Enrollment cutoff: 20th of month | Effective: 1st of following month",
+          "Best for: healthy clients who want major medical coverage at a lower premium point",
+          "⛔ DO NOT sell other Enroll Prime plans (AHW, ACUSA, MedValue/HDVP, DVP Essentials) — we only sell MedMax, MedAccess, and MedPerformance",
+          "✅ Enrollment portal: 1enrollment.com/index.cfm?id=751940"
+        ]}
+      ],
+      "Quick Links": [
+        {s:"Your Enrollment Portals", items:[
+          "🔗 PSM Plans (Compass): 1enrollment.com/index.cfm?id=690858 — quote & enroll all PSM products",
+          "🔗 Ameristead: 1enrollment.com/index.cfm?id=974305 — quote & enroll Ameristead plans",
+          "🔗 Iron Health Suitability: discover.ironhealthbenefits.com/suitability/",
+          "🔗 LifeX (MVP Portal): 1enrollment.com/index.cfm?id=841327 — Classic, Value, HSA, Copay PPO only",
+          "🔗 Enroll Prime: 1enrollment.com/index.cfm?id=751940 — MedMax, MedAccess, MedPerformance only",
+          "🔗 Client Intake Application: app.theatlascrm.com/v2/preview/7VL6T6EHcFQ9PrQJyxyw — send to every new client before enrollment",
+          "🔗 HealthSherpa ACA: healthsherpa.com — use agency join code d3bb",
+          "🔗 OneShare Health: onesharehealth.com — health sharing enrollment",
+          "🔗 Medishare: mychristiancare.org — Medishare enrollment"
+        ]}
+      ],
+      "Iron Health Process": [
+        {s:"How Iron Health Enrollment Works", items:[
+          "Iron Health uses a HIPAA suitability process — different from other carriers. Follow these steps exactly.",
+          "Step 1: Go to discover.ironhealthbenefits.com/suitability/",
+          "Step 2: Fill out the form with client info — First/Last Name, Email, Gender, DOB, State, Zip",
+          "Step 3: Enter YOUR broker email and Agent ID in the form",
+          "Step 4: Submit — client receives a HIPAA authorization email immediately",
+          "Step 5: Client must complete the HIPAA email within 5 minutes of receiving it",
+          "Step 6: Once client completes HIPAA, a decision is sent to the agent email you entered",
+          "⚠️ The 5-minute window is critical — make sure the client is ready and watching their email before you submit"
+        ]},
+        {s:"Tips for Success", items:[
+          "Tell the client before you submit: 'Watch your email — you'll get a message in the next 60 seconds that you need to complete right away'",
+          "Have the client open their email on their phone while you're still on the call",
+          "Use a valid email the client checks in real time — not a work email they check once a day",
+          "If the 5-minute window expires, you'll need to resubmit the suitability form",
+          "Decision comes back to YOUR email — watch for it so you can follow up immediately",
+          "Iron Health products: Major Medical PPO and Minimum Essential Coverage for self-employed/small business"
+        ]}
+      ],
+      "Association Plans": [
+        {s:"What They Are", items:[
+          "Group health plans offered through professional, trade, or alumni associations",
+          "Often more affordable than individual ACA plans for healthy clients who don't qualify for subsidies",
+          "Underwritten or lightly underwritten depending on the association",
+          "Good option for: consultants, realtors, contractors, freelancers, small business owners",
+          "Client must qualify for association membership — check eligibility first"
+        ]},
+        {s:"How to Pitch", items:[
+          "'Since you're self-employed, you may be eligible for group-style coverage through a professional association — often at much better rates than an individual plan.'",
+          "'Do you have any professional memberships — like a trade group, chamber of commerce, or alumni association?'",
+          "'Even if you don't, some associations allow anyone in your profession to join for a small fee — the health plan savings usually more than offset it.'"
+        ]}
+      ],
+      "Health Sharing": [
+        {s:"OneShare Health", items:[
+          "OneShare is a Christian health sharing ministry — NOT insurance, but a faith-based cost-sharing program",
+          "Members share each other's medical bills — no premiums, just monthly 'share' contributions",
+          "Significantly lower monthly cost than ACA plans",
+          "Best for: healthy, faith-based clients who are comfortable with the non-insurance model",
+          "Not regulated like insurance — client must understand this is a membership, not a policy"
+        ]},
+        {s:"Compliance", items:[
+          "MUST disclose clearly: this is NOT insurance and is not ACA-compliant",
+          "No guarantee of payment — the ministry shares costs, it does not insure them",
+          "Best positioned alongside a supplemental plan (gap, accident) for catastrophic protection",
+          "Only recommend to clients who genuinely understand and accept the model"
+        ]}
+      ],
+      "Objections": [
+        {s:"Common Objections", items:[
+          "'I can't afford health insurance as a freelancer' → 'That's exactly why we need to check your subsidy eligibility — many self-employed people qualify for plans under $100/month once we factor in the tax credit.'",
+          "'I just skip insurance, I'm healthy' → 'One ER visit or hospitalization without coverage can cost $20,000–$50,000. The risk isn't worth it. Let me show you what's available.'",
+          "'I'll just use my spouse's plan' → 'That may work, but compare the cost — your own plan as a self-employed person is 100% tax-deductible, which can make individual coverage surprisingly affordable.'",
+          "'Health sharing sounds sketchy' → 'It's not for everyone — and you're right to ask. If you want a guaranteed insurance product, ACA or Allstate Health are solid options. Health sharing is only for the right client.'"
+        ]}
+      ]
+    },
+    checklist: {
+      "Qualify the Client": [
+        "Know the 4 qualifying questions for self-employed clients",
+        "Always run HealthSherpa first to check for ACA subsidies",
+        "Know how to estimate net profit income for ACA applications",
+        "Understand the 100% premium deduction for self-employed"
+      ],
+      "ACA Knowledge": [
+        "Know how APTC (subsidy) is calculated — income vs FPL",
+        "Know the top ACA carriers in your key states: Ambetter, Anthem, Cigna, Aetna, Florida Blue",
+        "Know HealthSherpa agency join code: d3bb",
+        "Understand Silver plan CSR benefits at 100–250% FPL",
+        "Know Georgia Access and Virginia Access for state marketplace clients"
+      ],
+      "PSM & Ameristead": [
+        "Know the 3 PSM product families: RBP, Livelihood (Aetna), MaxGuard",
+        "Know PSM RBP tiers: Titanium → Diamond → Platinum → Gold → Silver → Bronze → Copper",
+        "Know Ameristead tiers: Value, Bronze, Silver, Gold, Platinum, HSA, Diamond",
+        "Bookmarked personal PSM enrollment portal: 1enrollment.com/index.cfm?id=690858",
+        "Bookmarked personal Ameristead portal: 1enrollment.com/index.cfm?id=974305",
+        "Know when to recommend PSM vs Ameristead vs LifeX vs ACA vs STM"
+      ],
+      "LifeX": [
+        "Know approved LifeX plans: Classic (1000/2500/3500/4900+), Value (7250+), HSA (3500/5000/8300), Copay PPO",
+        "⛔ Never sell VL plans — these are not approved",
+        "Know difference between Classic, HSA, and Copay PPO — recommend based on client's usage and budget",
+        "Bookmarked LifeX portal: 1enrollment.com/index.cfm?id=841327"
+      ],
+      "Enroll Prime": [
+        "Know the 3 approved Enroll Prime product lines: MedMax, MedAccess, MedPerformance",
+        "MedPerformance = CIGNA network, best coverage, tiers: 3500/5000 Classic, 5000 HSA, 7350 Value",
+        "MedAccess = MVP on First Health, ⚠️ 60-day delay to effective date — always warn client",
+        "MedMax = DVP on First Health, tiers by deductible: 250/500/750/1000/1500",
+        "⛔ Never sell AHW, ACUSA, MedValue/HDVP, or DVP Essentials plans",
+        "Bookmarked Enroll Prime portal: 1enrollment.com/index.cfm?id=751940"
+      ],
+      "Iron Health": [
+        "Know Iron Health offers Major Medical PPO and MEC for self-employed and small business",
+        "Memorized the 6-step Iron Health suitability workflow",
+        "Bookmarked suitability form: discover.ironhealthbenefits.com/suitability/",
+        "Know to warn client: watch for HIPAA email and complete within 5 minutes",
+        "Know to have client's email open on their phone before submitting the form"
+      ],
+      "Alternative Products": [
+        "Can explain association health plans and who qualifies",
+        "Can explain OneShare Health and its compliance disclosures",
+        "Know PSM product families and which to recommend for each client type",
+        "Know Ameristead eligibility and underwriting requirements",
+        "Know when to recommend: ACA vs STM vs PSM vs Ameristead vs Health Sharing",
+        "Always add hospital indemnity (UHONE/Manhattan/Allstate) to any STM product"
+      ]
+    }
+  },
+  {
+    id: "gap",
+    name: "Gap / Indemnity",
+    emoji: "🛡️",
+    tagline: "Hospital indemnity and gap plans pay fixed cash benefits on covered events — filling the financial gap between what insurance pays and what the client owes.",
+    tags: [{t:"Ancillary",c:"#D1FAE5",tc:"#065F46"},{t:"Cash Benefit",c:"#FEF3C7",tc:"#92400E"},{t:"Always Bundle",c:"#DBEAFE",tc:"#1E40AF"}],
+    tabs: {
+      "What It Is": [
+        {s:"Overview", items:[
+          "Pays a fixed cash benefit for covered medical events — hospitalization, surgery, ER visits, ICU stays",
+          "Benefit is paid directly to the client (or provider) regardless of other insurance",
+          "Works alongside ANY health plan — ACA, STM, employer coverage, Medicare",
+          "Designed to cover deductibles and out-of-pocket costs the primary plan doesn't pay",
+          "Underwritten or guaranteed issue depending on carrier and plan level"
+        ]},
+        {s:"Who Needs It", items:[
+          "Anyone with a deductible over $1,500 — that's virtually every client",
+          "ACA clients with $5,000–$9,000 out-of-pocket maximums",
+          "STM clients (Allstate, UHONE, Pivot) — gap plan covers the deductible exposure",
+          "Clients who are self-employed with no sick leave if hospitalized",
+          "Anyone who can't afford a surprise $10,000 hospital bill"
+        ]}
+      ],
+      "How to Pitch": [
+        {s:"The Simple Pitch", items:[
+          "'Your health plan covers 80% of a hospital stay — but your deductible is $5,000. This plan puts that $5,000 in your pocket so you're never caught off guard.'",
+          "'Think of it as insurance for your insurance. It costs about $30–$60/month and protects you from the bills your main plan doesn't cover.'",
+          "'I include this on every plan I do. I've seen people go bankrupt from a $20,000 hospital bill that their insurance only covered $15,000 of.'"
+        ]},
+        {s:"Bundling Strategy", items:[
+          "ALWAYS present gap plan on the same call as the primary plan — never separate",
+          "Quote them together so client sees the combined premium as one number",
+          "Position as: 'Here's your complete coverage package at $X/month'",
+          "Gap plan increases average premium per household — critical for lead credits"
+        ]}
+      ],
+      "Carriers": [
+        {s:"Primary U65 Hospital Indemnity Carriers", items:[
+          "UHONE (UnitedHealthcare One) — primary U65 hospital indemnity carrier, strong benefits and brand recognition",
+          "Manhattan Life — competitive hospital indemnity plans, multiple benefit tiers for U65 clients",
+          "Allstate Health Solutions — hospital indemnity bundled with their health products, easy same-carrier package"
+        ]},
+        {s:"Carrier Selection Guide", items:[
+          "UHONE — best for clients who want a trusted brand name and strong hospital coverage",
+          "Manhattan Life — best when price is the priority, competitive rates with solid benefits",
+          "Allstate — best when client is already on an Allstate Health plan (same carrier, easy bundling)",
+          "Match the gap benefit amount to the client's primary plan deductible — cover their exposure exactly"
+        ]},
+        {s:"Additional Carriers", items:[
+          "GTL (Guarantee Trust Life) — accident-only plans, good add-on for young/active clients",
+          "Cigna Supplemental — gap and accident plans",
+          "Kemper — accident and illness indemnity"
+        ]}
+      ],
+      "Objections": [
+        {s:"Common Objections", items:[
+          "'I already have health insurance, why do I need more?' → 'Your health insurance pays the hospital. This plan pays YOU — for your deductible, your lost wages, your bills while you recover.'",
+          "'It's too expensive' → 'It's $30/month. One ER visit without this costs $3,000 out of pocket. One hospitalization covers the cost of 10 years of premiums.'",
+          "'I'm healthy, I won't need it' → 'That's the best time to get it — while you qualify. We never plan to get sick or hurt, that's exactly why we have insurance.'"
+        ]}
+      ]
+    },
+    checklist: {
+      "Know the Product": [
+        "Understand the difference between indemnity and reimbursement plans",
+        "Know how gap plans work alongside ACA, STM, PSM, and Ameristead",
+        "Know primary U65 HI carriers: UHONE, Manhattan Life, Allstate",
+        "Understand what events trigger benefits (hospitalization, surgery, ER, ICU)"
+      ],
+      "Pitch & Bundle": [
+        "Memorized the simple gap plan pitch",
+        "Always present gap plan on every primary health quote — no exceptions",
+        "Know how to quote UHONE, Manhattan Life, and Allstate HI plans",
+        "Match gap benefit to client's primary plan deductible",
+        "Practice the 'insurance for your insurance' framing"
+      ],
+      "Submission": [
+        "Know carrier portals for UHONE and Manhattan Life HI plans",
+        "Know how to submit HI plans in TopBroker",
+        "Understand that HI plans count toward lead credits (check carrier eligibility)"
+      ]
+    }
+  },
+  {
+    id: "dvh",
+    name: "Dental / Vision",
+    emoji: "🦷",
+    tagline: "Standalone dental, vision, and hearing coverage. Always bundled with primary health plans — adds value for clients and increases per-household premium.",
+    tags: [{t:"Ancillary",c:"#D1FAE5",tc:"#065F46"},{t:"Always Offer",c:"#FEF3C7",tc:"#92400E"},{t:"Easy Sell",c:"#DBEAFE",tc:"#1E40AF"}],
+    tabs: {
+      "What It Is": [
+        {s:"Overview", items:[
+          "Standalone dental, vision, and hearing (DVH) plans — not included in most health plans",
+          "ACA plans rarely include robust dental/vision for adults — this fills the gap",
+          "Typically $15–$50/month for dental, $10–$20/month for vision",
+          "Easy add-on — always offer it at the end of every health plan conversation",
+          "Clients almost never bring it up — you have to offer it proactively"
+        ]},
+        {s:"Why It Matters", items:[
+          "Dental emergencies are a top reason people go into medical debt",
+          "Most clients don't realize their health plan doesn't cover dental",
+          "Vision coverage is cheap and clients appreciate it — builds loyalty",
+          "Adding DVH increases your average premium per household",
+          "Easy cross-sell at annual review if not sold at initial enrollment"
+        ]}
+      ],
+      "How to Pitch": [
+        {s:"Simple Add-On Close", items:[
+          "'Before I finalize your plan, do you currently have dental and vision coverage?'",
+          "'Every health plan I do, I make sure to add dental and vision — most people overlook it until they have a tooth problem or need new glasses.'",
+          "'It's about $X/month to add both. Want me to include that in your package?'"
+        ]},
+        {s:"Bundling", items:[
+          "Position DVH as part of the 'complete package' — not as an extra",
+          "Quote the combined monthly total: 'Your full coverage package is $X/month'",
+          "At annual review: 'Are you still happy with your dental? Let's make sure you have the best plan this year.'"
+        ]}
+      ],
+      "Carriers": [
+        {s:"Dental Carriers", items:[
+          "Ameritas — strong individual dental, flexible plans",
+          "Dentegra — competitive premiums, good network",
+          "NCD Dental — nationwide coverage, no waiting periods on some plans",
+          "Pivot Health — dental + vision bundles"
+        ]},
+        {s:"Vision Carriers", items:[
+          "VSP — largest vision network, covers frames and contacts",
+          "EyeMed — strong retail network (LensCrafters, Target Optical)",
+          "VBA (Vision Benefits of America) — bundled with some dental plans"
+        ]}
+      ],
+      "Objections": [
+        {s:"Common Objections", items:[
+          "'I barely go to the dentist' → 'That's actually why this is perfect — preventive care is usually free (2 cleanings/year), so you're covered for the routine stuff and protected for the unexpected.'",
+          "'My employer has dental' → 'Great — does it cover your whole family? And vision? Let me quote what it would cost to fill any gaps.'",
+          "'It's too much added on' → 'It's about $25/month. One cavity without coverage is $200–$400. You'd break even after two months.'"
+        ]}
+      ]
+    },
+    checklist: {
+      "Know the Product": [
+        "Know the difference between PPO and DHMO dental plans",
+        "Know our top 3 dental carriers and their plan options",
+        "Know what preventive care is typically covered at 100%",
+        "Know waiting period rules for major services (crowns, root canals)"
+      ],
+      "Always Offer": [
+        "Ask about dental/vision on EVERY health insurance call",
+        "Always quote it as part of the total package — not a separate conversation",
+        "Know how to quote Ameritas and Dentegra plans quickly",
+        "Practiced the 'complete package' bundling script"
+      ]
+    }
+  },
+  {
+    id: "sharing",
+    name: "Health Sharing",
+    emoji: "🤝",
+    tagline: "Health sharing ministries — faith-based, non-insurance cost-sharing programs with significantly lower monthly costs. Carriers: OneShare and Medishare. Best for healthy, values-aligned clients who understand the model.",
+    tags: [{t:"Non-Insurance",c:"#FEE2E2",tc:"#991B1B"},{t:"Faith-Based",c:"#D1FAE5",tc:"#065F46"},{t:"Low Cost",c:"#FEF3C7",tc:"#92400E"},{t:"OneShare · Medishare",c:"#EDE9FE",tc:"#5B21B6"}],
+    tabs: {
+      "What It Is": [
+        {s:"Overview", items:[
+          "Health sharing ministries are NOT insurance — members share each other's medical bills as a community",
+          "Monthly 'share' contributions are significantly lower than ACA or STM premiums",
+          "Bills are submitted to the ministry and shared among members — no guaranteed payment like insurance",
+          "Faith-based foundation: members agree to a shared set of values or beliefs",
+          "NOT ACA-compliant — does not count as creditable coverage"
+        ]},
+        {s:"OneShare Health", items:[
+          "OneShare Health — our primary health sharing carrier",
+          "Christian-based health sharing ministry open to those who share biblical values",
+          "Multiple membership levels — Bronze, Silver, Gold — with different sharing amounts and monthly costs",
+          "Preventive care, primary care, specialist visits, hospital stays, and surgery all shareable",
+          "No network restrictions — see any licensed provider in the US"
+        ]},
+        {s:"Best Clients", items:[
+          "Healthy clients with faith-based values who understand the non-insurance model",
+          "Clients priced out of ACA with no subsidy and don't qualify for STM",
+          "Self-employed clients looking for the lowest possible monthly cost",
+          "Clients frustrated with traditional insurance who want a community-based alternative",
+          "NOT suitable for clients with pre-existing conditions or who need guaranteed coverage"
+        ]}
+      ],
+      "How to Pitch": [
+        {s:"Opening", items:[
+          "'Have you ever heard of health sharing? It's a faith-based alternative to traditional insurance — members share each other's medical costs instead of paying premiums to an insurance company.'",
+          "'The monthly cost is typically 40–60% lower than a traditional plan. The trade-off is it's not insurance — it's a community sharing arrangement.'",
+          "'OneShare has been around for over 20 years and has shared hundreds of millions in member medical costs.'"
+        ]},
+        {s:"Key Talking Points", items:[
+          "No network restrictions — see any doctor or specialist in the US",
+          "No claim denials from insurance company — sharing decisions made by the ministry",
+          "Sense of community — members pray for and support each other",
+          "Monthly unshared amount (like a deductible) — client is responsible for first $X of bills",
+          "Best paired with a gap/indemnity plan for large unexpected expenses"
+        ]},
+        {s:"Compliance — CRITICAL", items:[
+          "MUST clearly disclose: this is NOT insurance and does NOT guarantee payment",
+          "Member bills are shared voluntarily — no legal obligation to share",
+          "Pre-existing conditions typically have a waiting period (12–24 months) before sharing eligible",
+          "Client must sign acknowledgment that they understand the non-insurance nature",
+          "Never use the words 'coverage,' 'policy,' 'premium,' or 'claim' — use 'membership,' 'share,' 'need'"
+        ]}
+      ],
+      "Membership Levels": [
+        {s:"OneShare Plan Tiers", items:[
+          "Bronze — lowest monthly share, highest unshared amount (client pays more out of pocket per incident)",
+          "Silver — mid-tier balance of monthly cost and unshared amount",
+          "Gold — highest monthly share, lowest unshared amount — best for those who use healthcare regularly",
+          "Always present 2–3 tiers so client can choose based on budget vs. risk tolerance",
+          "Quote through OneShare portal — present alongside ACA and STM options for comparison"
+        ]},
+        {s:"Medishare (Our Second Carrier)", items:[
+          "Medishare (Christian Care Ministry) — our second health sharing carrier alongside OneShare",
+          "One of the largest and most established health sharing ministries in the US",
+          "Multiple program options: Medishare Basic, Standard, and Senior Assist (for 65+)",
+          "Strong track record — over 400,000 members and $3 billion in shared medical bills",
+          "Quote Medishare alongside OneShare and present the best fit for the client's budget and needs"
+        ]}
+      ],
+      "Objections": [
+        {s:"Common Objections", items:[
+          "'Is this a scam?' → 'OneShare has been operating for over 20 years and has shared hundreds of millions in medical costs. It's a legitimate ministry — just not a traditional insurance company.'",
+          "'What if they don't pay my bills?' → 'That's the key difference from insurance — sharing is voluntary, not legally guaranteed. That's why we're very clear upfront that this is best for healthy clients who want community-based coverage at a lower cost.'",
+          "'I don't want a faith-based plan' → 'Both plans we offer — OneShare and Medishare — are faith-based. If that's not a fit, an ACA or STM plan would be a better option for you.'",
+          "'What about pre-existing conditions?' → 'Pre-existing conditions typically have a 12–24 month waiting period before they become shareable. If you have ongoing conditions, an ACA plan is likely a better fit.'"
+        ]}
+      ]
+    },
+    checklist: {
+      "Know the Product": [
+        "Understand the fundamental difference between sharing and insurance",
+        "Know OneShare membership levels (Bronze, Silver, Gold)",
+        "Know what 'unshared amount' means vs. a deductible",
+        "Know the pre-existing condition waiting period rules",
+        "Know both carriers: OneShare and Medishare — know when to recommend each"
+      ],
+      "Compliance": [
+        "Memorized the required non-insurance disclosure",
+        "Never use insurance terminology (premium, policy, claim, coverage)",
+        "Know when NOT to recommend health sharing (pre-existing conditions, clients needing guaranteed coverage)",
+        "Client signs acknowledgment before enrollment"
+      ],
+      "Pitch & Enrollment": [
+        "Practiced the health sharing opening script",
+        "Know how to present health sharing vs ACA vs STM side by side",
+        "Logged into OneShare portal",
+        "Know how to submit OneShare enrollments in TopBroker",
+        "Always offer a gap/indemnity plan alongside health sharing"
+      ]
+    }
+  },
+  {
+    id: "life",
+    name: "Life Insurance",
+    emoji: "❤️",
+    tagline: "Term and whole life insurance. Always ask — every client with dependents or a mortgage needs life coverage. Often the most overlooked product on a health call.",
+    tags: [{t:"Term Life",c:"#EDE9FE",tc:"#5B21B6"},{t:"Whole Life",c:"#FEE2E2",tc:"#991B1B"},{t:"Final Expense",c:"#FEF3C7",tc:"#92400E"}],
+    tabs: {
+      "What It Is": [
+        {s:"Product Types", items:[
+          "Term Life — pure death benefit for a set period (10, 20, 30 yr). Cheapest option. Best for young families protecting income.",
+          "Whole Life — permanent coverage with cash value accumulation. Higher premium but builds equity.",
+          "Final Expense (FE) — simplified issue whole life, smaller face amounts ($5k–$50k), designed for seniors to cover burial costs.",
+          "Indexed Universal Life (IUL) — flexible permanent coverage tied to market index. More complex — requires deeper knowledge."
+        ]},
+        {s:"Who Needs Life Insurance", items:[
+          "Anyone with a spouse, children, or dependents — no exceptions",
+          "Anyone with a mortgage, car loan, or debt",
+          "Business owners — key person coverage and buy-sell agreements",
+          "Seniors without final expense coverage — avoid burdening family",
+          "Young healthy clients — cheapest time to lock in rates"
+        ]}
+      ],
+      "How to Pitch": [
+        {s:"Simple Life Ask", items:[
+          "'Quick question — do you currently have any life insurance in place?'",
+          "'I always make sure my clients have health covered AND life covered. If something happened to you, how would your family handle the mortgage?'",
+          "'At your age and health, a $500,000 term policy is about $X/month. Want me to include a quote?'"
+        ]},
+        {s:"Final Expense Pitch (Seniors)", items:[
+          "'Have you thought about final expense coverage? A $15,000–$25,000 policy covers burial and leaves nothing for your family to sort out.'",
+          "'These plans have no medical exam — just a few health questions. Most people qualify within minutes.'",
+          "'The average funeral today is $12,000–$15,000. This makes sure that cost doesn't fall on your kids.'"
+        ]}
+      ],
+      "Carriers": [
+        {s:"Life Carriers We Use", items:[
+          "Foresters Financial — competitive term and whole life, easy e-app",
+          "Sagicor Life — fast underwriting (as quick as 48 hrs), competitive term",
+          "Mutual of Omaha — strong final expense, well-known brand clients trust",
+          "Ameritas — dental + life bundles, good term options",
+          "iPipeline — quoting platform that compares multiple life carriers"
+        ]}
+      ],
+      "Objections": [
+        {s:"Common Objections", items:[
+          "'I have life insurance through work' → 'Great — is it portable if you leave? And is it enough? Rule of thumb is 10x your annual income.'",
+          "'I can't afford it' → 'A $250k term policy for a healthy 35-year-old is about $20/month. That's less than Netflix.'",
+          "'I'll think about it' → 'Totally understand. The risk is your health changes before you apply. Rates are based on current health — locking in now protects your price forever.'"
+        ]}
+      ]
+    },
+    checklist: {
+      "Know the Product": [
+        "Understand the difference between term and whole life",
+        "Know when to recommend term vs whole life vs final expense",
+        "Know our carriers: Foresters, Sagicor, Mutual of Omaha",
+        "Know how to use iPipeline for multi-carrier life quotes",
+        "Understand basic underwriting (health classes: Preferred Plus, Preferred, Standard)"
+      ],
+      "Always Ask": [
+        "Ask about life insurance on EVERY health call — 'Do you have life coverage?'",
+        "Know the 10x income rule for coverage amount recommendation",
+        "Practiced the final expense pitch for senior clients",
+        "Know how to handle the 'I have it through work' objection"
+      ],
+      "Submission": [
+        "Know the e-app process for Foresters and Sagicor",
+        "Understand the difference between simplified issue and fully underwritten apps",
+        "Know how to submit life apps in TopBroker"
+      ]
+    }
+  },
+  {
+    id: "critical",
+    name: "Critical Illness & Accident",
+    emoji: "⚡",
+    tagline: "Lump-sum cash benefits paid on a covered diagnosis or accidental injury. Cheap to add, high perceived value — clients immediately understand the benefit.",
+    tags: [{t:"Lump Sum",c:"#FEE2E2",tc:"#991B1B"},{t:"Easy Sell",c:"#D1FAE5",tc:"#065F46"},{t:"Ancillary",c:"#FEF3C7",tc:"#92400E"}],
+    tabs: {
+      "What It Is": [
+        {s:"Critical Illness", items:[
+          "Pays a lump-sum cash benefit on diagnosis of covered conditions: cancer, heart attack, stroke, kidney failure, organ transplant",
+          "Benefit paid regardless of other insurance — client uses money for anything",
+          "Covers lost income, mortgage payments, travel for treatment, co-pays",
+          "Typical face amounts: $10,000–$50,000",
+          "Relatively affordable: $20–$60/month for a healthy adult"
+        ]},
+        {s:"Accident Insurance", items:[
+          "Pays cash benefits for accidental injury — ER visits, hospitalization, fractures, dislocations, burns",
+          "NOT the same as health insurance — supplements it",
+          "Great for active clients, families with children, manual labor workers",
+          "One of the easiest products to explain and sell"
+        ]}
+      ],
+      "How to Pitch": [
+        {s:"Critical Illness Pitch", items:[
+          "'If you were diagnosed with cancer tomorrow, your health insurance covers the treatment — but who pays your mortgage while you can't work?'",
+          "'This plan pays you $25,000 cash on diagnosis. No strings. Use it however you need.'",
+          "'1 in 2 men and 1 in 3 women will be diagnosed with cancer in their lifetime. This is the one product I wish everyone had.'"
+        ]},
+        {s:"Accident Pitch", items:[
+          "'This one's simple — if you break a bone, get in a car accident, or end up in the ER, this plan pays you cash. About $25/month.'",
+          "'I put this on everyone who has kids — kids get hurt, it's just a fact of life.'"
+        ]}
+      ],
+      "Carriers": [
+        {s:"Carriers", items:[
+          "Allstate Health Solutions — strong CI and accident bundles",
+          "Cigna Supplemental — competitive CI coverage",
+          "GTL — accident and illness indemnity",
+          "Kemper — accident and supplemental health"
+        ]}
+      ],
+      "Objections": [
+        {s:"Common Objections", items:[
+          "'I'm healthy, I won't need it' → '1 in 2 people will face a major illness in their lifetime. And healthy people are the only ones who can qualify at low rates.'",
+          "'My health insurance covers me' → 'It covers the medical bills — this covers YOU. Your income, your mortgage, your life while you're recovering.'",
+          "'It's too much added on' → 'It's $25/month. One hospital stay costs more than a lifetime of premiums.'"
+        ]}
+      ]
+    },
+    checklist: {
+      "Know the Product": [
+        "Know what conditions are covered by critical illness plans",
+        "Know the difference between CI and accident insurance",
+        "Know carriers: Allstate, Cigna Supplemental, GTL, Kemper"
+      ],
+      "Always Offer": [
+        "Offer CI/accident on every primary health plan call",
+        "Memorized the 'who pays your mortgage' critical illness pitch",
+        "Know the accident pitch for clients with kids or active lifestyles"
+      ]
+    }
+  }
+];
+
+let currentProduct = 0;
+let currentTab = 0;
+let currentView = 'overview';
+
+function renderProductNav() {
+  const nav = document.getElementById('productNav');
+  nav.innerHTML = products.map((p, i) =>
+    `<button class="prod-btn${i===0?' active':''}" onclick="selectProduct(${i})">${p.emoji} ${p.name}</button>`
+  ).join('');
+}
+
+function selectProduct(idx) {
+  currentProduct = idx;
+  currentTab = 0;
+  document.querySelectorAll('.prod-btn').forEach((b,i) => b.classList.toggle('active', i===idx));
+  if (currentView === 'overview') renderOverview();
+}
+
+function renderOverview() {
+  const p = products[currentProduct];
+  const tabs = Object.keys(p.tabs);
+  const content = document.getElementById('overviewContent');
+  content.innerHTML = `
+    <div class="product-header">
+      <h2>${p.emoji} ${p.name}</h2>
+      <p class="tagline">${p.tagline}</p>
+      <div class="tags">${p.tags.map(t=>`<span class="ptag" style="background:${t.c};color:${t.tc}">${t.t}</span>`).join('')}</div>
+    </div>
+    <div class="tab-bar">
+      ${tabs.map((t,i)=>`<button class="tab-btn${i===currentTab?' active':''}" onclick="selectTab(${i})">${t}</button>`).join('')}
+    </div>
+    <div class="tab-content">
+      ${tabs.map((t,i)=>`<div class="tab-pane${i===currentTab?' active':''}">${renderTabContent(p.tabs[t],currentProduct,t)}</div>`).join('')}
+    </div>`;
+}
+
+function renderTabContent(sections, prodIdx, tabName) {
+  return sections.map((s, si) => `
+    <div class="section-label">${s.s}</div>
+    ${s.items.map((item, ii)=>`<div class="item-row" data-prod="${prodIdx}" data-tab="${tabName}" data-sec="${si}" data-item="${ii}">
+      <div class="bullet"></div>
+      <div class="item-text" contenteditable="false" onblur="syncItem(this,${prodIdx},'${tabName}',${si},${ii})">${item}</div>
+      <button class="del-btn" onclick="delItem(${prodIdx},'${tabName}',${si},${ii})">✕</button>
+    </div>`).join('')}
+    <button class="add-item-btn" onclick="addItem(${prodIdx},'${tabName}',${si})">+ Add item</button>
+  `).join('');
+}
+
+function selectTab(idx) {
+  currentTab = idx;
+  renderOverview();
+}
+
+function renderChecklist() {
+  const content = document.getElementById('checklistContent');
+  content.innerHTML = products.map((p, pi) => {
+    const sections = Object.entries(p.checklist);
+    const items = sections.flatMap(([,items]) => items);
+    return `
+      <div class="checklist-section">
+        <div class="checklist-header">
+          <span>${p.emoji} ${p.name}</span>
+          <span class="check-count" id="count-${pi}">0 / ${items.length}</span>
+        </div>
+        ${sections.map(([sec, sitems]) => `
+          <div style="padding:8px 16px 0;font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:#999">${sec}</div>
+          <div class="checklist-items">
+            ${sitems.map((item, ii) => {
+              const id = `chk-${pi}-${sec.replace(/\s/g,'')}-${ii}`;
+              const checked = localStorage.getItem(id) === '1';
+              return `<div class="check-item${checked?' done':''}" id="row-${id}">
+                <input type="checkbox" id="${id}" ${checked?'checked':''} onchange="toggleCheck('${id}',${pi})">
+                <label for="${id}">${item}</label>
+              </div>`;
+            }).join('')}
+          </div>
+        `).join('')}
+      </div>`;
+  }).join('');
+  updateProgress();
+}
+
+function toggleCheck(id, pi) {
+  const cb = document.getElementById(id);
+  const row = document.getElementById('row-'+id);
+  localStorage.setItem(id, cb.checked ? '1' : '0');
+  row.classList.toggle('done', cb.checked);
+  updateProgress();
+}
+
+function updateProgress() {
+  let total = 0, checked = 0;
+  products.forEach((p, pi) => {
+    const items = Object.values(p.checklist).flat();
+    let pChecked = 0;
+    items.forEach((_, ii) => {
+      // count all checkboxes
+    });
+    total += items.length;
+    // count from DOM
+    const cbs = document.querySelectorAll(`input[id^="chk-${pi}-"]`);
+    cbs.forEach(cb => { if(cb.checked) { checked++; pChecked++; }});
+    const countEl = document.getElementById(`count-${pi}`);
+    if (countEl) countEl.textContent = `${pChecked} / ${items.length}`;
+  });
+  const pct = total > 0 ? Math.round(checked/total*100) : 0;
+  document.getElementById('progressPct').textContent = pct + '%';
+  document.getElementById('progressFill').style.width = pct + '%';
+}
+
+function resetAll() {
+  if (!confirm('Reset all checkboxes?')) return;
+  document.querySelectorAll('.checklist-items input[type=checkbox]').forEach(cb => {
+    localStorage.removeItem(cb.id);
+    cb.checked = false;
+    document.getElementById('row-'+cb.id).classList.remove('done');
+  });
+  updateProgress();
+}
+
+function setView(v) {
+  currentView = v;
+  document.getElementById('btnOverview').classList.toggle('active', v==='overview');
+  document.getElementById('btnChecklist').classList.toggle('active', v==='checklist');
+  document.getElementById('overviewView').style.display = v==='overview' ? 'block' : 'none';
+  document.getElementById('checklistView').style.display = v==='checklist' ? 'block' : 'none';
+  if (v==='checklist') renderChecklist();
+  else renderOverview();
+}
+
+let editModeOn = false;
+
+function toggleEdit() {
+  editModeOn = !editModeOn;
+  document.body.classList.toggle('edit-mode', editModeOn);
+  document.getElementById('editBar').classList.toggle('visible', editModeOn);
+  document.getElementById('editBtn').textContent = editModeOn ? '✕ Exit Edit' : '✏️ Edit';
+  applyEditState();
+}
+
+function applyEditState() {
+  document.querySelectorAll('.item-text').forEach(el => {
+    el.contentEditable = editModeOn ? 'true' : 'false';
+  });
+}
+
+function syncItem(el, prodIdx, tabName, secIdx, itemIdx) {
+  products[prodIdx].tabs[tabName][secIdx].items[itemIdx] = el.textContent.trim();
+}
+
+function delItem(prodIdx, tabName, secIdx, itemIdx) {
+  products[prodIdx].tabs[tabName][secIdx].items.splice(itemIdx, 1);
+  const wasEdit = editModeOn;
+  renderOverview();
+  if (wasEdit) applyEditState();
+}
+
+function addItem(prodIdx, tabName, secIdx) {
+  products[prodIdx].tabs[tabName][secIdx].items.push('New item — click to edit');
+  const wasEdit = editModeOn;
+  renderOverview();
+  if (wasEdit) applyEditState();
+  // Focus the new item
+  setTimeout(() => {
+    const items = document.querySelectorAll('.item-text');
+    if (items.length) items[items.length-1].focus();
+  }, 50);
+}
+
+function saveToFile() {
+  let src = document.documentElement.outerHTML;
+  const json = JSON.stringify(products, null, 2);
+  src = src.replace(/const products = \[[\s\S]*?\];/, 'const products = ' + json + ';');
+  const blob = new Blob([src], {type:'text/html'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'u65.html';
+  a.click();
+}
+
+// Init
+renderProductNav();
+renderOverview();
+
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+}
+</script>
+</body>
+</html>

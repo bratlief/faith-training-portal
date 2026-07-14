@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Medicare — Faith Insurance Training</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#1E3A5F">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;background:#F0F4F8;color:#1a1a1a;min-height:100vh}
+
+.topbar{background:#1E3A5F;color:white;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.topbar-left{display:flex;align-items:center;gap:14px}
+.back-btn{color:white;text-decoration:none;font-size:13px;opacity:.8;white-space:nowrap;background:none;border:none;cursor:pointer;padding:0}
+.topbar-title{font-size:16px;font-weight:700}
+.edit-btn{padding:6px 14px;border-radius:20px;border:none;cursor:pointer;font-size:12px;font-weight:700;background:rgba(255,255,255,.2);color:white}
+
+.product-rail{background:white;border-bottom:1px solid #dde3f5;padding:12px 20px;overflow-x:auto;display:flex;gap:8px;align-items:center}
+.prod-btn{padding:8px 16px;border-radius:20px;border:2px solid #C8D5F8;background:#F0F4FF;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;color:#1E3A5F;transition:all .15s}
+.prod-btn.active{background:#1E3A5F;border-color:#1E3A5F;color:white}
+.prod-btn:hover:not(.active){background:#E2EAFF;border-color:#4361ee}
+
+.main{max-width:1000px;margin:0 auto;padding:20px}
+
+.product-panel{display:none}
+.product-panel.visible{display:block}
+
+.prod-header{background:white;border-radius:14px;padding:20px 24px 16px;margin-bottom:16px;box-shadow:0 2px 12px rgba(0,0,0,.07)}
+.prod-icon{font-size:32px;margin-bottom:8px}
+.prod-name{font-size:22px;font-weight:800;color:#1E3A5F}
+.prod-tagline{font-size:13px;color:#666;margin-top:4px;line-height:1.5}
+.prod-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.tag{font-size:10px;padding:3px 10px;border-radius:20px;font-weight:700}
+
+.tabs{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
+.tab{padding:7px 16px;border-radius:20px;border:2px solid #dde;background:white;font-size:12px;font-weight:700;cursor:pointer;color:#555;transition:all .15s}
+.tab.active{background:#1E3A5F;border-color:#1E3A5F;color:white}
+.tab:hover:not(.active){border-color:#aab}
+
+.tab-panel{display:none}
+.tab-panel.visible{display:block}
+
+.section-card{background:white;border-radius:12px;padding:18px 20px;margin-bottom:12px;box-shadow:0 1px 8px rgba(0,0,0,.06)}
+.section-title{font-size:13px;font-weight:700;color:#1E3A5F;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.items{list-style:none;display:flex;flex-direction:column;gap:7px}
+.item{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;line-height:1.55;padding:9px 12px;border-radius:8px;background:#F8F9FF}
+.item:nth-child(even){background:#F3F5FF}
+.dot{width:7px;height:7px;border-radius:50%;background:#1E3A5F;flex-shrink:0;margin-top:5px}
+.dot-green{background:#107C10}
+.dot-gold{background:#C9973F}
+.dot-red{background:#CC2200}
+
+.tool-card{background:#FFF8F5;border:1px solid #F8DDD0;border-radius:10px;padding:12px 14px;margin-bottom:8px;display:flex;align-items:flex-start;gap:12px}
+.tool-badge{background:#FEF3EE;color:#B7410E;border:1px solid #F4C5AD;border-radius:20px;padding:2px 10px;font-size:11px;font-weight:700;white-space:nowrap;flex-shrink:0}
+.tool-desc{font-size:13px;color:#333;line-height:1.5}
+.tool-link{display:inline-block;margin-top:6px;font-size:12px;color:#1E3A5F;font-weight:700;text-decoration:none}
+.tool-link:hover{text-decoration:underline}
+
+.alert{border-radius:10px;padding:12px 16px;font-size:13px;line-height:1.6;margin-bottom:12px;font-weight:600}
+.alert-blue{background:#EFF6FF;border-left:4px solid #1E3A5F;color:#1E3A5F}
+.alert-gold{background:#FFFBEB;border-left:4px solid #C9973F;color:#7a5c00}
+.alert-red{background:#FEF2F2;border-left:4px solid #CC2200;color:#7a0000}
+
+.checklist-wrap{display:none}
+.checklist-wrap.visible{display:block}
+.check-section{background:white;border-radius:12px;padding:18px 20px;margin-bottom:12px;box-shadow:0 1px 8px rgba(0,0,0,.06)}
+.check-section h3{font-size:13px;font-weight:700;color:#1E3A5F;margin-bottom:12px}
+.check-item{display:flex;align-items:flex-start;gap:10px;padding:8px 0;border-bottom:1px solid #f0f4f8;font-size:13px;line-height:1.5;cursor:pointer}
+.check-item:last-child{border-bottom:none}
+.check-item input[type=checkbox]{width:16px;height:16px;flex-shrink:0;margin-top:2px;cursor:pointer;accent-color:#1E3A5F}
+.check-item.done span{text-decoration:line-through;color:#999}
+.check-progress{background:#f0f4f8;border-radius:10px;padding:12px 16px;margin-bottom:16px;display:flex;align-items:center;gap:14px}
+.progress-bar-wrap{flex:1;background:#dde3f5;border-radius:10px;height:8px;overflow:hidden}
+.progress-bar{height:8px;background:#1E3A5F;border-radius:10px;transition:width .3s}
+.progress-text{font-size:13px;font-weight:700;color:#1E3A5F;white-space:nowrap}
+.reset-btn{font-size:11px;color:#999;background:none;border:none;cursor:pointer;text-decoration:underline}
+
+.mode-toggle{display:flex;gap:8px;margin-bottom:16px}
+.mode-btn{padding:8px 18px;border-radius:20px;border:2px solid #dde;background:white;font-size:12px;font-weight:700;cursor:pointer;color:#555}
+.mode-btn.active{background:#1E3A5F;border-color:#1E3A5F;color:white}
+
+.footer{text-align:center;padding:20px;font-size:11px;color:#aaa}
+@media(max-width:600px){.main{padding:12px}.topbar-title{font-size:14px}}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-left">
+    <button class="back-btn" onclick="location.href='index.html'">← Portal</button>
+    <span class="topbar-title">🩺 Medicare</span>
+  </div>
+  <div style="display:flex;gap:8px">
+    <button onclick="location.href='resources.html'" style="padding:6px 14px;border-radius:20px;border:none;background:rgba(255,255,255,.2);color:white;font-size:12px;font-weight:700;cursor:pointer">🔗 Resources</button>
+    <button class="mode-btn" id="modeOverview" onclick="setMode('overview')" style="padding:6px 14px;border-radius:20px;border:none;background:rgba(255,255,255,.2);color:white;font-size:12px;font-weight:700;cursor:pointer">Overview</button>
+    <button class="mode-btn" id="modeChecklist" onclick="setMode('checklist')" style="padding:6px 14px;border-radius:20px;border:none;background:rgba(255,255,255,.2);color:white;font-size:12px;font-weight:700;cursor:pointer">✓ Checklist</button>
+  </div>
+</div>
+
+<div class="product-rail">
+  <button class="prod-btn active" onclick="location.href='t65.html'" id="pb0" style="background:#1E3A5F;border-color:#1E3A5F;color:white">👴 T65 Presentation</button>
+  <button class="prod-btn" onclick="showProduct(0)" id="pb1">Medicare Advantage</button>
+  <button class="prod-btn" onclick="showProduct(1)" id="pb2">Medicare Supplement</button>
+  <button class="prod-btn" onclick="showProduct(2)" id="pb3">Part D</button>
+  <button class="prod-btn" onclick="showProduct(3)" id="pb4">Enrollment & Rules</button>
+  <button class="prod-btn" onclick="showProduct(4)" id="pb5">⭐ SNP Plans</button>
+  <button class="prod-btn" onclick="showProduct(5)" id="pb6">Quoting Tools</button>
+  <button class="prod-btn" onclick="showProduct(6)" id="pb7">💬 Q&A</button>
+</div>
+
+<div class="main">
+
+<!-- ══ OVERVIEW MODE ══════════════════════════════════════════════ -->
+<div id="overviewMode">
+
+<!-- MEDICARE ADVANTAGE -->
+<div class="product-panel visible" id="panel0">
+  <div class="prod-header">
+    <div class="prod-icon">🏥</div>
+    <div class="prod-name">Medicare Advantage (Part C)</div>
+    <div class="prod-tagline">Replaces Original Medicare. Bundled coverage through private insurers — often $0 premium. Best for healthy clients who want low cost.</div>
+    <div class="prod-tags">
+      <span class="tag" style="background:#DBEAFE;color:#1E40AF">Part C</span>
+      <span class="tag" style="background:#D1FAE5;color:#065F46">$0 Premium Options</span>
+      <span class="tag" style="background:#FEF3C7;color:#92400E">Network-Based</span>
+      <span class="tag" style="background:#EDE9FE;color:#5B21B6">SunFire</span>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" onclick="switchTab(this,'ma-overview')">What It Is</button>
+    <button class="tab" onclick="switchTab(this,'ma-pitch')">How to Pitch</button>
+    <button class="tab" onclick="switchTab(this,'ma-compare')">MA vs Supplement</button>
+    <button class="tab" onclick="switchTab(this,'ma-enroll')">Enrollment</button>
+  </div>
+
+  <div class="tab-panel visible" id="ma-overview">
+    <div class="alert alert-blue">Key fact: MA replaces Original Medicare — the client leaves traditional Medicare and joins a private plan approved by CMS.</div>
+    <div class="section-card">
+      <div class="section-title">📋 How It Works</div>
+      <ul class="items">
+        <li class="item"><span class="dot"></span>Combines Part A (hospital), Part B (medical), and usually Part D (drugs) in one plan</li>
+        <li class="item"><span class="dot"></span>Offered by private insurers — funded by Medicare paying the insurer a monthly amount per enrollee</li>
+        <li class="item"><span class="dot"></span>Most plans have $0 premium — client still pays their Part B premium ($174.70/mo in 2024)</li>
+        <li class="item"><span class="dot"></span>HMO: must use network providers, need referrals for specialists</li>
+        <li class="item"><span class="dot"></span>PPO: more flexibility, can see out-of-network providers at higher cost</li>
+        <li class="item"><span class="dot"></span>Has an annual out-of-pocket maximum — Original Medicare does not</li>
+        <li class="item"><span class="dot"></span>Many plans include extra benefits: dental, vision, hearing, OTC allowance, gym membership</li>
+      </ul>
+    </div>
+    <div class="section-card">
+      <div class="section-title">✅ Best For</div>
+      <ul class="items">
+        <li class="item"><span class="dot dot-green"></span>Clients who want $0 or low premium coverage</li>
+        <li class="item"><span class="dot dot-green"></span>Healthy clients who rarely use healthcare</li>
+        <li class="item"><span class="dot dot-green"></span>Clients who want extra benefits (dental, vision, OTC)</li>
+        <li class="item"><span class="dot dot-green"></span>Clients who are comfortable with a network of providers</li>
+      </ul>
+    </div>
+    <div class="section-card">
+      <div class="section-title">⚠️ Watch Out For</div>
+      <ul class="items">
+        <li class="item"><span class="dot dot-red"></span>Clients with chronic conditions or frequent specialist visits — network restrictions can be frustrating</li>
+        <li class="item"><span class="dot dot-red"></span>Clients who travel frequently — HMO networks don't cover out-of-area (emergency only)</li>
+        <li class="item"><span class="dot dot-red"></span>Copays add up for heavy users — may cost more than a Supplement long-term</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="tab-panel" id="ma-pitch">
+    <div class="section-card">
+      <div class="section-title">🎙️ Opening Script</div>
+      <ul class="items">
+        <li class="item"><span class="dot"></span>"Are you turning 65 soon or are you already on Medicare? I want to make sure you're on the right plan for your situation."</li>
+        <li class="item"><span class="dot"></span>"Most of my Medicare clients are paying $0/month for their health coverage — let me show you what's available in your zip code."</li>
+        <li class="item"><span class="dot"></span>"With Medicare Advantage, you get everything Original Medicare covers, PLUS dental, vision, and often a quarterly allowance for OTC items — all bundled into one plan."</li>
+      </ul>
+    </div>
+    <div class="section-card">
+      <div class="section-title">💬 Key Questions to Ask</div>
+      <ul class="items">
+        <li class="item"><span class="dot"></span>"Do you have any doctors you want to make sure stay in-network?"</li>
+        <li class="item"><span class="dot"></span>"Do you take any regular prescriptions? I want to make sure those are covered."</li>
+        <li class="item"><span class="dot"></span>"Do you travel outside the state much? That affects which plan type works best."</li>
+        <li class="item"><span class="dot"></span>"Are you currently on any employer or retiree coverage that would end when you enroll?"</li>
+      </ul>
+    </div>
+    <div class="section-card">
+      <div class="section-title">🛡️ Objection Handlers</div>
+      <ul class="items">
+        <li class="item"><span class="dot dot-gold"></span>"I already have Medicare" → "Original Medicare alone has no out-of-pocket maximum — if you're hospitalized, costs can pile up fast. An Advantage plan caps that and adds extra benefits."</li>
+        <li class="item"><span class="dot dot-gold"></span>"I don't want to change my doctor" → "Let's check — I can look up your doctor in the network right now on SunFire. Most major providers accept multiple plans."</li>
+        <li class="item"><span class="dot dot-gold"></span>"I heard Advantage plans are bad" → "That depends on the plan and the client. For healthy clients who want low premiums and extra benefits, they're often the best choice. Let me walk you through the difference."</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="tab-panel" id="ma-compare">
+    <div class="alert alert-gold">This is the most common Medicare question you'll get. Know this comparison cold.</div>
+    <div class="section-card">
+      <div class="section-title">📊 Medicare Advantage vs Medicare Supplement</div>
+      <ul class="items">
+        <li class="item"><span class="dot"></span><strong>MA Premium:</strong> Usually $0/month (client pays Part B ~$174.70/mo)</li>
+        <li class="item"><span class="dot"></span><strong>Supplement Premium:</strong> $100–$350+/month depending on plan and age</li>
+        <li class="item"><span class="dot"></span><strong>MA Networks:</strong> HMO/PPO — limited to network providers</li>
+        <li class="item"><span class="dot"></span><strong>Supplement Networks:</strong> Any provider that accepts Medicare — nationwide</li>
+        <li class="item"><span class="dot"></span><strong>MA Out-of-Pocket:</strong> Has an annual maximum ($3,000–$8,000 depending on plan)</li>
+        <li class="item"><span class="dot"></span><strong>Supplement Out-of-Pocket:</strong> Plans F and G cover nearly all costs — very predictable</li>
+        <li class="item"><span class="dot"></span><strong>MA Extra Benefits:</strong> Dental, vision, hearing, OTC, gym — included in most plans</li>
+        <li class="item"><span class="dot"></span><strong>Supplement Extra Benefits:</strong> None — covers medical costs only</li>
+        <li class="item"><span class="dot"></span><strong>Best MA Client:</strong> Healthy, budget-conscious, comfortable with network</li>
+        <li class="item"><span class="dot"></span><strong>Best Supplement Client:</strong> Has chronic conditions, travels, wants predictable costs</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="tab-panel" id="ma-enroll">
+    <div class="section-card">
+      <div class="section-title">📅 Enrollment Periods</div>
+      <ul class="items">
+        <li class="item"><span class="dot dot-green"></span><strong>Initial Enrollment Period (IEP):</strong> 7-month window — 3 months before, the month of, and 3 months after turning 65</li>
+        <li class="item"><span class="dot dot-green"></span><strong>Annual Enrollment Period (AEP):</strong> Oct 15 – Dec 7 every year — change plans, effective Jan 1</li>
+        <li class="item"><span class="dot dot-green"></span><strong>Open Enrollment Period (OEP):</strong> Jan 1 – Mar 31 — switch MA plans or return to Original Medicare</li>
+        <li class="item"><span class="dot dot-red"></span><strong>Special Enrollment Period (SEP):</strong> Triggered by qualifying events — losing employer coverage, moving out of plan area, dual eligibility changes</li>
+      </ul>
+    </div>
+    <div class="section-card">
+      <div class="section-title">⚠️ Critical Enrollment Rules</div>
+      <ul class="items">
+        <li class="item"><span class="dot dot-red"></span>Client MUST have Medicare Part A and Part B before enrolling in MA</li>
+        <li class="item"><span class="dot dot-red"></span>Enrolling late in Part B triggers a permanent 10% premium penalty per year late</li>
+        <li class="item"><span class="dot dot-red"></span>If client has employer coverage, they may delay Part B without penalty — verify with employer HR first</li>
+        <li class="item"><span class="dot dot-red"></span>DSNP (Dual Special Needs Plans) require both Medicare AND Medicaid — verify eligibility before quoting</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- MEDICARE SUPPLEMENT -->
+<div class="product-panel" id="panel1">
+  <div class="prod-header">
+    <div class="prod-icon">🛡️</div>
+    <div class="prod-name">Medicare Supplement (Medigap)</div>
+    <div class="prod-tagline">Works alongside Original Medicare. Covers most or all out-of-pocket costs. Best for clients who want predictability and no network restrictions.</div>
+    <div class="prod-tags">
+      <span class="tag" style="background:#EDE9FE;color:#5B21B6">Medigap</span>
+      <span class="tag" style="background:#D1FAE5;color:#065F46">No Networks</span>
+      <span class="tag" style="background:#FEE2E2;color:#991B1B">Higher Premium</span>
+      <span class="tag" style="background:#FEF3C7;color:#92400E">Standardized Plans</span>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" onclick="switchTab(this,'supp-overview')">What It Is</button>
+    <button class="tab" onclick="switchTab(this,'supp-plans')">Plan Types</button>
+    <button class="tab" onclick="switchTab(this,'supp-pitch')">How to Pitch</button>
+    <button class="tab" onclick="switchTab(this,'supp-enroll')">Underwriting</button>
+  </div>
+
+  <div class="tab-panel visible" id="supp-overview">
+    <div class="alert alert-blue">Supplement plans are standardized by CMS — a Plan G from Carrier A covers the exact same things as Plan G from Carrier B. The only difference is price and customer service.</div>
+    <div class="section-card">
+      <div class="section-title">📋 How It Works</div>
+      <ul class="items">
+        <li class="item"><span class="dot"></span>Client keeps Original Medicare (Part A + B) as primary — Supplement pays after Medicare pays</li>
+        <li class="item"><span class="dot"></span>No networks — client can see ANY provider that accepts Medicare, anywhere in the US</li>
+        <li class="item"><span class="dot"></span>Monthly premium varies by plan type, age, gender, tobacco use, and zip code</li>
+        <li class="item"><span class="dot"></span>Renewable for life as long as premiums are paid — carrier cannot cancel for health reasons</li>
+        <li class="item"><span class="dot"></span>Does NOT include Part D (drugs) — client needs a separate PDP</li>
+      </ul>
+    </div>
+    <div class="section-card">
+      <div class="section-title">✅ Best For</div>
+      <ul class="items">
+        <li class="item"><span class="dot dot-green"></span>Clients with chronic conditions or frequent healthcare use</li>
+        <li class="item"><span class="dot dot-green"></span>Clients who travel frequently or have doctors in multiple states</li>
+        <li class="item"><span class="dot dot-green"></span>Clients who want to know exactly what they'll pay each month</li>
+        <li class="item"><span class="dot dot-green"></span>Higher-income clients who can afford the premium</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="tab-panel" id="supp-plans">
+    <div class="section-card">
+      <div class="section-title">📊 Most Common Plan Types</div>
+      <ul class="items">
+        <li class="item"><span class="dot dot-green"></span><strong>Plan G (most popular for new enrollees):</strong> Covers everything except the Part B deductible (~$240/yr). Best balance of coverage and price.</li>
+        <li class="item"><span class="dot dot-green"></span><strong>Plan N:</strong> Covers most costs but client pays up to $20 office visit copay and $50 ER copay. Lower premium than G.</li>
+        <li class="item"><span class="dot dot-red"></span><strong>Plan F (no longer available to new enrollees after 2020):</strong> Covered everything including Part B deductible. Existing enrollees can keep it.</li>
+        <li class="item"><span class="dot dot-gold"></span><strong>High-Deductible Plan G:</strong> Lower premium, client pays first ~$2,800 out of pocket before Supplement kicks in. Good for very healthy clients.</li>
+      </ul>
+    </div>
+    <div class="section-card">
+      <div class="section-title">💡 Plan G vs Plan N — Quick Guide</div>
+      <ul class="items">
+        <li class="item"><span class="dot"></span><strong>Plan G:</strong> Higher premium, zero copays after Part B deductible paid. Best for frequent doctor visits.</li>
+        <li class="item"><span class="dot"></span><strong>Plan N:</strong> Lower premium, small copays at office/ER. Best for healthy clients who want lower monthly cost.</li>
+        <li class="item"><span class="dot"></span>Rule of thumb: if client visits the doctor more than 6–8 times/year, Plan G usually wins on total cost.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="tab-panel" id="supp-pitch">
+    <div class="section-card">
+      <div class="section-title">🎙️ Opening Script</div>
+      <ul class="items">
+        <li class="item"><span class="dot"></span>"Original Medicare pays about 80% of your costs — a Supplement covers that other 20% so you're never hit with a surprise bill."</li>
+        <li class="item"><span class="dot"></span>"With a Supplement, you can see any doctor in the country that accepts Medicare — no networks, no referrals, no surprises."</li>
+        <li class="item"><span class="dot"></span>"The premium is higher than Advantage, but for clients who use their insurance, it almost always pays for itself."</li>
+      </ul>
+    </div>
+    <div class="section-card">
+      <div class="section-title">🛡️ Objection Handlers</div>
+      <ul class="items">
+        <li class="item"><span class="dot dot-gold"></span>"It's too expensive" → "Let's compare the total annual cost — premium vs. what you'd pay in copays and deductibles on an Advantage plan. For someone who uses their insurance, the Supplement usually comes out ahead."</li>
+        <li class="item"><span class="dot dot-gold"></span>"My friend has Advantage and loves it" → "That's great for your friend — it's a fantastic product for the right person. Let me ask you a few questions to see which one fits YOUR situation better."</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="tab-panel" id="supp-enroll">
+    <div class="section-card">
+      <div class="section-title">📋 Underwriting Rules</div>
+      <ul class="items">
+        <li class="item"><span class="dot dot-green"></span><strong>Open Enrollment (guaranteed issue):</strong> First 6 months after enrolling in Part B at age 65 — no health questions, cannot be denied</li>
+        <li class="item"><span class="dot dot-red"></span><strong>After Open Enrollment:</strong> Carrier can underwrite — health questions required, can be declined or rated up</li>
+        <li class="item"><span class="dot dot-red"></span><strong>Key conditions that cause declines:</strong> Heart disease, COPD, diabetes with complications, recent cancer, kidney disease</li>
+        <li class="item"><span class="dot dot-gold"></span><strong>Guaranteed Issue (GI) events:</strong> Losing employer coverage, MA plan leaving area, moving out of plan area — client gets GI rights regardless of health</li>
+        <li class="item"><span class="dot"></span>Always quote Supplement during the client's IEP when possible — guaranteed issue = no health risk</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- PART D -->
+<div class="product-panel" id="panel2">
+  <div class="prod-header">
+    <div class="prod-icon">💊</div>
+    <div class="prod-name">Part D — Prescription Drug Plans</div>
+    <div class="prod-tagline">Standalone prescription drug coverage for clients on Original Medicare + Supplement. Always needed — late enrollment penalty is permanent.</div>
+    <div class="prod-tags">
+      <span class="tag" style="background:#D1FAE5;color:#065F46">Prescription Drugs</span>
+      <span class="tag" style="background:#FEE2E2;color:#991B1B">Penalty if Late</span>
+      <span class="tag" style="background:#EDE9FE;color:#5B21B6">Annual Review</span>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" onclick="switchTab(this,'partd-overview')">What It Is</button>
+    <button class="tab" onclick="switchTab(this,'partd-rules')">Rules & Penalties</button>
+    <button class="tab" onclick="switchTab(this,'partd-tips')">Agent Tips</button>
+  </div>
+
+  <div class="tab-panel visible" id="partd-overview">
+    <div class="alert alert-gold">Clients on Medicare Advantage usually have Part D built in. Part D standalone is only for clients on Original Medicare + Supplement.</div>
+    <div class="section-card">
+      <div class="section-title">📋 How It Works</div>
+      <ul class="items">
+        <li class="item"><span class="dot"></span>Private plans approved by Medicare — each has a formulary (list of covered drugs)</li>
+        <li class="item"><span class="dot"></span>Premiums vary by plan, zip code, and drugs needed — typically $10–$80/month</li>
+        <li class="item"><span class="dot"></span>Four coverage stages: Deductible → Initial Coverage → Coverage Gap (donut hole) → Catastrophic</li>
+        <li class="item"><span class="dot"></span>Always compare plans based on the client's specific drug list — formularies vary widely</li>
+        <li class="item"><span class="dot"></span>Use SunFire or MyHealthPlan to compare Part D plans by drug list</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="tab-panel" id="partd-rules">
+    <div class="section-card">
+      <div class="section-title">⚠️ Late Enrollment Penalty</div>
+      <ul class="items">
+        <li class="item"><span class="dot dot-red"></span>If client goes more than 63 days without creditable drug coverage, they get a permanent penalty</li>
+        <li class="item"><span class="dot dot-red"></span>Penalty = 1% of the national base premium for every month without coverage — adds up fast</li>
+        <li class="item"><span class="dot dot-red"></span>Penalty is added to their Part D premium FOR LIFE — never goes away</li>
+        <li class="item"><span class="dot dot-gold"></span>Employer coverage, TRICARE, VA, and some other plans count as creditable — always ask</li>
+        <li class="item"><span class="dot dot-green"></span>Always enroll clients in Part D even if they take no medications — it's cheap insurance against the penalty</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="tab-panel" id="partd-tips">
+    <div class="section-card">
+      <div class="section-title">💡 Agent Tips</div>
+      <ul class="items">
+        <li class="item"><span class="dot"></span>Always get the client's full drug list before quoting — name, dosage, frequency</li>
+        <li class="item"><span class="dot"></span>Run Part D comparison on SunFire or MyHealthPlan every AEP — formularies change annually</li>
+        <li class="item"><span class="dot"></span>"Even if you don't take any medications, enroll in a low-cost Part D plan to avoid the lifetime penalty."</li>
+        <li class="item"><span class="dot"></span>Check preferred pharmacy — some plans have $0 copays at specific pharmacies (Walgreens, CVS, etc.)</li>
+        <li class="item"><span class="dot"></span>AEP (Oct 15 – Dec 7) is your annual touchpoint — review every client's Part D every year</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ENROLLMENT & RULES -->
+<div class="product-panel" id="panel3">
+  <div class="prod-header">
+    <div class="prod-icon">📅</div>
+    <div class="prod-name">Enrollment Periods & Key Rules</div>
+    <div class="prod-tagline">Know these cold — wrong enrollment timing costs clients money and locks them out of coverage.</div>
+    <div class="prod-tags">
+      <span class="tag" style="background:#FEE2E2;color:#991B1B">Critical Knowledge</span>
+      <span class="tag" style="background:#DBEAFE;color:#1E40AF">Timing Rules</span>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" onclick="switchTab(this,'enroll-periods')">Enrollment Periods</button>
+    <button class="tab" onclick="switchTab(this,'enroll-turning65')">Turning 65</button>
+    <button class="tab" onclick="switchTab(this,'enroll-sep')">SEP Triggers</button>
+  </div>
+
+  <div class="tab-panel visible" id="enroll-periods">
+    <div class="section-card">
+      <div class="section-title">📅 All Enrollment Periods</div>
+      <ul class="items">
+        <li class="item"><span class="dot dot-green"></span><strong>IEP (Initial Enrollment Period):</strong> 7 months around 65th birthday — 3 before, birthday month, 3 after. Best time to enroll.</li>
+        <li class="item"><span class="dot dot-green"></span><strong>AEP (Annual Enrollment Period):</strong> Oct 15 – Dec 7. Change MA or Part D plans. Effective Jan 1.</li>
+        <li class="item"><span class="dot dot-green"></span><strong>OEP (Open Enrollment Period):</strong> Jan 1 – Mar 31. Switch MA plans or go back to Original Medicare. One change only.</li>
+        <li class="item"><span class="dot dot-gold"></span><strong>SEP (Special Enrollment Period):</strong> Triggered by qualifying events — losing employer coverage, moving, dual eligibility changes, plan termination.</li>
+        <li class="item"><span class="dot dot-red"></span><strong>GEP (General Enrollment Period):</strong> Jan 1 – Mar 31 for Part A/B if missed IEP. Effective July 1. Penalty may apply.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="tab-panel" id="enroll-turning65">
+    <div class="section-card">
+      <div class="section-title">🎂 Turning 65 — Step by Step</div>
+      <ul class="items">
+        <li class="item"><span class="dot dot-green"></span>Step 1: Confirm Part A and Part B enrollment — client should receive Medicare card about 3 months before birthday</li>
+        <li class="item"><span class="dot dot-green"></span>Step 2: Determine if client has employer/retiree coverage that would end — may affect timing</li>
+        <li class="item"><span class="dot dot-green"></span>Step 3: Decide: Medicare Advantage OR Original Medicare + Supplement + Part D</li>
+        <li class="item"><span class="dot dot-green"></span>Step 4: Quote on SunFire — compare MA plans by zip, drugs, doctors</li>
+        <li class="item"><span class="dot dot-green"></span>Step 5: Enroll before IEP ends to avoid gaps in coverage</li>
+        <li class="item"><span class="dot dot-red"></span>If client is still working and has employer coverage: they MAY delay Part B without penalty — confirm with employer HR before advising</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="tab-panel" id="enroll-sep">
+    <div class="section-card">
+      <div class="section-title">⚡ Common SEP Triggers</div>
+      <ul class="items">
+        <li class="item"><span class="dot dot-gold"></span>Losing employer or union coverage</li>
+        <li class="item"><span class="dot dot-gold"></span>Moving out of plan service area</li>
+        <li class="item"><span class="dot dot-gold"></span>MA plan leaving the area or losing contract</li>
+        <li class="item"><span class="dot dot-gold"></span>Becoming newly eligible for Medicaid (DSNP opportunity)</li>
+        <li class="item"><span class="dot dot-gold"></span>Leaving incarceration</li>
+        <li class="item"><span class="dot dot-gold"></span>Returning from living abroad</li>
+        <li class="item"><span class="dot"></span>SEPs are typically 2 months from the triggering event — act quickly when a client calls about a life change</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- SNP PLANS -->
+<div class="product-panel" id="panel4">
+  <div class="prod-header">
+    <div class="prod-icon">⭐</div>
+    <div class="prod-name">Special Needs Plans (SNP)</div>
+    <div class="prod-tagline">D-SNPs and C-SNPs offer richer benefits than standard MA plans. Knowing how to quickly identify candidates is one of the highest-value skills you can have.</div>
+    <div class="prod-tags">
+      <span class="tag" style="background:#DBEAFE;color:#1E3A8A">D-SNP</span>
+      <span class="tag" style="background:#D1FAE5;color:#065F46">C-SNP</span>
+      <span class="tag" style="background:#FEF3C7;color:#92400E">Dual Eligible</span>
+    </div>
+  </div>
+
+  <!-- OVERVIEW CARDS -->
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px">
+    <div style="background:white;border:2px solid #BFDBFE;border-radius:12px;padding:16px">
+      <div style="font-weight:800;font-size:15px;color:#1E3A8A;margin-bottom:6px">🔵 D-SNP — Dual Special Needs Plan</div>
+      <div style="font-size:13px;color:#334155;line-height:1.6;margin-bottom:10px">For clients who have <strong>both Medicare AND Medicaid</strong>. Eligibility is income-based — they must qualify for Medicaid in their state.</div>
+      <div style="background:#EFF6FF;border-radius:8px;padding:10px 12px;font-size:12px;color:#1E3A8A">
+        <strong>Key benefits:</strong> $0 or very low premiums, extra dental/vision/OTC/food benefits, care coordination, often covers Medicaid cost-sharing
+      </div>
+    </div>
+    <div style="background:white;border:2px solid #BBF7D0;border-radius:12px;padding:16px">
+      <div style="font-weight:800;font-size:15px;color:#065F46;margin-bottom:6px">🟢 C-SNP — Chronic Special Needs Plan</div>
+      <div style="font-size:13px;color:#334155;line-height:1.6;margin-bottom:10px">For clients with <strong>specific chronic conditions</strong> (diabetes, CHF, COPD, CKD, etc.). <em>No income requirement</em> — condition alone qualifies them.</div>
+      <div style="background:#F0FDF4;border-radius:8px;padding:10px 12px;font-size:12px;color:#065F46">
+        <strong>Why they're easier:</strong> You don't need to verify Medicaid. If they have the condition, they're likely eligible — just confirm the plan covers their condition.
+      </div>
+    </div>
+  </div>
+
+  <!-- D-SNP QUALIFIER SECTION -->
+  <div style="background:white;border-radius:12px;padding:18px 20px;margin-bottom:14px;box-shadow:0 1px 8px rgba(0,0,0,.06)">
+    <div style="font-weight:700;font-size:14px;color:#1E3A5F;margin-bottom:12px">🔵 How to Quickly Identify a D-SNP Candidate</div>
+    <div style="background:#FEF2F2;border:1px solid #FECACA;border-radius:8px;padding:10px 14px;font-size:13px;color:#991B1B;margin-bottom:12px">
+      ⚠️ D-SNP requires <strong>active Medicaid</strong>. Always verify before quoting — if they don't have Medicaid, they cannot enroll in a D-SNP.
+    </div>
+
+    <div style="font-weight:700;font-size:13px;color:#1E3A5F;margin-bottom:8px">📋 Intake Questions — Ask These First:</div>
+    <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:14px">
+      <div style="background:#F8FAFC;border-radius:8px;padding:10px 14px;border-left:3px solid #3B82F6;font-size:13px">
+        <strong style="color:#1E3A5F">"Do you currently have Medicaid or Medicaid health insurance?"</strong>
+        <div style="color:#64748B;margin-top:2px">If yes → D-SNP candidate. Ask which state Medicaid plan.</div>
+      </div>
+      <div style="background:#F8FAFC;border-radius:8px;padding:10px 14px;border-left:3px solid #3B82F6;font-size:13px">
+        <strong style="color:#1E3A5F">"Do you receive any help paying for your Medicare premiums or copays from the state?"</strong>
+        <div style="color:#64748B;margin-top:2px">This catches LIS/Extra Help recipients who may also have full Medicaid.</div>
+      </div>
+      <div style="background:#F8FAFC;border-radius:8px;padding:10px 14px;border-left:3px solid #3B82F6;font-size:13px">
+        <strong style="color:#1E3A5F">"What is your household income roughly per month?"</strong>
+        <div style="color:#64748B;margin-top:2px">If at or near Medicaid income limits, they may qualify but not know it. 2025 individual limit is typically ~$1,255/mo (138% FPL) but varies by state.</div>
+      </div>
+      <div style="background:#F8FAFC;border-radius:8px;padding:10px 14px;border-left:3px solid #3B82F6;font-size:13px">
+        <strong style="color:#1E3A5F">"Do you have a Medicare Savings Program card or a QMB/SLMB/QI card?"</strong>
+        <div style="color:#64748B;margin-top:2px">QMB = Qualified Medicare Beneficiary. Having this almost always means D-SNP eligible.</div>
+      </div>
+    </div>
+
+    <div style="background:#FFFBEB;border:1px solid #FDE68A;border-radius:8px;padding:10px 14px;font-size:13px;color:#78350F">
+      💡 <strong>Quick shortcut:</strong> If they're on Medicare AND their income is under ~$1,500/month (individual), always ask about Medicaid — many people have it and don't realize it counts.
+    </div>
+  </div>
+
+  <!-- C-SNP QUALIFIER SECTION -->
+  <div style="background:white;border-radius:12px;padding:18px 20px;margin-bottom:14px;box-shadow:0 1px 8px rgba(0,0,0,.06)">
+    <div style="font-weight:700;font-size:14px;color:#1E3A5F;margin-bottom:12px">🟢 How to Identify a C-SNP Candidate</div>
+    <div style="background:#F0FDF4;border:1px solid #BBF7D0;border-radius:8px;padding:10px 14px;font-size:13px;color:#14532D;margin-bottom:12px">
+      ✅ C-SNPs are <strong>condition-based, not income-based</strong> — making them easier to identify. No Medicaid verification needed. If the client has one of the qualifying conditions, they're likely eligible.
+    </div>
+
+    <div style="font-weight:700;font-size:13px;color:#1E3A5F;margin-bottom:8px">Common C-SNP Qualifying Conditions:</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px;margin-bottom:14px">
+      <div style="background:#F0FDF4;border-radius:8px;padding:8px 12px;font-size:12px;font-weight:700;color:#065F46;border:1px solid #BBF7D0">🩺 Diabetes (Type 1 or 2)</div>
+      <div style="background:#F0FDF4;border-radius:8px;padding:8px 12px;font-size:12px;font-weight:700;color:#065F46;border:1px solid #BBF7D0">❤️ Congestive Heart Failure (CHF)</div>
+      <div style="background:#F0FDF4;border-radius:8px;padding:8px 12px;font-size:12px;font-weight:700;color:#065F46;border:1px solid #BBF7D0">🫁 COPD / Chronic Lung Disease</div>
+      <div style="background:#F0FDF4;border-radius:8px;padding:8px 12px;font-size:12px;font-weight:700;color:#065F46;border:1px solid #BBF7D0">🫘 Chronic Kidney Disease (CKD)</div>
+      <div style="background:#F0FDF4;border-radius:8px;padding:8px 12px;font-size:12px;font-weight:700;color:#065F46;border:1px solid #BBF7D0">🧠 Cardiovascular Disorders</div>
+      <div style="background:#F0FDF4;border-radius:8px;padding:8px 12px;font-size:12px;font-weight:700;color:#065F46;border:1px solid #BBF7D0">🩸 HIV / AIDS</div>
+      <div style="background:#F0FDF4;border-radius:8px;padding:8px 12px;font-size:12px;font-weight:700;color:#065F46;border:1px solid #BBF7D0">🦴 Autoimmune Disorders</div>
+      <div style="background:#F0FDF4;border-radius:8px;padding:8px 12px;font-size:12px;font-weight:700;color:#065F46;border:1px solid #BBF7D0">🧪 End-Stage Renal Disease</div>
+    </div>
+
+    <div style="font-weight:700;font-size:13px;color:#1E3A5F;margin-bottom:8px">📋 Intake Questions for C-SNP:</div>
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <div style="background:#F8FAFC;border-radius:8px;padding:10px 14px;border-left:3px solid #059669;font-size:13px">
+        <strong style="color:#1E3A5F">"Do you have any ongoing chronic conditions your doctor is managing — like diabetes, heart failure, COPD, or kidney disease?"</strong>
+        <div style="color:#64748B;margin-top:2px">If yes → check for C-SNP availability in their zip code on SunFire.</div>
+      </div>
+      <div style="background:#F8FAFC;border-radius:8px;padding:10px 14px;border-left:3px solid #059669;font-size:13px">
+        <strong style="color:#1E3A5F">"Are you currently seeing a specialist regularly for any condition?"</strong>
+        <div style="color:#64748B;margin-top:2px">Specialists = chronic condition. Opens the door to C-SNP conversation.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- COMPARISON TABLE -->
+  <div style="background:white;border-radius:12px;padding:18px 20px;margin-bottom:14px;box-shadow:0 1px 8px rgba(0,0,0,.06)">
+    <div style="font-weight:700;font-size:14px;color:#1E3A5F;margin-bottom:12px">📊 D-SNP vs C-SNP Quick Reference</div>
+    <div style="overflow-x:auto">
+      <table style="width:100%;border-collapse:collapse;font-size:13px">
+        <thead>
+          <tr style="background:#1E3A5F;color:white">
+            <th style="padding:10px 12px;text-align:left;border-radius:8px 0 0 0">Factor</th>
+            <th style="padding:10px 12px;text-align:left">D-SNP</th>
+            <th style="padding:10px 12px;text-align:left;border-radius:0 8px 0 0">C-SNP</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="background:#F8FAFC">
+            <td style="padding:9px 12px;font-weight:600">Qualifier</td>
+            <td style="padding:9px 12px">Medicaid (income-based)</td>
+            <td style="padding:9px 12px">Chronic condition (no income test)</td>
+          </tr>
+          <tr>
+            <td style="padding:9px 12px;font-weight:600">Easier to find?</td>
+            <td style="padding:9px 12px">Harder — must verify Medicaid</td>
+            <td style="padding:9px 12px">✅ Easier — condition is the qualifier</td>
+          </tr>
+          <tr style="background:#F8FAFC">
+            <td style="padding:9px 12px;font-weight:600">Income required?</td>
+            <td style="padding:9px 12px">Yes — must meet Medicaid limits</td>
+            <td style="padding:9px 12px">No</td>
+          </tr>
+          <tr>
+            <td style="padding:9px 12px;font-weight:600">Key benefit</td>
+            <td style="padding:9px 12px">$0 premium, OTC/food allowance, care coordination</td>
+            <td style="padding:9px 12px">Condition-specific care coordination & benefits</td>
+          </tr>
+          <tr style="background:#F8FAFC">
+            <td style="padding:9px 12px;font-weight:600">Verify with</td>
+            <td style="padding:9px 12px">State Medicaid card or MBI lookup</td>
+            <td style="padding:9px 12px">Doctor diagnosis / medical records</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- PRO TIP -->
+  <div style="background:#1E3A5F;border-radius:12px;padding:16px 20px;color:white">
+    <div style="font-weight:700;font-size:14px;margin-bottom:6px">💡 Pro Tip — Always Ask Both</div>
+    <div style="font-size:13px;line-height:1.7;opacity:.92">
+      A client can qualify for both a D-SNP AND have a chronic condition — but a single plan can only be one type. If they're dual-eligible, the D-SNP usually wins because the benefits are more comprehensive. Always check D-SNP first if income/Medicaid is in play, then consider C-SNP for clients who earn too much for Medicaid but have qualifying conditions.
+    </div>
+  </div>
+
+</div>
+
+<!-- QUOTING TOOLS -->
+<div class="product-panel" id="panel5">
+  <div class="prod-header">
+    <div class="prod-icon">🖥️</div>
+    <div class="prod-name">Quoting Tools</div>
+    <div class="prod-tagline">SunFire and MyHealthPlan are your primary Medicare quoting platforms. Know both.</div>
+    <div class="prod-tags">
+      <span class="tag" style="background:#EDE9FE;color:#5B21B6">SunFire</span>
+      <span class="tag" style="background:#DBEAFE;color:#1E40AF">MyHealthPlan</span>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" onclick="switchTab(this,'tools-sunfire')">SunFire</button>
+    <button class="tab" onclick="switchTab(this,'tools-myhp')">MyHealthPlan</button>
+    <button class="tab" onclick="switchTab(this,'tools-workflow')">Quoting Workflow</button>
+  </div>
+
+  <div class="tab-panel visible" id="tools-sunfire">
+    <div class="section-card">
+      <div class="section-title">🔥 SunFire</div>
+      <ul class="items">
+        <li class="item"><span class="dot"></span>Primary quoting and enrollment platform for Medicare Advantage (110+ carriers)</li>
+        <li class="item"><span class="dot"></span>Enter client's zip code, birth date, and drug list to see all available MA plans ranked by total cost</li>
+        <li class="item"><span class="dot"></span>Check doctor network in-tool — search by provider name to confirm they're in-network</li>
+        <li class="item"><span class="dot"></span>Can enroll clients directly in SunFire — electronic scope of appointment required first</li>
+        <li class="item"><span class="dot"></span>Use during AEP to review all existing clients and flag anyone who should switch</li>
+      </ul>
+    </div>
+    <div class="tool-card">
+      <span class="tool-badge">SunFire</span>
+      <div class="tool-desc">Medicare Advantage quoting & enrollment — 110+ carriers<br><a class="tool-link" href="https://sunfireinc.com" target="_blank">sunfireinc.com ↗</a></div>
+    </div>
+  </div>
+
+  <div class="tab-panel" id="tools-myhp">
+    <div class="section-card">
+      <div class="section-title">💻 MyHealthPlan</div>
+      <ul class="items">
+        <li class="item"><span class="dot"></span>Side-by-side comparison tool for MA, Medicare Supplement, and Part D plans</li>
+        <li class="item"><span class="dot"></span>Great for showing clients a clear visual comparison during the sales call</li>
+        <li class="item"><span class="dot"></span>Useful for Part D drug plan comparison — enter drug list and find lowest total cost plan</li>
+        <li class="item"><span class="dot"></span>Use alongside SunFire when clients want a simple visual to review</li>
+      </ul>
+    </div>
+    <div class="tool-card">
+      <span class="tool-badge">MyHealthPlan</span>
+      <div class="tool-desc">MA, Supplement & Part D comparison tool<br><a class="tool-link" href="https://myhealthplan.net" target="_blank">myhealthplan.net ↗</a></div>
+    </div>
+  </div>
+
+  <div class="tab-panel" id="tools-workflow">
+    <div class="section-card">
+      <div class="section-title">📋 Standard Medicare Quoting Workflow</div>
+      <ul class="items">
+        <li class="item"><span class="dot dot-green"></span>Step 1: Get client's zip code, date of birth, Medicare number (Part A/B dates)</li>
+        <li class="item"><span class="dot dot-green"></span>Step 2: Get full drug list — name, dosage, frequency, preferred pharmacy</li>
+        <li class="item"><span class="dot dot-green"></span>Step 3: Get list of current doctors they want to keep</li>
+        <li class="item"><span class="dot dot-green"></span>Step 4: Open SunFire — run MA quote by zip, confirm doctors in-network, check drug coverage</li>
+        <li class="item"><span class="dot dot-green"></span>Step 5: If Supplement may be better fit, run Supplement + Part D comparison on MyHealthPlan</li>
+        <li class="item"><span class="dot dot-green"></span>Step 6: Present 2–3 options — explain trade-offs clearly</li>
+        <li class="item"><span class="dot dot-green"></span>Step 7: Complete Scope of Appointment before discussing plans (required)</li>
+        <li class="item"><span class="dot dot-green"></span>Step 8: Enroll in SunFire — confirm effective date and confirmation number</li>
+        <li class="item"><span class="dot dot-green"></span>Step 9: Log everything in The Atlas — note plan enrolled, effective date, drug list on file</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+</div><!-- /overviewMode -->
+
+<!-- ══ CHECKLIST MODE ══════════════════════════════════════════════ -->
+<div id="checklistMode" style="display:none">
+  <div class="check-progress">
+    <div class="progress-bar-wrap"><div class="progress-bar" id="progressBar" style="width:0%"></div></div>
+    <span class="progress-text" id="progressText">0 / 0 complete</span>
+    <button class="reset-btn" onclick="resetChecklist()">Reset</button>
+  </div>
+
+  <div class="check-section">
+    <h3>Medicare Advantage</h3>
+    <div id="cl-ma"></div>
+  </div>
+  <div class="check-section">
+    <h3>Medicare Supplement</h3>
+    <div id="cl-supp"></div>
+  </div>
+  <div class="check-section">
+    <h3>Part D</h3>
+    <div id="cl-partd"></div>
+  </div>
+  <div class="check-section">
+    <h3>Enrollment Rules</h3>
+    <div id="cl-enroll"></div>
+  </div>
+  <div class="check-section">
+    <h3>Quoting Workflow</h3>
+    <div id="cl-tools"></div>
+  </div>
+</div>
+
+<!-- Q&A PANEL -->
+<div class="product-panel" id="panel6">
+  <div class="prod-header">
+    <div class="prod-icon">💬</div>
+    <div class="prod-name">Medicare Q&A</div>
+    <div class="prod-tagline">Real agent questions with detailed answers. Search by keyword or scroll through all topics.</div>
+  </div>
+
+  <div style="background:white;border-radius:12px;padding:16px 18px;margin-bottom:14px;box-shadow:0 1px 8px rgba(0,0,0,.06)">
+    <input id="medQaSearch" type="text" placeholder="Search questions..." oninput="filterMedQA()"
+      style="width:100%;padding:11px 16px;border:2px solid #E2E8F0;border-radius:10px;font-size:14px;outline:none;font-family:inherit">
+  </div>
+
+  <div id="medQaList">
+
+    <div class="section-card med-qa-card" data-tags="u65 under 65 disability medicare advantage medigap supplement t65 guaranteed issue">
+      <div onclick="this.nextElementSibling.style.display=this.nextElementSibling.style.display==='block'?'none':'block'" style="cursor:pointer;display:flex;justify-content:space-between;align-items:flex-start;gap:12px">
+        <div style="font-weight:700;font-size:14px;color:#1E3A5F;line-height:1.4">Can people under 65 on Medicare through disability only get Medicare Advantage until they turn 65?</div>
+        <span style="color:#C9973F;font-size:20px;flex-shrink:0">+</span>
+      </div>
+      <div style="display:none;margin-top:12px;font-size:13px;color:#334155;line-height:1.7">
+        <p style="margin-bottom:8px">Mostly yes. Under-65 Medicare beneficiaries CAN enroll in Medicare Advantage. However, most Medigap/Supplement insurers are <strong>not required</strong> to sell them a plan until they turn 65 — so Medigap is typically unavailable or very limited. A few states (NY, CT, MA, ME) mandate it, but most don't.</p>
+        <p>When they turn 65 they receive a <strong>Guaranteed Issue right for Medigap</strong> — that's the trigger to reach back out and move them from MA to Medigap if appropriate.</p>
+      </div>
+    </div>
+
+    <div class="section-card med-qa-card" data-tags="employer coverage over 65 t65 part b sep medigap guaranteed issue mapd drug plan cobra">
+      <div onclick="this.nextElementSibling.style.display=this.nextElementSibling.style.display==='block'?'none':'block'" style="cursor:pointer;display:flex;justify-content:space-between;align-items:flex-start;gap:12px">
+        <div style="font-weight:700;font-size:14px;color:#1E3A5F;line-height:1.4">What are the timeframes when someone over 65 loses employer coverage or retires?</div>
+        <span style="color:#C9973F;font-size:20px;flex-shrink:0">+</span>
+      </div>
+      <div style="display:none;margin-top:12px;font-size:13px;color:#334155;line-height:1.7">
+        <p style="margin-bottom:8px">If still working at 65 with employer coverage, Medicare is secondary and they can delay Part B without penalty. When employment and coverage end:</p>
+        <p style="margin-bottom:6px"><strong>If already enrolled in Parts A & B:</strong><br>• 63-day Guaranteed Issue window for Medigap<br>• 63-day SEP for MAPD and Part D</p>
+        <p style="margin-bottom:6px"><strong>If they delayed Part B:</strong><br>• <strong>7 months</strong> from when job AND employer coverage ended to enroll in Part B<br>• Once Part B starts: <strong>3 months</strong> to enroll in MAPD or Part D<br>• <strong>6 months from Part B effective date</strong> to pick Medigap — acts as a brand new Initial Enrollment Period with full GI rights</p>
+        <p style="background:#FEF2F2;border-radius:8px;padding:8px 12px;color:#991B1B"><strong>⚠️ COBRA does NOT count as creditable coverage</strong> for avoiding a Part B late enrollment penalty.</p>
+      </div>
+    </div>
+
+    <div class="section-card med-qa-card" data-tags="medigap supplement plan g plan n plan f comparison standardized aetna">
+      <div onclick="this.nextElementSibling.style.display=this.nextElementSibling.style.display==='block'?'none':'block'" style="cursor:pointer;display:flex;justify-content:space-between;align-items:flex-start;gap:12px">
+        <div style="font-weight:700;font-size:14px;color:#1E3A5F;line-height:1.4">What are the important differences between Medigap plans?</div>
+        <span style="color:#C9973F;font-size:20px;flex-shrink:0">+</span>
+      </div>
+      <div style="display:none;margin-top:12px;font-size:13px;color:#334155;line-height:1.7">
+        <p style="margin-bottom:8px">All Medigap plans are <strong>standardized</strong> — every Plan G from any carrier covers the exact same benefits. Only price differs, so always shop on price alone for the same letter.</p>
+        <p style="margin-bottom:6px"><strong>Plan G</strong> — most popular, covers everything except the ~$240 annual Part B deductible. Best overall value.<br><strong>Plan N</strong> — lower premium, small copays for office ($20) and ER ($50) visits. Good for healthy, low-utilization clients.<br><strong>Plan F</strong> — no longer available to anyone who turned 65 after Jan 1, 2020.</p>
+        <p style="margin-bottom:8px">We write <strong>Aetna Plan G</strong>. Medigap requires a <strong>separate Part D drug plan</strong>. Underwriting applies outside of Guaranteed Issue periods.</p>
+      </div>
+    </div>
+
+    <div class="section-card med-qa-card" data-tags="otc card over the counter medicare advantage food card dsnp dual eligible brochure">
+      <div onclick="this.nextElementSibling.style.display=this.nextElementSibling.style.display==='block'?'none':'block'" style="cursor:pointer;display:flex;justify-content:space-between;align-items:flex-start;gap:12px">
+        <div style="font-weight:700;font-size:14px;color:#1E3A5F;line-height:1.4">How do OTC cards work on Medicare Advantage? Are food cards only for dual Medicare/Medicaid members?</div>
+        <span style="color:#C9973F;font-size:20px;flex-shrink:0">+</span>
+      </div>
+      <div style="display:none;margin-top:12px;font-size:13px;color:#334155;line-height:1.7">
+        <p style="margin-bottom:8px">OTC allowances are listed in plan brochures and visible on SunFire when quoting — typically $25–$200+ per quarter. Loaded onto a prepaid card monthly or quarterly, covering vitamins, OTC meds, bandages, and personal care items.</p>
+        <p style="margin-bottom:8px"><strong>Food/grocery cards</strong> are primarily on <strong>D-SNP plans</strong> (dual Medicare/Medicaid). Some standard MA plans offer a limited healthy food benefit, but the more generous food allowances are D-SNP only.</p>
+        <p>Always verify current amounts on SunFire — they change every year at plan renewal.</p>
+      </div>
+    </div>
+
+    <div class="section-card med-qa-card" data-tags="pdp part d drug plan medigap supplement shopping compare formulary aep">
+      <div onclick="this.nextElementSibling.style.display=this.nextElementSibling.style.display==='block'?'none':'block'" style="cursor:pointer;display:flex;justify-content:space-between;align-items:flex-start;gap:12px">
+        <div style="font-weight:700;font-size:14px;color:#1E3A5F;line-height:1.4">Are all Part D drug plans the same? How do I shop for a PDP to pair with Medigap?</div>
+        <span style="color:#C9973F;font-size:20px;flex-shrink:0">+</span>
+      </div>
+      <div style="display:none;margin-top:12px;font-size:13px;color:#334155;line-height:1.7">
+        <p style="margin-bottom:8px">PDPs are <strong>not all the same</strong> — they vary in monthly premium, annual deductible (up to ~$590 in 2025, some $0), drug formulary tiers, and pharmacy networks.</p>
+        <p style="margin-bottom:8px">Cheapest premium ≠ cheapest overall. Always run the client's <strong>actual drug list</strong> on SunFire or Medicare.gov Plan Finder to compare true out-of-pocket costs.</p>
+        <p>Must re-shop every <strong>AEP (Oct 15–Dec 7)</strong> — formularies and pricing change annually.</p>
+      </div>
+    </div>
+
+    <div class="section-card med-qa-card" data-tags="delay social security ss medicare enrollment iep part b premium ssa automatic">
+      <div onclick="this.nextElementSibling.style.display=this.nextElementSibling.style.display==='block'?'none':'block'" style="cursor:pointer;display:flex;justify-content:space-between;align-items:flex-start;gap:12px">
+        <div style="font-weight:700;font-size:14px;color:#1E3A5F;line-height:1.4">What's the process for someone who delays Social Security but still wants Medicare at 65?</div>
+        <span style="color:#C9973F;font-size:20px;flex-shrink:0">+</span>
+      </div>
+      <div style="display:none;margin-top:12px;font-size:13px;color:#334155;line-height:1.7">
+        <p style="margin-bottom:8px">Medicare and Social Security are <strong>completely separate</strong>. If not collecting SS, Medicare enrollment is <strong>NOT automatic at 65</strong> — they must actively sign up.</p>
+        <p style="margin-bottom:8px">They enroll during their <strong>Initial Enrollment Period (IEP)</strong>: 3 months before birthday month through 3 months after (7-month window) — at <strong>SSA.gov</strong> or by calling <strong>1-800-772-1213</strong>.</p>
+        <p style="margin-bottom:8px">Part A is usually <strong>premium-free</strong>. Part B is ~<strong>$185/month (2025)</strong>, billed quarterly since there's no SS check to deduct from.</p>
+        <p style="background:#FEF2F2;border-radius:8px;padding:8px 12px;color:#991B1B">Miss the IEP without creditable coverage = <strong>permanent 10% Part B penalty</strong> for every 12 months delayed.</p>
+      </div>
+    </div>
+
+  </div>
+
+  <div id="medQaNoResults" style="display:none;text-align:center;padding:30px;color:#888;font-size:14px">No matching questions found.</div>
+</div>
+
+</div><!-- /main -->
+<div class="footer">Faith Insurance Solutions · Medicare Module · Agent Training Portal</div>
+
+<script>
+const checklistData = {
+  "cl-ma": [
+    "Know the difference: MA replaces Original Medicare, Supplement works alongside it",
+    "MA = usually $0 premium, network-based, includes dental/vision/OTC extras",
+    "Know when MA is the right fit: healthy, budget-conscious, comfortable with network",
+    "Know when MA is the WRONG fit: chronic conditions, frequent travel, heavy specialist use",
+    "Can explain the 7 enrollment periods (IEP, AEP, OEP, SEP, GEP)",
+    "Bookmarked SunFire for MA quoting: sunfireinc.com"
+  ],
+  "cl-supp": [
+    "Supplement = any Medicare provider nationwide, no network restrictions",
+    "Supplement plans are standardized — Plan G is the same regardless of carrier",
+    "Know Plan G vs Plan N trade-off: G covers more, N has lower premium + small copays",
+    "Know the 6-month guaranteed issue window after Part B enrollment",
+    "After GI window: underwriting required — health conditions can cause decline",
+    "Know GI rights: losing employer coverage, MA plan leaving area = new GI window"
+  ],
+  "cl-partd": [
+    "Part D is for clients on Original Medicare + Supplement — MA usually includes drugs",
+    "Always enroll clients in Part D even if they take no medications (avoids lifetime penalty)",
+    "Late enrollment penalty = 1% per month without creditable coverage — permanent",
+    "Always compare by client's drug list — formularies vary by plan",
+    "Review all Part D plans every AEP — formularies and premiums change annually"
+  ],
+  "cl-enroll": [
+    "IEP: 7-month window around 65th birthday — best time to enroll, no health questions",
+    "AEP: Oct 15 – Dec 7 — annual change window for MA and Part D",
+    "OEP: Jan 1 – Mar 31 — can switch MA or return to Original Medicare",
+    "If client still working with employer coverage: may delay Part B — confirm with HR first",
+    "Part B late enrollment = permanent 10% premium penalty per year late",
+    "Know the common SEP triggers: losing employer coverage, moving, plan termination"
+  ],
+  "cl-tools": [
+    "SunFire account set up and bookmarked",
+    "MyHealthPlan account set up and bookmarked",
+    "Know SunFire workflow: zip + DOB + drug list + doctor check → MA quote",
+    "Know Scope of Appointment requirement — must complete before discussing plans",
+    "Can run a Part D comparison by drug list on SunFire or MyHealthPlan",
+    "Log all Medicare enrollments in The Atlas — plan, effective date, drug list on file"
+  ]
+};
+
+let mode = 'overview';
+
+function setMode(m) {
+  mode = m;
+  document.getElementById('overviewMode').style.display = m === 'overview' ? 'block' : 'none';
+  document.getElementById('checklistMode').style.display = m === 'checklist' ? 'block' : 'none';
+  if (m === 'checklist') renderChecklist();
+}
+
+function showProduct(idx) {
+  document.querySelectorAll('.product-panel').forEach((p,i) => p.classList.toggle('visible', i===idx));
+  document.querySelectorAll('.prod-btn').forEach((b,i) => b.classList.toggle('active', i===idx+1));
+}
+
+function filterMedQA() {
+  const q = document.getElementById('medQaSearch').value.toLowerCase();
+  const cards = document.querySelectorAll('.med-qa-card');
+  let visible = 0;
+  cards.forEach(card => {
+    const text = card.textContent.toLowerCase();
+    const tags = (card.dataset.tags || '').toLowerCase();
+    const match = !q || text.includes(q) || tags.includes(q);
+    card.style.display = match ? '' : 'none';
+    if (match) visible++;
+  });
+  document.getElementById('medQaNoResults').style.display = visible === 0 ? 'block' : 'none';
+}
+
+function switchTab(btn, panelId) {
+  const tabGroup = btn.closest('.tabs');
+  const panelGroup = tabGroup.nextElementSibling;
+  tabGroup.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  let el = tabGroup;
+  while (el = el.nextElementSibling) {
+    if (el.classList.contains('tab-panel')) el.classList.remove('visible');
+    else break;
+  }
+  document.getElementById(panelId).classList.add('visible');
+}
+
+function renderChecklist() {
+  for (const [id, items] of Object.entries(checklistData)) {
+    const wrap = document.getElementById(id);
+    if (!wrap) continue;
+    wrap.innerHTML = items.map((item, i) => {
+      const key = id + '_' + i;
+      const checked = localStorage.getItem(key) === '1';
+      return `<div class="check-item${checked?' done':''}" onclick="toggleCheck('${key}',this)">
+        <input type="checkbox" ${checked?'checked':''} onclick="event.stopPropagation();toggleCheck('${key}',this.closest('.check-item'))">
+        <span>${item}</span>
+      </div>`;
+    }).join('');
+  }
+  updateProgress();
+}
+
+function toggleCheck(key, el) {
+  const cb = el.querySelector('input[type=checkbox]');
+  const checked = !cb.checked;
+  cb.checked = checked;
+  el.classList.toggle('done', checked);
+  localStorage.setItem(key, checked ? '1' : '0');
+  updateProgress();
+}
+
+function updateProgress() {
+  let total = 0, done = 0;
+  for (const [id, items] of Object.entries(checklistData)) {
+    items.forEach((_, i) => {
+      total++;
+      if (localStorage.getItem(id+'_'+i) === '1') done++;
+    });
+  }
+  document.getElementById('progressBar').style.width = (total ? (done/total*100) : 0) + '%';
+  document.getElementById('progressText').textContent = done + ' / ' + total + ' complete';
+}
+
+function resetChecklist() {
+  if (!confirm('Reset all checklist progress?')) return;
+  for (const [id, items] of Object.entries(checklistData)) {
+    items.forEach((_, i) => localStorage.removeItem(id+'_'+i));
+  }
+  renderChecklist();
+}
+</script>
+</body>
+</html>
