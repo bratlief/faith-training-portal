@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>T65 Presentation — Faith Insurance Training</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#1E3A5F">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;background:#F0F4F8;color:#1a1a1a;min-height:100vh}
+
+.topbar{background:#1E3A5F;color:white;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.topbar-left{display:flex;align-items:center;gap:14px}
+.back-btn{color:white;text-decoration:none;font-size:13px;opacity:.8;white-space:nowrap;background:none;border:none;cursor:pointer;padding:0}
+.topbar-title{font-size:16px;font-weight:700}
+
+.product-rail{background:white;border-bottom:1px solid #dde3f5;padding:12px 20px;overflow-x:auto;display:flex;gap:8px;align-items:center}
+.prod-btn{padding:8px 16px;border-radius:20px;border:2px solid #C8D5F8;background:#F0F4FF;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;color:#1E3A5F;transition:all .15s}
+.prod-btn.active{background:#1E3A5F;border-color:#1E3A5F;color:white}
+.prod-btn:hover:not(.active){background:#E2EAFF;border-color:#4361ee}
+
+.main{max-width:1000px;margin:0 auto;padding:20px}
+
+.product-panel{display:none}
+.product-panel.visible{display:block}
+
+.prod-header{background:white;border-radius:14px;padding:20px 24px 16px;margin-bottom:16px;box-shadow:0 2px 12px rgba(0,0,0,.07)}
+.prod-icon{font-size:32px;margin-bottom:8px}
+.prod-name{font-size:22px;font-weight:800;color:#1E3A5F}
+.prod-tagline{font-size:13px;color:#666;margin-top:4px;line-height:1.5}
+.prod-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.tag{font-size:10px;padding:3px 10px;border-radius:20px;font-weight:700}
+
+.tabs{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
+.tab{padding:7px 16px;border-radius:20px;border:2px solid #dde;background:white;font-size:12px;font-weight:700;cursor:pointer;color:#555;transition:all .15s}
+.tab.active{background:#1E3A5F;border-color:#1E3A5F;color:white}
+.tab:hover:not(.active){border-color:#aab}
+
+.tab-panel{display:none}
+.tab-panel.visible{display:block}
+
+.section-card{background:white;border-radius:12px;padding:18px 20px;margin-bottom:12px;box-shadow:0 1px 8px rgba(0,0,0,.06)}
+.section-title{font-size:13px;font-weight:700;color:#1E3A5F;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.items{list-style:none;display:flex;flex-direction:column;gap:7px}
+.item{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;line-height:1.55;padding:9px 12px;border-radius:8px;background:#F8F9FF}
+.item:nth-child(even){background:#F3F5FF}
+.dot{width:7px;height:7px;border-radius:50%;background:#1E3A5F;flex-shrink:0;margin-top:5px}
+.dot-green{background:#107C10}
+.dot-gold{background:#C9973F}
+.dot-red{background:#CC2200}
+
+.speak-card{background:#F0F7FF;border-left:4px solid #4361ee;border-radius:0 10px 10px 0;padding:12px 16px;margin-bottom:10px;font-size:13px;line-height:1.6;color:#1a3060}
+.speak-label{font-size:10px;font-weight:800;color:#4361ee;text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px}
+
+.cost-table{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}
+.cost-table th{background:#1E3A5F;color:white;padding:9px 12px;text-align:left;font-size:12px}
+.cost-table td{padding:9px 12px;border-bottom:1px solid #eef2ff}
+.cost-table tr:nth-child(even) td{background:#F8F9FF}
+.cost-table td.you-owe{font-weight:700;color:#CC2200}
+
+.alert{border-radius:10px;padding:12px 16px;font-size:13px;line-height:1.6;margin-bottom:12px;font-weight:600}
+.alert-blue{background:#EFF6FF;border-left:4px solid #1E3A5F;color:#1E3A5F}
+.alert-gold{background:#FFFBEB;border-left:4px solid #C9973F;color:#7a5c00}
+.alert-red{background:#FEF2F2;border-left:4px solid #CC2200;color:#7a0000}
+.alert-green{background:#F0FFF4;border-left:4px solid #107C10;color:#064e17}
+
+.slide-badge{display:inline-block;background:#1E3A5F;color:white;font-size:10px;font-weight:800;padding:2px 8px;border-radius:10px;margin-right:6px;vertical-align:middle}
+
+.step-flow{display:flex;flex-direction:column;gap:0}
+.step-row{display:flex;gap:14px;padding:10px 0;border-bottom:1px solid #eef2ff}
+.step-row:last-child{border-bottom:none}
+.step-num{width:28px;height:28px;border-radius:50%;background:#1E3A5F;color:white;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px}
+.step-content{flex:1;font-size:13px;line-height:1.55}
+.step-content strong{color:#1E3A5F;display:block;font-size:12px;margin-bottom:2px}
+
+.checklist-wrap{display:none}
+.checklist-wrap.visible{display:block}
+.check-section{background:white;border-radius:12px;padding:18px 20px;margin-bottom:12px;box-shadow:0 1px 8px rgba(0,0,0,.06)}
+.check-section h3{font-size:13px;font-weight:700;color:#1E3A5F;margin-bottom:12px}
+.check-item{display:flex;align-items:flex-start;gap:10px;padding:8px 0;border-bottom:1px solid #f0f4f8;font-size:13px;line-height:1.5;cursor:pointer}
+.check-item:last-child{border-bottom:none}
+.check-item input[type=checkbox]{width:16px;height:16px;flex-shrink:0;margin-top:2px;cursor:pointer;accent-color:#1E3A5F}
+.check-item.done span{text-decoration:line-through;color:#999}
+.check-progress{background:#f0f4f8;border-radius:10px;padding:12px 16px;margin-bottom:16px;display:flex;align-items:center;gap:14px}
+.progress-bar-wrap{flex:1;background:#dde3f5;border-radius:10px;height:8px;overflow:hidden}
+.progress-bar{height:8px;background:#1E3A5F;border-radius:10px;transition:width .3s}
+.progress-text{font-size:13px;font-weight:700;color:#1E3A5F;white-space:nowrap}
+.reset-btn{font-size:11px;color:#999;background:none;border:none;cursor:pointer;text-decoration:underline}
+
+.mode-toggle{display:flex;gap:8px;margin-bottom:16px}
+
+.footer{text-align:center;padding:20px;font-size:11px;color:#aaa}
+@media(max-width:600px){.main{padding:12px}.topbar-title{font-size:14px}}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-left">
+    <button class="back-btn" onclick="location.href='index.html'">← Portal</button>
+    <span class="topbar-title">👴 T65 Presentation</span>
+  </div>
+  <div style="display:flex;gap:8px">
+    <button onclick="location.href='resources.html'" style="padding:6px 14px;border-radius:20px;border:none;background:rgba(255,255,255,.2);color:white;font-size:12px;font-weight:700;cursor:pointer">🔗 Resources</button>
+    <button id="modeOverviewBtn" onclick="setMode('overview')" style="padding:6px 14px;border-radius:20px;border:none;background:rgba(255,255,255,.35);color:white;font-size:12px;font-weight:700;cursor:pointer">Overview</button>
+    <button id="modeChecklistBtn" onclick="setMode('checklist')" style="padding:6px 14px;border-radius:20px;border:none;background:rgba(255,255,255,.15);color:white;font-size:12px;font-weight:700;cursor:pointer">✓ Checklist</button>
+  </div>
+</div>
+
+<div class="product-rail">
+  <button class="prod-btn active" onclick="showProduct(0)" id="pb0">Presentation Flow</button>
+  <button class="prod-btn" onclick="showProduct(1)" id="pb1">Part A &amp; B</button>
+  <button class="prod-btn" onclick="showProduct(2)" id="pb2">IRMAA</button>
+  <button class="prod-btn" onclick="showProduct(3)" id="pb3">Part D</button>
+  <button class="prod-btn" onclick="showProduct(4)" id="pb4">Medicare Supplement</button>
+  <button class="prod-btn" onclick="showProduct(5)" id="pb5">Enrollment Windows</button>
+</div>
+
+<div class="main">
+
+<!-- ══ OVERVIEW MODE ════════════════════════════════════════════════ -->
+<div id="overviewMode">
+
+<!-- ── PANEL 0: PRESENTATION FLOW ────────────────────────────────── -->
+<div class="product-panel visible" id="panel0">
+  <div class="prod-header">
+    <div class="prod-icon">🎤</div>
+    <div class="prod-name">Turning 65? Your Medicare Choices</div>
+    <div class="prod-tagline">Your client-facing T65 presentation. Walk prospects through every Medicare decision they'll face — educate first, then offer to help. Call: 813-397-8750</div>
+    <div class="prod-tags">
+      <span class="tag" style="background:#E8F0FE;color:#1E3A5F">25 Slides</span>
+      <span class="tag" style="background:#E8F5E9;color:#107C10">Educational</span>
+      <span class="tag" style="background:#FFF3E0;color:#E65100">Client-Facing</span>
+      <span class="tag" style="background:#F3E5F5;color:#6A1B9A">Faith A. Bratlie</span>
+    </div>
+  </div>
+
+  <div class="alert alert-blue">📋 This presentation is for educational purposes only. Follow-up appointments may be scheduled after the presentation.</div>
+
+  <div class="section-card">
+    <div class="section-title">📌 6 Questions This Presentation Answers</div>
+    <ul class="items">
+      <li class="item"><div class="dot"></div>What does Medicare cover?</li>
+      <li class="item"><div class="dot"></div>Medicare Supplement or Medicare Advantage — which is better?</li>
+      <li class="item"><div class="dot"></div>What is Original Medicare?</li>
+      <li class="item"><div class="dot"></div>What is IRMAA?</li>
+      <li class="item"><div class="dot"></div>What is Part D (prescription drug coverage)?</li>
+      <li class="item"><div class="dot"></div>When are the important enrollment dates?</li>
+    </ul>
+  </div>
+
+  <div class="section-card">
+    <div class="section-title">🗂️ Presentation Slide Order</div>
+    <div class="step-flow">
+      <div class="step-row">
+        <div class="step-num">1</div>
+        <div class="step-content"><strong>Slides 1–4: Intro & About Faith</strong>Disclaimer → Title → Questions we'll answer → About Faith (independent broker, almost 10 years, 40 states, 2000+ beneficiaries)</div>
+      </div>
+      <div class="step-row">
+        <div class="step-num">2</div>
+        <div class="step-content"><strong>Slides 5–6: Medicare Basics Overview</strong>Step 1 header → The 4 parts of Medicare (A, B, C, D) and how they relate</div>
+      </div>
+      <div class="step-row">
+        <div class="step-num">3</div>
+        <div class="step-content"><strong>Slides 7–9: Part A (Hospital)</strong>What it covers → cost breakdown table: deductibles, $408/day days 61–90, $816/day lifetime reserve days</div>
+      </div>
+      <div class="step-row">
+        <div class="step-num">4</div>
+        <div class="step-content"><strong>Slides 10–12: Part B (Outpatient)</strong>What it covers → $174.70/mo premium, $240 deductible, 80/20 split, IRMAA warning at $103K income</div>
+      </div>
+      <div class="step-row">
+        <div class="step-num">5</div>
+        <div class="step-content"><strong>Slide 13: Medicaid Check</strong>If client has Medicaid, most info may not apply — redirect to call</div>
+      </div>
+      <div class="step-row">
+        <div class="step-num">6</div>
+        <div class="step-content"><strong>Slides 14–16: IRMAA</strong>What it is, eligible income types, how it affects Part B & Part D premiums</div>
+      </div>
+      <div class="step-row">
+        <div class="step-num">7</div>
+        <div class="step-content"><strong>Slides 17–18: Part D (Prescription Drugs)</strong>How formularies work, tiers, prior authorization, step therapy, 4 stages of coverage</div>
+      </div>
+      <div class="step-row">
+        <div class="step-num">8</div>
+        <div class="step-content"><strong>Slides 19–24: Medicare Supplement & Enrollment</strong>6-month Medigap open enrollment window, plan types, Medicare Advantage option, important dates</div>
+      </div>
+      <div class="step-row">
+        <div class="step-num">9</div>
+        <div class="step-content"><strong>Slide 25: Thanks for Coming!</strong>Close the education piece → schedule a follow-up appointment</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-card">
+    <div class="section-title">💬 About Faith — Key Points to Reinforce</div>
+    <ul class="items">
+      <li class="item"><div class="dot dot-green"></div>Originally from Conyers, Georgia</li>
+      <li class="item"><div class="dot dot-green"></div>Licensed independent broker — "I work for YOU, not the insurance company"</li>
+      <li class="item"><div class="dot dot-green"></div>In business for almost 10 years, licensed in 40+ states</li>
+      <li class="item"><div class="dot dot-green"></div>Helped 2,000+ beneficiaries navigate Medicare</li>
+    </ul>
+  </div>
+
+  <div class="speak-card">
+    <div class="speak-label">🎤 Presentation Tips</div>
+    Pause after slide 3 (the 6 questions) and ask: <em>"Which of these questions is most important to YOU today?"</em> This makes it personal and tells you where to spend more time. After slide 13, always check: <em>"Do you have Medicaid or are you on any government assistance programs?"</em> before continuing.
+  </div>
+</div>
+
+<!-- ── PANEL 1: PART A & B ─────────────────────────────────────── -->
+<div class="product-panel" id="panel1">
+  <div class="prod-header">
+    <div class="prod-icon">🏥</div>
+    <div class="prod-name">Original Medicare: Parts A & B</div>
+    <div class="prod-tagline">The foundation — every Medicare beneficiary starts here. Neither part has a maximum out-of-pocket, which is your hook for Supplement or Advantage.</div>
+    <div class="prod-tags">
+      <span class="tag" style="background:#E8F0FE;color:#1E3A5F">Part A: Hospital</span>
+      <span class="tag" style="background:#FFF3E0;color:#E65100">Part B: Outpatient</span>
+      <span class="tag" style="background:#FEF2F2;color:#CC2200">No OOP Cap</span>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" onclick="showTab('partA','tabA0')" id="tabA0">Part A (Hospital)</button>
+    <button class="tab" onclick="showTab('partA','tabA1')" id="tabA1">Part B (Outpatient)</button>
+  </div>
+
+  <!-- PART A -->
+  <div class="tab-panel visible" id="partAtabA0">
+    <div class="alert alert-blue">Part A is <strong>FREE</strong> if you've worked 40 quarters (10 years). Works with any hospital that accepts Medicare nationwide.</div>
+    <div class="section-card">
+      <div class="section-title">🏥 What Part A Covers</div>
+      <ul class="items">
+        <li class="item"><div class="dot"></div>Inpatient hospital care</li>
+        <li class="item"><div class="dot"></div>Skilled nursing facility care (post-hospital)</li>
+        <li class="item"><div class="dot"></div>Hospice care</li>
+      </ul>
+    </div>
+    <div class="section-card">
+      <div class="section-title">💰 Part A Cost Breakdown</div>
+      <table class="cost-table">
+        <tr><th>Hospital Stay</th><th>What You Owe</th><th>Total You Owe</th></tr>
+        <tr><td>Days 1–60 (deductible)</td><td class="you-owe">$1,632.00 one-time</td><td class="you-owe">$1,632</td></tr>
+        <tr><td>Days 61–90</td><td class="you-owe">$408 per day</td><td class="you-owe">$13,872 (90 days total)</td></tr>
+        <tr><td>Days 91–150 (Lifetime Reserve)</td><td class="you-owe">$816 per day</td><td class="you-owe">$62,787 (150 days total)</td></tr>
+        <tr><td>After 150 days</td><td class="you-owe">100% — YOU pay everything</td><td class="you-owe">Unlimited</td></tr>
+      </table>
+    </div>
+    <div class="alert alert-gold">⚠️ Lifetime Reserve days are used once and NEVER come back. Once they're gone, they're gone.</div>
+    <div class="alert alert-red">🚨 There is NO maximum out-of-pocket cap with Original Medicare. This is your key talking point — a long hospital stay could cost hundreds of thousands of dollars.</div>
+    <div class="speak-card">
+      <div class="speak-label">🎤 Agent Script</div>
+      "Medicare Part A covers you for a hospital stay, but it's not free after day 60. If you're in the hospital for 90 days — which happens more than people realize — you could personally owe over $13,000. And there's no cap on what you could owe. That's why most people choose to add either a Medicare Supplement or Medicare Advantage plan."
+    </div>
+  </div>
+
+  <!-- PART B -->
+  <div class="tab-panel" id="partAtabA1">
+    <div class="alert alert-blue">Part B covers outpatient services. Eligible at 65 — but you CAN delay if you're still actively working and have employer coverage.</div>
+    <div class="section-card">
+      <div class="section-title">🩺 What Part B Covers</div>
+      <ul class="items">
+        <li class="item"><div class="dot"></div>Outpatient services and doctor visits</li>
+        <li class="item"><div class="dot"></div>Durable medical equipment (wheelchairs, CPAP, etc.)</li>
+        <li class="item"><div class="dot"></div>Doctors and specialists</li>
+        <li class="item"><div class="dot"></div>Preventive services</li>
+      </ul>
+    </div>
+    <div class="section-card">
+      <div class="section-title">💰 Part B Cost Breakdown</div>
+      <table class="cost-table">
+        <tr><th>Cost Type</th><th>Amount</th><th>Notes</th></tr>
+        <tr><td>Monthly Premium</td><td class="you-owe">$174.70/month</td><td>Starting rate — higher if IRMAA applies</td></tr>
+        <tr><td>Annual Deductible</td><td class="you-owe">$240.00/year</td><td>Pay this before Medicare kicks in</td></tr>
+        <tr><td>Coinsurance</td><td class="you-owe">20% after deductible</td><td>Medicare pays 80%, you pay 20%</td></tr>
+        <tr><td>Excess Charge</td><td class="you-owe">Up to 15% extra</td><td>If doctor doesn't accept Medicare assignment</td></tr>
+      </table>
+    </div>
+    <div class="alert alert-red">🚨 Again — NO maximum out-of-pocket with Original Medicare alone. 20% of a major surgery or extended illness can be massive.</div>
+    <div class="alert alert-gold">💡 If client earns over $103,000/year (single) or $206,000 (married), they may face IRMAA surcharges — see the IRMAA tab for details.</div>
+    <div class="speak-card">
+      <div class="speak-label">🎤 Agent Script</div>
+      "Part B costs $174.70 per month and covers your doctors and outpatient services. After your $240 deductible, Medicare covers 80% — which means you're responsible for the other 20% with no cap. If you had a $50,000 procedure, that's $10,000 out of your pocket. That's why we talk about what comes next."
+    </div>
+  </div>
+</div>
+
+<!-- ── PANEL 2: IRMAA ──────────────────────────────────────────── -->
+<div class="product-panel" id="panel2">
+  <div class="prod-header">
+    <div class="prod-icon">📊</div>
+    <div class="prod-name">IRMAA — Income-Related Monthly Adjustment</div>
+    <div class="prod-tagline">Higher-income beneficiaries pay more for Part B and Part D. Started in 2007 for Part B, 2011 for Part D. Based on income from 2 years prior.</div>
+    <div class="prod-tags">
+      <span class="tag" style="background:#FEF2F2;color:#CC2200">Part B Surcharge</span>
+      <span class="tag" style="background:#FEF2F2;color:#CC2200">Part D Surcharge</span>
+      <span class="tag" style="background:#FFFBEB;color:#7a5c00">Income-Based</span>
+    </div>
+  </div>
+
+  <div class="alert alert-blue">IRMAA = "Income-Related Monthly Adjustment Amount." It's an extra charge added on top of standard Part B and Part D premiums if your Modified Adjusted Gross Income (MAGI) exceeds thresholds.</div>
+
+  <div class="section-card">
+    <div class="section-title">💵 What Counts as Eligible Income for IRMAA</div>
+    <ul class="items">
+      <li class="item"><div class="dot dot-red"></div>Wages and salaries</li>
+      <li class="item"><div class="dot dot-red"></div>Social Security benefits</li>
+      <li class="item"><div class="dot dot-red"></div>Capital gains</li>
+      <li class="item"><div class="dot dot-red"></div>Dividends and pension income</li>
+      <li class="item"><div class="dot dot-red"></div>Rental income</li>
+      <li class="item"><div class="dot dot-red"></div>Tax-deferred distributions from 401(k)s or IRAs</li>
+    </ul>
+  </div>
+
+  <div class="section-card">
+    <div class="section-title">⚡ IRMAA Key Facts</div>
+    <ul class="items">
+      <li class="item"><div class="dot dot-gold"></div>Triggers at $103,000/year individual income (2024 threshold)</li>
+      <li class="item"><div class="dot dot-gold"></div>Based on your income from 2 years prior (e.g., 2026 IRMAA uses 2024 tax return)</li>
+      <li class="item"><div class="dot dot-gold"></div>Part B IRMAA: started 2007 under Medicare Modernization Act</li>
+      <li class="item"><div class="dot dot-gold"></div>Part D IRMAA: started 2011 under the Affordable Care Act</li>
+      <li class="item"><div class="dot dot-gold"></div>You can appeal IRMAA if your income has dropped due to a life event (retirement, divorce, etc.)</li>
+    </ul>
+  </div>
+
+  <div class="alert alert-gold">💡 <strong>Big Roth IRA conversion or property sale?</strong> Warn clients that a one-time income spike can trigger IRMAA for the following 2 years — even if they're no longer earning that income.</div>
+
+  <div class="speak-card">
+    <div class="speak-label">🎤 Agent Script</div>
+    "IRMAA is basically a Medicare surcharge for higher earners. If you made over $103,000 last year individually, Medicare is going to charge you more for Part B and Part D. The number they use is actually from your tax return two years ago — so it can catch people off guard. Do you have any idea what your income looked like in the last couple of years? That'll help us know if IRMAA is something to plan for."
+  </div>
+</div>
+
+<!-- ── PANEL 3: PART D ─────────────────────────────────────────── -->
+<div class="product-panel" id="panel3">
+  <div class="prod-header">
+    <div class="prod-icon">💊</div>
+    <div class="prod-name">Part D — Prescription Drug Coverage</div>
+    <div class="prod-tagline">Standalone drug plans added to Original Medicare + Supplement, OR bundled into Medicare Advantage. Each plan has its own formulary, tiers, and rules.</div>
+    <div class="prod-tags">
+      <span class="tag" style="background:#E8F0FE;color:#1E3A5F">Formulary-Based</span>
+      <span class="tag" style="background:#FFF3E0;color:#E65100">4 Stages</span>
+      <span class="tag" style="background:#FEF2F2;color:#CC2200">Late Penalty: 1%/mo</span>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" onclick="showTab('partD','tabD0')" id="tabD0">How It Works</button>
+    <button class="tab" onclick="showTab('partD','tabD1')" id="tabD1">Plan Rules</button>
+    <button class="tab" onclick="showTab('partD','tabD2')" id="tabD2">4 Stages</button>
+  </div>
+
+  <!-- HOW IT WORKS -->
+  <div class="tab-panel visible" id="partDtabD0">
+    <div class="section-card">
+      <div class="section-title">📋 Key Facts</div>
+      <ul class="items">
+        <li class="item"><div class="dot"></div>Plans may have a monthly premium AND an annual deductible</li>
+        <li class="item"><div class="dot"></div>Benefits run on a calendar year: January 1 – December 31</li>
+        <li class="item"><div class="dot"></div>Each plan uses a <strong>Formulary</strong> — a list of covered drugs, organized into tiers</li>
+        <li class="item"><div class="dot"></div>IRMAA can add a surcharge to Part D premiums for higher earners</li>
+        <li class="item"><div class="dot"></div><strong>Late Enrollment Penalty:</strong> 1% per month you delay enrolling after you're eligible (permanent — lasts for life)</li>
+      </ul>
+    </div>
+    <div class="alert alert-red">🚨 The Part D late enrollment penalty is PERMANENT. If a client delays Part D by 12 months, they pay 12% more for their drug plan forever. Enroll on time!</div>
+    <div class="speak-card">
+      <div class="speak-label">🎤 Agent Script</div>
+      "Part D is your prescription drug coverage. You need to enroll when you're first eligible — even if you don't take any medications right now — because the late enrollment penalty is permanent. For every month you delay, you're adding 1% to your Part D premium forever. That adds up fast."
+    </div>
+  </div>
+
+  <!-- PLAN RULES -->
+  <div class="tab-panel" id="partDtabD1">
+    <div class="section-card">
+      <div class="section-title">📑 Formulary Tiers</div>
+      <div class="alert alert-blue">Most plans organize drugs into tiers with different copays. Higher tiers = higher cost to the member.</div>
+      <ul class="items">
+        <li class="item"><div class="dot dot-green"></div><strong>Tier 1:</strong> Generic drugs — lowest copay</li>
+        <li class="item"><div class="dot dot-gold"></div><strong>Tier 2:</strong> Preferred brand drugs — moderate copay</li>
+        <li class="item"><div class="dot dot-red"></div><strong>Tier 3:</strong> Non-preferred brand drugs — higher copay</li>
+        <li class="item"><div class="dot dot-red"></div><strong>Tier 4–5:</strong> Specialty drugs — highest cost</li>
+      </ul>
+    </div>
+    <div class="section-card">
+      <div class="section-title">🔒 Plan Restrictions</div>
+      <ul class="items">
+        <li class="item"><div class="dot dot-gold"></div><strong>Prior Authorization:</strong> Some drugs require the plan to approve them before you can fill the prescription. Your doctor may need to show medical necessity.</li>
+        <li class="item"><div class="dot dot-gold"></div><strong>Quantity Limits:</strong> Plans can limit how much of a medication you can get at a time.</li>
+        <li class="item"><div class="dot dot-red"></div><strong>Step Therapy:</strong> Plan requires you to try a cheaper drug first before covering the prescribed one. Very common with brand-name drugs.</li>
+      </ul>
+    </div>
+    <div class="speak-card">
+      <div class="speak-label">🎤 Agent Script</div>
+      "Before we pick a Part D plan, let's make sure your current medications are on that plan's formulary — and what tier they're in. Not every plan covers every drug. Some require prior authorization or make you try a generic first. We want to make sure your drugs are covered at a cost that works for you."
+    </div>
+  </div>
+
+  <!-- 4 STAGES -->
+  <div class="tab-panel" id="partDtabD2">
+    <div class="section-card">
+      <div class="section-title">📊 The 4 Stages of Part D Coverage</div>
+      <div class="step-flow">
+        <div class="step-row">
+          <div class="step-num" style="background:#4361ee">1</div>
+          <div class="step-content"><strong>Deductible Stage</strong>You pay 100% of drug costs until you meet the plan's annual deductible (max $545 in 2024). Some plans have $0 deductible for certain tiers.</div>
+        </div>
+        <div class="step-row">
+          <div class="step-num" style="background:#107C10">2</div>
+          <div class="step-content"><strong>Initial Coverage Stage</strong>You pay your plan's normal copay/coinsurance. Plan and you share costs until combined spending hits the coverage limit (~$5,030 in 2024).</div>
+        </div>
+        <div class="step-row">
+          <div class="step-num" style="background:#C9973F">3</div>
+          <div class="step-content"><strong>Coverage Gap ("Donut Hole")</strong>You pay 25% of drug costs for both brand and generic drugs. This stage ends once your out-of-pocket hits the catastrophic threshold (~$8,000 in 2024). Note: The coverage gap is much better than it used to be due to ACA changes.</div>
+        </div>
+        <div class="step-row">
+          <div class="step-num" style="background:#CC2200">4</div>
+          <div class="step-content"><strong>Catastrophic Coverage Stage</strong>Once you've spent ~$8,000 out-of-pocket, you pay a small copay or 5% for covered drugs for the rest of the year. Medicare covers most of the cost.</div>
+        </div>
+      </div>
+    </div>
+    <div class="speak-card">
+      <div class="speak-label">🎤 Agent Script</div>
+      "Part D has four stages. Most clients with typical prescriptions stay in Stage 1 or 2. But if you're on expensive specialty medications, you could move through stages faster. In 2025, there's actually a new $2,000 out-of-pocket cap on Part D — which is a big improvement for people with high drug costs."
+    </div>
+  </div>
+</div>
+
+<!-- ── PANEL 4: MEDICARE SUPPLEMENT ──────────────────────────────── -->
+<div class="product-panel" id="panel4">
+  <div class="prod-header">
+    <div class="prod-icon">🛡️</div>
+    <div class="prod-name">Medicare Supplement (Medigap)</div>
+    <div class="prod-tagline">Fills the gaps Original Medicare leaves behind. Standardized plans A–N. Works alongside Original Medicare — NOT Medicare Advantage.</div>
+    <div class="prod-tags">
+      <span class="tag" style="background:#E8F5E9;color:#107C10">No Networks</span>
+      <span class="tag" style="background:#E8F0FE;color:#1E3A5F">Any Medicare Doctor</span>
+      <span class="tag" style="background:#FFF3E0;color:#E65100">GI Window Critical</span>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" onclick="showTab('suppTab','tabS0')" id="tabS0">Key Rules</button>
+    <button class="tab" onclick="showTab('suppTab','tabS1')" id="tabS1">Plan Types</button>
+    <button class="tab" onclick="showTab('suppTab','tabS2')" id="tabS2">MA vs. Supplement</button>
+  </div>
+
+  <!-- KEY RULES -->
+  <div class="tab-panel visible" id="suppTabtabS0">
+    <div class="alert alert-green">✅ The 6-Month Open Enrollment Window is the most important concept in Medicare Supplement. Miss it and you may face health questions, higher premiums, or denial.</div>
+    <div class="section-card">
+      <div class="section-title">📅 6-Month Open Enrollment Period</div>
+      <ul class="items">
+        <li class="item"><div class="dot dot-green"></div>Starts when you are BOTH age 65 AND enrolled in Part B</li>
+        <li class="item"><div class="dot dot-green"></div>Lasts for 6 months — you cannot lose this window once it starts</li>
+        <li class="item"><div class="dot dot-green"></div>During this window: guaranteed acceptance, no health questions, no medical underwriting</li>
+        <li class="item"><div class="dot dot-gold"></div>Most carriers will let you <strong>"lock in" a price</strong> up to 6 months BEFORE your Part B effective date</li>
+        <li class="item"><div class="dot dot-red"></div>Once the 6-month window closes: you may face health questions, higher premiums, or be denied coverage altogether</li>
+      </ul>
+    </div>
+    <div class="alert alert-gold">💡 Enroll before your Part B start date to lock in pricing early. Don't wait — this is a one-time window you can never get back the same way.</div>
+    <div class="speak-card">
+      <div class="speak-label">🎤 Agent Script</div>
+      "Here's what I want you to understand about Medicare Supplement: you have a 6-month window when you first enroll in Part B where carriers HAVE to accept you regardless of your health history. No questions asked. After that window closes, they can ask about pre-existing conditions and potentially deny you or charge you more. So we want to make sure we get you into the right plan during that window — not after."
+    </div>
+  </div>
+
+  <!-- PLAN TYPES -->
+  <div class="tab-panel" id="suppTabtabS1">
+    <div class="section-card">
+      <div class="section-title">📋 Most Common Medigap Plans</div>
+      <ul class="items">
+        <li class="item"><div class="dot dot-green"></div><strong>Plan G</strong> — Most popular. Covers everything except the Part B deductible ($240/year). Best comprehensive coverage for new enrollees.</li>
+        <li class="item"><div class="dot dot-gold"></div><strong>Plan N</strong> — Lower premium than G. Covers most gaps but you pay up to $20 copay for doctor visits, $50 for ER. Good for healthy clients who want to save on premiums.</li>
+        <li class="item"><div class="dot dot-gold"></div><strong>High Deductible Plan G (HD-G)</strong> — Very low premium. You pay the first ~$2,800 out of pocket before Medigap kicks in. Good for healthy clients with low healthcare use.</li>
+        <li class="item"><div class="dot dot-red"></div><strong>Plan F</strong> — Most comprehensive (covers Part B deductible too) but only available to those who turned 65 before January 1, 2020. Cannot sell to new Medicare enrollees.</li>
+      </ul>
+    </div>
+    <div class="section-card">
+      <div class="section-title">🔑 Supplement Key Features</div>
+      <ul class="items">
+        <li class="item"><div class="dot"></div>Works with ANY doctor or hospital that accepts Medicare — no network restrictions</li>
+        <li class="item"><div class="dot"></div>Plans are standardized by federal law — Plan G from Company A covers same benefits as Plan G from Company B</li>
+        <li class="item"><div class="dot"></div>Premium is the only difference between carriers — shop on price</li>
+        <li class="item"><div class="dot"></div>Add a separate Part D plan for drug coverage (Supplement does NOT cover drugs)</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- MA vs SUPPLEMENT -->
+  <div class="tab-panel" id="suppTabtabS2">
+    <div class="section-card">
+      <div class="section-title">⚖️ Medicare Advantage (Part C) vs. Medicare Supplement</div>
+      <table class="cost-table">
+        <tr><th>Feature</th><th>Medicare Advantage</th><th>Medicare Supplement</th></tr>
+        <tr><td>Monthly Premium</td><td style="color:#107C10">Often $0 or low</td><td style="color:#CC2200">$100–$300+/month</td></tr>
+        <tr><td>Networks</td><td style="color:#CC2200">HMO or PPO — restricted</td><td style="color:#107C10">Any Medicare doctor nationwide</td></tr>
+        <tr><td>Out-of-Pocket Max</td><td style="color:#107C10">Yes — capped (typically $5–8K)</td><td style="color:#107C10">Very low out-of-pocket with Plan G</td></tr>
+        <tr><td>Referrals (HMO)</td><td style="color:#CC2200">May need referral for specialists</td><td style="color:#107C10">No referrals needed</td></tr>
+        <tr><td>Drug Coverage</td><td style="color:#107C10">Usually bundled in</td><td style="color:#CC2200">Need separate Part D plan</td></tr>
+        <tr><td>Extra Benefits</td><td style="color:#107C10">Dental, vision, hearing, gym</td><td style="color:#CC2200">Medical only</td></tr>
+        <tr><td>Annual Changes</td><td style="color:#CC2200">Plan benefits can change yearly</td><td style="color:#107C10">Coverage stays consistent</td></tr>
+        <tr><td>Best For</td><td>Budget-conscious, healthy, local care</td><td>Those who want predictability, travel, specialists</td></tr>
+      </table>
+    </div>
+    <div class="speak-card">
+      <div class="speak-label">🎤 Comparison Script</div>
+      "Think of it this way: Medicare Advantage is like an HMO — lower premium but you're working within a network. Medicare Supplement is like having a premium plan — higher monthly cost but you can see any Medicare doctor in the country and your out-of-pocket is very predictable. Which matters more to you — keeping your monthly costs low, or having the freedom to see any doctor?"
+    </div>
+  </div>
+</div>
+
+<!-- ── PANEL 5: ENROLLMENT WINDOWS ───────────────────────────────── -->
+<div class="product-panel" id="panel5">
+  <div class="prod-header">
+    <div class="prod-icon">📅</div>
+    <div class="prod-name">Enrollment Windows & Key Dates</div>
+    <div class="prod-tagline">Miss the right window and clients face late penalties, coverage gaps, or locked-out Medigap options. Know these cold.</div>
+    <div class="prod-tags">
+      <span class="tag" style="background:#E8F0FE;color:#1E3A5F">IEP</span>
+      <span class="tag" style="background:#E8F5E9;color:#107C10">AEP: Oct 15–Dec 7</span>
+      <span class="tag" style="background:#FFF3E0;color:#E65100">OEP: Jan 1–Mar 31</span>
+      <span class="tag" style="background:#FEF2F2;color:#CC2200">SEP</span>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" onclick="showTab('enrollTab','tabE0')" id="tabE0">Turning 65 (IEP)</button>
+    <button class="tab" onclick="showTab('enrollTab','tabE1')" id="tabE1">Annual Periods</button>
+    <button class="tab" onclick="showTab('enrollTab','tabE2')" id="tabE2">SEP Triggers</button>
+    <button class="tab" onclick="showTab('enrollTab','tabE3')" id="tabE3">T65 Action Plan</button>
+  </div>
+
+  <!-- IEP -->
+  <div class="tab-panel visible" id="enrollTabtabE0">
+    <div class="section-card">
+      <div class="section-title">🎂 Initial Enrollment Period (IEP)</div>
+      <ul class="items">
+        <li class="item"><div class="dot dot-green"></div><strong>7-month window:</strong> 3 months before the month you turn 65, the month of your birthday, and 3 months after</li>
+        <li class="item"><div class="dot dot-green"></div>Enroll in Part A and Part B during this window for no late penalties</li>
+        <li class="item"><div class="dot dot-gold"></div>If born on the 1st of the month, your Medicare starts the first of the PRIOR month</li>
+        <li class="item"><div class="dot dot-red"></div>Missing IEP without qualifying employer coverage = <strong>permanent late penalties</strong></li>
+      </ul>
+    </div>
+    <div class="alert alert-gold">⚠️ If still working at 65 with active employer coverage (20+ employee company), you can delay Part B without penalty. Confirm with HR before advising.</div>
+  </div>
+
+  <!-- ANNUAL PERIODS -->
+  <div class="tab-panel" id="enrollTabtabE1">
+    <div class="section-card">
+      <div class="section-title">📆 Annual Enrollment Period (AEP)</div>
+      <ul class="items">
+        <li class="item"><div class="dot dot-green"></div><strong>October 15 – December 7</strong> every year</li>
+        <li class="item"><div class="dot dot-green"></div>Change Medicare Advantage plans or Part D plans</li>
+        <li class="item"><div class="dot dot-green"></div>Switch from Medicare Advantage back to Original Medicare</li>
+        <li class="item"><div class="dot dot-green"></div>Changes take effect January 1</li>
+      </ul>
+    </div>
+    <div class="section-card">
+      <div class="section-title">📆 Open Enrollment Period (OEP)</div>
+      <ul class="items">
+        <li class="item"><div class="dot dot-gold"></div><strong>January 1 – March 31</strong> every year</li>
+        <li class="item"><div class="dot dot-gold"></div>Can switch Medicare Advantage plans OR drop MA and return to Original Medicare</li>
+        <li class="item"><div class="dot dot-red"></div>Cannot switch from Original Medicare to MA during OEP</li>
+        <li class="item"><div class="dot dot-red"></div>Cannot add, drop, or switch Part D during OEP alone</li>
+      </ul>
+    </div>
+    <div class="section-card">
+      <div class="section-title">📆 Medicare Supplement 6-Month OE Window</div>
+      <ul class="items">
+        <li class="item"><div class="dot dot-green"></div>One-time window starting when Part B begins — guaranteed issue, no health questions</li>
+        <li class="item"><div class="dot dot-red"></div>No annual open enrollment for Medicare Supplement — you must qualify medically after the window</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- SEP TRIGGERS -->
+  <div class="tab-panel" id="enrollTabtabE2">
+    <div class="section-card">
+      <div class="section-title">🔑 Special Enrollment Period (SEP) Triggers</div>
+      <ul class="items">
+        <li class="item"><div class="dot dot-green"></div>Losing employer/union coverage (retiring, losing job)</li>
+        <li class="item"><div class="dot dot-green"></div>Moving out of your plan's service area</li>
+        <li class="item"><div class="dot dot-green"></div>Plan leaving Medicare or losing its Medicare contract</li>
+        <li class="item"><div class="dot dot-green"></div>Qualifying for Extra Help (Low Income Subsidy)</li>
+        <li class="item"><div class="dot dot-green"></div>Entering or leaving a nursing home / long-term care facility</li>
+        <li class="item"><div class="dot dot-gold"></div>Moving to a new address where different plans are available</li>
+        <li class="item"><div class="dot dot-gold"></div>Losing Medicaid eligibility</li>
+      </ul>
+    </div>
+    <div class="alert alert-blue">📞 When a client calls with a qualifying event, act fast — SEP windows are typically 2–3 months and do not extend beyond that.</div>
+  </div>
+
+  <!-- T65 ACTION PLAN -->
+  <div class="tab-panel" id="enrollTabtabE3">
+    <div class="section-card">
+      <div class="section-title">✅ T65 Action Plan — What to Do When Someone Is Turning 65</div>
+      <div class="step-flow">
+        <div class="step-row">
+          <div class="step-num">1</div>
+          <div class="step-content"><strong>6 months before birthday:</strong> Schedule the T65 presentation. Start researching plan options for their county. Lock in Supplement pricing if going that route.</div>
+        </div>
+        <div class="step-row">
+          <div class="step-num">2</div>
+          <div class="step-content"><strong>Confirm employer coverage:</strong> Are they still working? Do they have active group insurance? If so, may delay Part B without penalty.</div>
+        </div>
+        <div class="step-row">
+          <div class="step-num">3</div>
+          <div class="step-content"><strong>Check Medicaid/LIS status:</strong> If they have Medicaid or Extra Help, the process is different — redirect to appropriate resources.</div>
+        </div>
+        <div class="step-row">
+          <div class="step-num">4</div>
+          <div class="step-content"><strong>Review income for IRMAA:</strong> If over $103K, calculate potential surcharges so there are no surprises on their first Medicare bill.</div>
+        </div>
+        <div class="step-row">
+          <div class="step-num">5</div>
+          <div class="step-content"><strong>Review current medications:</strong> Pull up SunFire or their preferred Part D tool, check drug formularies across available plans.</div>
+        </div>
+        <div class="step-row">
+          <div class="step-num">6</div>
+          <div class="step-content"><strong>MA vs. Supplement decision:</strong> Use the comparison talking points. Understand their priorities — cost vs. flexibility vs. extra benefits.</div>
+        </div>
+        <div class="step-row">
+          <div class="step-num">7</div>
+          <div class="step-content"><strong>Enroll before Part B start date:</strong> Lock in coverage so it activates exactly when Medicare begins. Follow up to confirm ID cards received.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- end overviewMode -->
+
+<!-- ══ CHECKLIST MODE ═══════════════════════════════════════════════ -->
+<div id="checklistMode" class="checklist-wrap">
+  <div class="check-progress">
+    <div class="progress-bar-wrap"><div class="progress-bar" id="progressBar" style="width:0%"></div></div>
+    <span class="progress-text" id="progressText">0 / 32</span>
+    <button class="reset-btn" onclick="resetChecklist()">Reset</button>
+  </div>
+
+  <div class="check-section">
+    <h3>📋 Before the Presentation</h3>
+    <div class="check-item" onclick="toggle(this)"><input type="checkbox"><span>Confirmed client is turning 65 within 6 months</span></div>
+    <div class="check-item" onclick="toggle(this)"><input type="checkbox"><span>Asked if they're still working / have active employer coverage</span></div>
+    <div class="check-item" onclick="toggle(this)"><input type="checkbox"><span>Checked for Medicaid or Extra Help eligibility</span></div>
+    <div class="check-item" onclick="toggle(this)"><input type="checkbox"><span>Confirmed their Part B effective date (or projected it)</span></div>
+    <div class="check-item" onclick="toggle(this)"><input type="checkbox"><span>Reviewed income for IRMAA threshold ($103K+ single)</span></div>
+    <div class="check-item" onclick="toggle(this)"><input type="checkbox"><span>Obtained current medication list</span></div>
+  </div>
+
+  <div class="check-section">
+    <h3>🎤 During the Presentation — Original Medicare</h3>
+    <div class="check-item" onclick="toggle(this)"><input type="checkbox"><span>Explained the 4 parts: A (hospital), B (outpatient), C (Advantage), D (drugs)</span></div>
+    <div class="check-item" onclick="toggle(this)"><input type="checkbox"><span>Showed Part A cost table — deductible, day 61–90 costs, lifetime reserve days</span></div>
+    <div class="check-item" onclick="toggle(this)"><input type="checkbox"><span>Explained there is NO out-of-pocket maximum with Original Medicare alone</span></div>
+    <div class="check-item" onclick="toggle(this)"><input type="checkbox"><span>Showed Part B costs — $174.70 premium, $240 deductible, 80/20 split</span></div>
+    <div class="check-item" onclick="toggle(this)"><input type="checkbox"><span>Checked: does client have Medicaid? (If yes, redirect)</span></div>
+  </div>
+
+  <div class="check-section">
+    <h3>💊 During the Presentation — IRMAA & Part D</h3>
+    <div class="check-item" onclick="toggle(this)"><input type="checkbox"><span>Explained IRMAA and asked about income levels</span></div>
+    <div class="check-item" onclick="toggle(this)"><input type="checkbox"><span>Reviewed which income types count toward IRMAA MAGI</span></div>
+    <div class="check-item" onclick="toggle(this)"><input type="checkbox"><span>Explained Part D formulary and tiers</span></div>
+    <div class="check-item" onclick="toggle(this)"><input type="checkbox"><span>Explained late enrollment penalty (1%/month, permanent)</span></div>
+    <div class="check-item" onclick="toggle(this)"><input type="checkbox"><span>Covered the 4 stages of Part D coverage</span></div>
+    <div class="check-item" onclick="toggle(this)"><input type="checkbox"><span>Discussed prior authorization and step therapy risks</span></div>
+  </div>
+
+  <div class="check-section">
+    <h3>🛡️ During the Presentation — Supplement &amp; Advantage</h3>
+    <div class="check-item" onclick="toggle(this)"><input type="checkbox"><span>Explained the 6-month Medicare Supplement Open Enrollment window</span></div>
+    <div class="check-item" onclick="toggle(this)"><input type="checkbox"><span>Explained that after the window closes, health underwriting applies</span></div>
+    <div class="check-item" onclick="toggle(this)"><input type="checkbox"><span>Reviewed top plan options: Plan G, Plan N, HD-G</span></div>
+    <div class="check-item" onclick="toggle(this)"><input type="checkbox"><span>Covered Medicare Advantage — networks, OOP max, extra benefits</span></div>
+    <div class="check-item" onclick="toggle(this)"><input type="checkbox"><span>Asked the key question: cost vs. flexibility — what matters most?</span></div>
+  </div>
+
+  <div class="check-section">
+    <h3>📅 Enrollment & Next Steps</h3>
+    <div class="check-item" onclick="toggle(this)"><input type="checkbox"><span>Explained IEP — 7-month window around 65th birthday</span></div>
+    <div class="check-item" onclick="toggle(this)"><input type="checkbox"><span>Explained AEP (Oct 15–Dec 7) for annual plan changes</span></div>
+    <div class="check-item" onclick="toggle(this)"><input type="checkbox"><span>Confirmed client's Part B start date for enrollment timing</span></div>
+    <div class="check-item" onclick="toggle(this)"><input type="checkbox"><span>Ran medication check on SunFire / quoting tool</span></div>
+    <div class="check-item" onclick="toggle(this)"><input type="checkbox"><span>Presented plan recommendation with premium comparison</span></div>
+    <div class="check-item" onclick="toggle(this)"><input type="checkbox"><span>Submitted enrollment (if client was ready)</span></div>
+    <div class="check-item" onclick="toggle(this)"><input type="checkbox"><span>Scheduled follow-up to confirm ID cards and answer questions</span></div>
+    <div class="check-item" onclick="toggle(this)"><input type="checkbox"><span>Added client to CRM with Medicare effective date note</span></div>
+  </div>
+</div>
+
+</div><!-- end .main -->
+
+<div class="footer">Faith Insurance Solutions · T65 Medicare Presentation Guide · 813-397-8750</div>
+
+<script>
+// ── Mode toggle ────────────────────────────────────────────────────
+function setMode(m){
+  const ov=document.getElementById('overviewMode');
+  const cl=document.getElementById('checklistMode');
+  const ob=document.getElementById('modeOverviewBtn');
+  const cb=document.getElementById('modeChecklistBtn');
+  if(m==='overview'){
+    ov.style.display='block';cl.classList.remove('visible');
+    ob.style.background='rgba(255,255,255,.35)';
+    cb.style.background='rgba(255,255,255,.15)';
+  } else {
+    ov.style.display='none';cl.classList.add('visible');
+    cb.style.background='rgba(255,255,255,.35)';
+    ob.style.background='rgba(255,255,255,.15)';
+  }
+}
+
+// ── Product rail ───────────────────────────────────────────────────
+function showProduct(n){
+  document.querySelectorAll('.product-panel').forEach((p,i)=>{
+    p.classList.toggle('visible',i===n);
+  });
+  document.querySelectorAll('.prod-btn').forEach((b,i)=>{
+    b.classList.toggle('active',i===n);
+  });
+}
+
+// ── Sub-tabs ───────────────────────────────────────────────────────
+function showTab(group, activeId){
+  // find all tab-panels in the same panel
+  const activeEl = document.getElementById(group+activeId);
+  if(!activeEl) return;
+  const parent = activeEl.closest('.product-panel');
+  if(!parent) return;
+  parent.querySelectorAll('.tab-panel').forEach(p=>{
+    p.classList.remove('visible');
+  });
+  activeEl.classList.add('visible');
+  // update tab buttons
+  parent.querySelectorAll('.tab').forEach(t=>{
+    t.classList.remove('active');
+  });
+  parent.querySelector('#'+activeId)?.classList.add('active');
+}
+
+// ── Checklist ──────────────────────────────────────────────────────
+const STORAGE_KEY = 't65_checklist';
+function loadChecklist(){
+  try{
+    const saved=JSON.parse(localStorage.getItem(STORAGE_KEY)||'{}');
+    document.querySelectorAll('.check-item').forEach((item,i)=>{
+      if(saved[i]){item.querySelector('input').checked=true;item.classList.add('done');}
+    });
+    updateProgress();
+  }catch(e){}
+}
+function saveChecklist(){
+  const data={};
+  document.querySelectorAll('.check-item').forEach((item,i)=>{
+    if(item.querySelector('input').checked) data[i]=true;
+  });
+  try{localStorage.setItem(STORAGE_KEY,JSON.stringify(data));}catch(e){}
+}
+function toggle(item){
+  const cb=item.querySelector('input');
+  cb.checked=!cb.checked;
+  item.classList.toggle('done',cb.checked);
+  updateProgress();
+  saveChecklist();
+}
+function updateProgress(){
+  const all=document.querySelectorAll('.check-item');
+  const done=document.querySelectorAll('.check-item.done');
+  const pct=all.length?Math.round(done.length/all.length*100):0;
+  document.getElementById('progressBar').style.width=pct+'%';
+  document.getElementById('progressText').textContent=done.length+' / '+all.length;
+}
+function resetChecklist(){
+  if(!confirm('Reset all checklist items?')) return;
+  document.querySelectorAll('.check-item').forEach(item=>{
+    item.querySelector('input').checked=false;
+    item.classList.remove('done');
+  });
+  updateProgress();
+  try{localStorage.removeItem(STORAGE_KEY);}catch(e){}
+}
+
+loadChecklist();
+</script>
+</body>
+</html>

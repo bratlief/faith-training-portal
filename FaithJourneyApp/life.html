@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Life Insurance — Faith Insurance Training</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#1E3A5F">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;background:#F0F4F8;color:#1a1a1a;min-height:100vh}
+.topbar{background:#1E3A5F;color:white;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.topbar-left{display:flex;align-items:center;gap:14px}
+.back-btn{color:white;text-decoration:none;font-size:13px;opacity:.8;white-space:nowrap;background:none;border:none;cursor:pointer;padding:0}
+.topbar-title{font-size:16px;font-weight:700}
+.product-rail{background:white;border-bottom:1px solid #dde3f5;padding:12px 20px;overflow-x:auto;display:flex;gap:8px;align-items:center}
+.prod-btn{padding:8px 16px;border-radius:20px;border:2px solid #C8D5F8;background:#F0F4FF;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;color:#1E3A5F;transition:all .15s}
+.prod-btn.active{background:#1E3A5F;border-color:#1E3A5F;color:white}
+.prod-btn:hover:not(.active){background:#E2EAFF;border-color:#4361ee}
+.main{max-width:1000px;margin:0 auto;padding:20px}
+.product-panel{display:none}
+.product-panel.visible{display:block}
+.prod-header{background:white;border-radius:14px;padding:20px 24px 16px;margin-bottom:16px;box-shadow:0 2px 12px rgba(0,0,0,.07)}
+.prod-icon{font-size:32px;margin-bottom:8px}
+.prod-name{font-size:22px;font-weight:800;color:#1E3A5F}
+.prod-tagline{font-size:13px;color:#666;margin-top:4px;line-height:1.5}
+.prod-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.tag{font-size:10px;padding:3px 10px;border-radius:20px;font-weight:700}
+.section-card{background:white;border-radius:12px;padding:18px 20px;margin-bottom:12px;box-shadow:0 1px 8px rgba(0,0,0,.06)}
+.section-title{font-size:13px;font-weight:700;color:#1E3A5F;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.script-block{background:#F0F7FF;border-left:4px solid #4361ee;border-radius:0 10px 10px 0;padding:14px 18px;margin-bottom:10px}
+.script-label{font-size:10px;font-weight:800;color:#4361ee;text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px}
+.script-text{font-size:14px;line-height:1.7;color:#1a1a1a;font-style:italic}
+.script-text strong{font-style:normal;color:#1E3A5F}
+.note-block{background:#FFFBEB;border-left:4px solid #C9973F;border-radius:0 10px 10px 0;padding:12px 16px;margin-bottom:10px;font-size:13px;line-height:1.6;color:#7a5c00}
+.note-label{font-size:10px;font-weight:800;color:#C9973F;text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px}
+.alert{border-radius:10px;padding:12px 16px;font-size:13px;line-height:1.6;margin-bottom:12px;font-weight:600}
+.alert-blue{background:#EFF6FF;border-left:4px solid #1E3A5F;color:#1E3A5F}
+.alert-green{background:#F0FFF4;border-left:4px solid #107C10;color:#064e17}
+.alert-red{background:#FEF2F2;border-left:4px solid #CC2200;color:#7a0000}
+.step-flow{display:flex;flex-direction:column;gap:0}
+.step-row{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid #eef2ff}
+.step-row:last-child{border-bottom:none}
+.step-num{width:32px;height:32px;border-radius:50%;background:#1E3A5F;color:white;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px}
+.step-content{flex:1;font-size:13px;line-height:1.6}
+.step-content strong{color:#1E3A5F;display:block;font-size:12px;margin-bottom:4px;text-transform:uppercase;letter-spacing:.3px}
+.obj-card{background:white;border-radius:12px;margin-bottom:12px;box-shadow:0 1px 8px rgba(0,0,0,.06);overflow:hidden}
+.obj-header{background:#FEF2F2;padding:12px 16px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:700;color:#7a0000}
+.obj-header:hover{background:#FEE2E2}
+.obj-arrow{font-size:12px;transition:transform .2s}
+.obj-body{display:none;padding:14px 16px;border-top:1px solid #FEE2E2}
+.obj-body.open{display:block}
+.product-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.product-card{background:#F8F9FF;border-radius:12px;padding:16px;border:2px solid #dde3f5}
+.product-card-title{font-size:14px;font-weight:800;color:#1E3A5F;margin-bottom:6px}
+.product-card-sub{font-size:11px;color:#888;margin-bottom:10px;font-weight:600;text-transform:uppercase}
+.product-card ul{list-style:none;display:flex;flex-direction:column;gap:5px}
+.product-card li{font-size:12px;color:#333;display:flex;gap:6px;align-items:flex-start}
+.product-card li::before{content:"•";color:#1E3A5F;font-weight:700;flex-shrink:0}
+.carrier-row{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #F1F5F9;font-size:13px}
+.carrier-row:last-child{border-bottom:none}
+.carrier-name{font-weight:700;color:#1E3A5F;min-width:160px}
+.items{list-style:none;display:flex;flex-direction:column;gap:7px}
+.item{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;line-height:1.55;padding:9px 12px;border-radius:8px;background:#F8F9FF}
+.item:nth-child(even){background:#F3F5FF}
+.dot{width:7px;height:7px;border-radius:50%;background:#1E3A5F;flex-shrink:0;margin-top:5px}
+.footer{text-align:center;padding:20px;font-size:11px;color:#aaa}
+@media(max-width:600px){.main{padding:12px}.product-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-left">
+    <button class="back-btn" onclick="location.href='index.html'">← Portal</button>
+    <span class="topbar-title">🛡️ Life Insurance</span>
+  </div>
+  <div style="display:flex;gap:8px">
+    <button onclick="location.href='resources.html'" style="padding:6px 14px;border-radius:20px;border:none;background:rgba(255,255,255,.2);color:white;font-size:12px;font-weight:700;cursor:pointer">🔗 Resources</button>
+  </div>
+</div>
+
+<div class="product-rail">
+  <button class="prod-btn active" onclick="showProduct(0)" id="pb0">Overview</button>
+  <button class="prod-btn" onclick="showProduct(1)" id="pb1">📦 Products</button>
+  <button class="prod-btn" onclick="showProduct(2)" id="pb2">📞 Process & Scripts</button>
+  <button class="prod-btn" onclick="showProduct(3)" id="pb3">🛡️ Objections</button>
+  <button class="prod-btn" onclick="showProduct(4)" id="pb4" style="background:#FFF8E1;border-color:#F6C90E;color:#7a5c00">🏠 Internal Team</button>
+</div>
+
+<div class="main">
+
+<!-- ── PANEL 0: OVERVIEW ──────────────────────────────────────────── -->
+<div class="product-panel visible" id="panel0">
+  <div class="prod-header">
+    <div class="prod-icon">🛡️</div>
+    <div class="prod-name">Life Insurance</div>
+    <div class="prod-tagline">Life insurance is a natural add-on to every health conversation. Most clients need it and haven't been asked recently — always work it into your Needs Analysis.</div>
+    <div class="prod-tags">
+      <span class="tag" style="background:#DBEAFE;color:#1E40AF">Term Life</span>
+      <span class="tag" style="background:#F3E8FF;color:#6B21A8">Whole Life</span>
+      <span class="tag" style="background:#DCFCE7;color:#14532D">IUL</span>
+      <span class="tag" style="background:#FEF3C7;color:#92400E">Final Expense</span>
+    </div>
+  </div>
+
+  <div class="section-card">
+    <div class="section-title">🎯 Why Sell Life Insurance?</div>
+    <div class="alert alert-blue">Life insurance is one of the highest-commission products you'll sell. A single term life policy can pay more commission than months of health renewals — and the cross-sell is natural because you're already on the phone.</div>
+    <ul class="items">
+      <li class="item"><div class="dot"></div>Most people you talk to don't have enough life insurance — or any at all</li>
+      <li class="item"><div class="dot"></div>The question is easy and non-pushy: "Do you have any life insurance in place?" — always ask it</li>
+      <li class="item"><div class="dot"></div>Life insurance is not income-dependent the same way health is — almost everyone qualifies for something</li>
+      <li class="item"><div class="dot"></div>Cross-sell on every health call — it adds income without adding leads</li>
+    </ul>
+  </div>
+
+  <div class="section-card">
+    <div class="section-title">🏢 Our Life Insurance Carriers</div>
+    <div class="carrier-row">
+      <div class="carrier-name">Mutual of Omaha</div>
+      <div style="font-size:12px;color:#555">Term, whole life, final expense — flagship carrier. Excellent underwriting and fast issue.</div>
+    </div>
+    <div class="carrier-row">
+      <div class="carrier-name">AIG / Corebridge</div>
+      <div style="font-size:12px;color:#555">Term and permanent life. Competitive rates for healthy clients.</div>
+    </div>
+    <div class="carrier-row">
+      <div class="carrier-name">Transamerica</div>
+      <div style="font-size:12px;color:#555">Term and permanent life. Good for clients with some health history.</div>
+    </div>
+    <div class="carrier-row">
+      <div class="carrier-name">North American</div>
+      <div style="font-size:12px;color:#555">IUL and indexed products. Strong for wealth accumulation cases.</div>
+    </div>
+    <div style="margin-top:10px">
+      <div class="note-block"><div class="note-label">💡 More Carriers</div>Check Pipeline Quote for additional carrier options — the list above covers your primary carriers but Pipeline Quote shows the full market.</div>
+    </div>
+  </div>
+
+  <div class="section-card">
+    <div class="section-title">❓ When to Bring Up Life Insurance</div>
+    <div class="step-flow">
+      <div class="step-row">
+        <div class="step-num">1</div>
+        <div class="step-content"><strong>End of Every Needs Analysis</strong>"One last thing while I have you — do you currently have any life insurance in place?" — ask this on every single call, no exceptions.</div>
+      </div>
+      <div class="step-row">
+        <div class="step-num">2</div>
+        <div class="step-content"><strong>When Client Mentions Family</strong>If they mention a spouse, kids, or dependents, that's a trigger. "With a family depending on you, life insurance is something worth talking about..."</div>
+      </div>
+      <div class="step-row">
+        <div class="step-num">3</div>
+        <div class="step-content"><strong>Client is a Small Business Owner</strong>Key person insurance, buy-sell agreements, and executive benefits — life insurance has a natural business angle.</div>
+      </div>
+      <div class="step-row">
+        <div class="step-num">4</div>
+        <div class="step-content"><strong>Client is 50+</strong>Final expense and guaranteed-issue products become more relevant. Don't skip this conversation with older clients — it's often easier, not harder.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── PANEL 1: PRODUCTS ──────────────────────────────────────────── -->
+<div class="product-panel" id="panel1">
+  <div class="prod-header">
+    <div class="prod-icon">📦</div>
+    <div class="prod-name">Life Insurance Products</div>
+    <div class="prod-tagline">Know the difference between each type before you're on a call. Clients will ask — and the right answer helps you recommend the right product.</div>
+  </div>
+
+  <div class="section-card">
+    <div class="section-title">📊 Product Comparison at a Glance</div>
+    <table style="width:100%;border-collapse:collapse;font-size:13px">
+      <thead>
+        <tr style="background:#F8FAFC">
+          <th style="text-align:left;padding:8px 10px;border-bottom:2px solid #E2E8F0;color:#1E3A5F">Product</th>
+          <th style="text-align:left;padding:8px 10px;border-bottom:2px solid #E2E8F0;color:#1E3A5F">Coverage Period</th>
+          <th style="text-align:left;padding:8px 10px;border-bottom:2px solid #E2E8F0;color:#1E3A5F">Cash Value</th>
+          <th style="text-align:left;padding:8px 10px;border-bottom:2px solid #E2E8F0;color:#1E3A5F">Best For</th>
+          <th style="text-align:left;padding:8px 10px;border-bottom:2px solid #E2E8F0;color:#1E3A5F">Cost</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td style="padding:8px 10px;border-bottom:1px solid #F1F5F9;font-weight:700">Term Life</td><td style="padding:8px 10px;border-bottom:1px solid #F1F5F9">10, 20, 30 yrs</td><td style="padding:8px 10px;border-bottom:1px solid #F1F5F9">No</td><td style="padding:8px 10px;border-bottom:1px solid #F1F5F9">Income replacement, mortgage protection, young families</td><td style="padding:8px 10px;border-bottom:1px solid #F1F5F9">Lowest</td></tr>
+        <tr style="background:#F8FAFC"><td style="padding:8px 10px;border-bottom:1px solid #F1F5F9;font-weight:700">Whole Life</td><td style="padding:8px 10px;border-bottom:1px solid #F1F5F9">Lifetime</td><td style="padding:8px 10px;border-bottom:1px solid #F1F5F9">Yes (guaranteed)</td><td style="padding:8px 10px;border-bottom:1px solid #F1F5F9">Permanent protection, estate planning, final expense</td><td style="padding:8px 10px;border-bottom:1px solid #F1F5F9">High</td></tr>
+        <tr><td style="padding:8px 10px;border-bottom:1px solid #F1F5F9;font-weight:700">IUL</td><td style="padding:8px 10px;border-bottom:1px solid #F1F5F9">Lifetime</td><td style="padding:8px 10px;border-bottom:1px solid #F1F5F9">Yes (indexed)</td><td style="padding:8px 10px;border-bottom:1px solid #F1F5F9">Wealth accumulation, tax-free retirement income</td><td style="padding:8px 10px;border-bottom:1px solid #F1F5F9">Medium-High</td></tr>
+        <tr style="background:#F8FAFC"><td style="padding:8px 10px;border-bottom:1px solid #F1F5F9;font-weight:700">Final Expense</td><td style="padding:8px 10px;border-bottom:1px solid #F1F5F9">Lifetime</td><td style="padding:8px 10px;border-bottom:1px solid #F1F5F9">Yes (small)</td><td style="padding:8px 10px;border-bottom:1px solid #F1F5F9">Ages 50–85, burial costs, simplified underwriting</td><td style="padding:8px 10px;border-bottom:1px solid #F1F5F9">Medium</td></tr>
+        <tr><td style="padding:8px 10px;font-weight:700">GUL</td><td style="padding:8px 10px">Lifetime</td><td style="padding:8px 10px">Minimal</td><td style="padding:8px 10px">Permanent protection at lower cost than whole life</td><td style="padding:8px 10px">Medium</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="section-card">
+    <div class="section-title">📋 Term Life — Deep Dive</div>
+    <div class="product-grid">
+      <div class="product-card">
+        <div class="product-card-title">✅ Best For</div>
+        <ul>
+          <li>Young families (25–45)</li>
+          <li>Mortgage protection</li>
+          <li>Income replacement</li>
+          <li>Budget-conscious buyers</li>
+          <li>Business loan protection</li>
+        </ul>
+      </div>
+      <div class="product-card">
+        <div class="product-card-title">⚠️ Watch Out For</div>
+        <ul>
+          <li>Coverage expires — doesn't build value</li>
+          <li>Premiums increase dramatically at renewal</li>
+          <li>Uninsurable if health declines at renewal</li>
+          <li>May not cover final expense needs</li>
+        </ul>
+      </div>
+    </div>
+    <div class="note-block">
+      <div class="note-label">💡 Quoting Tip</div>
+      Face amount and term length drive price. For a family with a mortgage and kids, $500K / 20-year term is the starting point. Use Pipeline Quote to compare rates across Mutual of Omaha, AIG, Transamerica, and North American.
+    </div>
+  </div>
+
+  <div class="section-card">
+    <div class="section-title">📋 Final Expense — Deep Dive</div>
+    <div class="product-grid">
+      <div class="product-card">
+        <div class="product-card-title">✅ Best For</div>
+        <ul>
+          <li>Ages 50–85</li>
+          <li>$5K–$25K face amounts</li>
+          <li>No medical exam required</li>
+          <li>Simplified underwriting</li>
+          <li>Guaranteed issue options for uninsurables</li>
+        </ul>
+      </div>
+      <div class="product-card">
+        <div class="product-card-title">⚠️ Watch Out For</div>
+        <ul>
+          <li>Graded death benefit on guaranteed issue (2-year wait)</li>
+          <li>Higher cost per dollar of coverage vs. term</li>
+          <li>Face amounts too small for income replacement</li>
+        </ul>
+      </div>
+    </div>
+    <div class="note-block">
+      <div class="note-label">💡 Key Pitch</div>
+      "The average funeral today costs $10,000–$15,000. Most people don't have that set aside, and when it happens, it falls on their family. Final expense insurance makes sure your family never has to scramble." — Mutual of Omaha is your go-to carrier for final expense.
+    </div>
+  </div>
+
+  <div class="section-card">
+    <div class="section-title">📋 IUL — Deep Dive</div>
+    <div class="alert alert-blue">IUL (Indexed Universal Life) is a more complex product. Learn the basics but don't try to sell it until you've done a few term and final expense cases first.</div>
+    <div class="product-grid">
+      <div class="product-card">
+        <div class="product-card-title">✅ Best For</div>
+        <ul>
+          <li>Higher-income earners (maxing 401k)</li>
+          <li>Tax-free retirement income planning</li>
+          <li>Business owners</li>
+          <li>Long-term wealth accumulation</li>
+        </ul>
+      </div>
+      <div class="product-card">
+        <div class="product-card-title">Key Points</div>
+        <ul>
+          <li>Cash value grows tied to market index (S&P 500)</li>
+          <li>Floor protects against market losses (typically 0%)</li>
+          <li>Cap limits upside (typically 10–12%)</li>
+          <li>Loans against cash value are tax-free</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── PANEL 2: PROCESS & SCRIPTS ────────────────────────────────── -->
+<div class="product-panel" id="panel2">
+  <div class="prod-header">
+    <div class="prod-icon">📞</div>
+    <div class="prod-name">Life Insurance Process & Scripts</div>
+    <div class="prod-tagline">Life insurance is a discovery-first sale. Find the need, then present the solution. Never lead with price.</div>
+  </div>
+
+  <div class="section-card" style="border-left:4px solid #22C55E">
+    <div class="section-title">① Cross-Sell Discovery (During Health Call)</div>
+    <div class="script-block">
+      <div class="script-label">🎤 The Ask</div>
+      <div class="script-text">"One last thing while I have you — do you currently have any life insurance in place?"</div>
+    </div>
+    <div class="script-block">
+      <div class="script-label">🎤 If They Have Some Coverage</div>
+      <div class="script-text">"Great — do you know how much coverage you have and who it's through? The reason I ask is a lot of people have a small policy through work that they'd lose if they changed jobs, or they have term coverage that's about to expire. I just want to make sure you have the right amount in place. Would you be open to a quick review?"</div>
+    </div>
+    <div class="script-block">
+      <div class="script-label">🎤 If They Have No Coverage</div>
+      <div class="script-text">"That's actually really common — and it's worth looking at while we're already talking. Life insurance is a lot more affordable than most people think. Can I ask — do you have anyone depending on your income? ... [Yes] Then let me show you a couple quick options. It'll only take a few minutes and there's no commitment."</div>
+    </div>
+  </div>
+
+  <div class="section-card" style="border-left:4px solid #3B82F6">
+    <div class="section-title">② Life Insurance Needs Analysis</div>
+    <div class="script-block">
+      <div class="script-label">🎤 Discovery Questions</div>
+      <div class="script-text">"Let me ask you a few quick questions so I can find the right fit. <strong>How old are you?</strong> ... <strong>Do you use tobacco products?</strong> ... <strong>Any significant health conditions?</strong> ... <strong>Do you have a spouse or dependents?</strong> ... <strong>Do you have a mortgage or any major debts?</strong> ... <strong>If something happened to you, how long would your family need to replace your income?</strong>"</div>
+    </div>
+    <div class="note-block">
+      <div class="note-label">💡 Coverage Rule of Thumb</div>
+      10–12x annual income is the standard recommendation for income replacement. For a $60K/year earner, that's $600K–$720K. Always anchor high, then work down to their budget.
+    </div>
+  </div>
+
+  <div class="section-card" style="border-left:4px solid #8B5CF6">
+    <div class="section-title">③ Presentation</div>
+    <div class="script-block">
+      <div class="script-label">🎤 Present the Option</div>
+      <div class="script-text">"Based on what you've told me, I'd recommend looking at a <strong>[term/whole/final expense]</strong> policy. Here's what I found — <strong>[Carrier]</strong> is offering <strong>$[face amount]</strong> in coverage for <strong>$[premium]/month</strong>. That's about <strong>$[daily cost]</strong> per day — less than a cup of coffee — to make sure your family is protected if anything ever happened to you. Does that sound reasonable?"</div>
+    </div>
+    <div class="note-block">
+      <div class="note-label">💡 Break It Down</div>
+      Monthly premiums feel bigger than daily costs. $25/month = $0.83/day. Always convert to daily cost — it makes the price feel trivial compared to the coverage.
+    </div>
+  </div>
+
+  <div class="section-card" style="border-left:4px solid #EF4444">
+    <div class="section-title">④ Close</div>
+    <div class="script-block">
+      <div class="script-label">🎤 Primary Close</div>
+      <div class="script-text">"This is a great fit for what you're looking for. The application takes about 5 minutes — we can complete it right now while I have everything in front of me. <strong>What's the best payment method for you?</strong>"</div>
+    </div>
+    <div class="script-block">
+      <div class="script-label">🎤 Urgency Close</div>
+      <div class="script-text">"The one thing I'd mention is that coverage is based on your health today. The rates I'm quoting you right now are locked in at your current health status. If anything changes health-wise before you apply, the rate could go up — or coverage could be declined. That's why I always say: the best time to lock in life insurance is today."</div>
+    </div>
+  </div>
+
+  <div class="section-card">
+    <div class="section-title">📋 Life Insurance Underwriting — What to Know</div>
+    <ul class="items">
+      <li class="item"><div class="dot"></div><strong>Simplified Issue</strong> — A few health questions, no medical exam. Most final expense and some term policies. Fast approval (same day to 48 hours).</li>
+      <li class="item"><div class="dot"></div><strong>Fully Underwritten</strong> — Medical exam + health history review. Required for larger face amounts. Best rates, but takes 2–6 weeks.</li>
+      <li class="item"><div class="dot"></div><strong>Guaranteed Issue</strong> — No health questions, no exam. Anyone qualifies. 2-year graded death benefit. Last resort for uninsurable clients.</li>
+      <li class="item"><div class="dot"></div><strong>Tobacco rates</strong> — Smokers pay 2–4x more. Tobacco-free for 12+ months = preferred rates. Always ask.</li>
+      <li class="item"><div class="dot"></div><strong>Age buckets</strong> — Rates increase at each birthday. Apply sooner rather than later if someone is close to their next birthday.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ── PANEL 3: OBJECTIONS ────────────────────────────────────────── -->
+<div class="product-panel" id="panel3">
+  <div class="prod-header">
+    <div class="prod-icon">🛡️</div>
+    <div class="prod-name">Life Insurance Objections</div>
+    <div class="prod-tagline">Life insurance objections are usually about price or procrastination — not actual opposition to coverage. Find the real concern and address it.</div>
+  </div>
+
+  <div class="alert alert-blue" style="margin-bottom:12px">💡 Formula: <strong>Acknowledge → Clarify → Reframe → Ask</strong></div>
+
+  <div class="obj-card" style="margin-top:0">
+    <div class="obj-header" onclick="toggleObj(this)" style="border-radius:10px 10px 0 0">"I can't afford life insurance." <span class="obj-arrow">▼</span></div>
+    <div class="obj-body">
+      <div class="script-block">
+        <div class="script-label">🎤 Rebuttal</div>
+        <div class="script-text">"I completely understand — and that's actually the most common thing I hear. The good news is most people are shocked by how affordable it is. We're talking about $15–$30 a month for a healthy person your age — that's less than one dinner out. Can I just show you a quick number? If it doesn't work for your budget, no harm done."</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="obj-card">
+    <div class="obj-header" onclick="toggleObj(this)">"I have coverage through my job." <span class="obj-arrow">▼</span></div>
+    <div class="obj-body">
+      <div class="script-block">
+        <div class="script-label">🎤 Rebuttal</div>
+        <div class="script-text">"That's a great start — but here's something to think about: employer coverage typically ends the day you leave that job. If you change jobs, get laid off, or retire, you could find yourself uninsured at a time in your life when coverage is more expensive to get. Having your own policy guarantees that you're covered no matter what happens at work. How much coverage does your employer policy have?"</div>
+      </div>
+      <div class="note-block">
+        <div class="note-label">💡 Tip</div>
+        Most group life is 1–2x salary — far below the 10–12x recommendation. Point this out: "Even with your employer coverage, you'd still have a gap. Let me show you what it would cost to bridge that."
+      </div>
+    </div>
+  </div>
+
+  <div class="obj-card">
+    <div class="obj-header" onclick="toggleObj(this)">"I'm healthy — I don't need it yet." <span class="obj-arrow">▼</span></div>
+    <div class="obj-body">
+      <div class="script-block">
+        <div class="script-label">🎤 Rebuttal</div>
+        <div class="script-text">"Actually, being healthy is exactly why you should get it now — and I mean today if possible. The rates I'm quoting you right now are based on your current health. Life insurance underwriting looks at your health history, and the older you get, the more likely something comes up that affects your rates — or your ability to qualify at all. The cheapest, most accessible life insurance you'll ever be able to get is the policy you buy when you're young and healthy."</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="obj-card">
+    <div class="obj-header" onclick="toggleObj(this)">"I need to think about it." <span class="obj-arrow">▼</span></div>
+    <div class="obj-body">
+      <div class="script-block">
+        <div class="script-label">🎤 Rebuttal</div>
+        <div class="script-text">"I hear you — what is it specifically you want to think through? Because if it's about the cost, I can look at smaller amounts that fit better. If it's about which type is right, I can walk you through that in two minutes. The only thing I'd caution is: life insurance is one of those things people put off, and then something happens. I've had clients call me after a diagnosis and they couldn't get covered. I'd hate for that to be you. What's the specific hesitation?"</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="obj-card">
+    <div class="obj-header" onclick="toggleObj(this)">"I already have enough saved / I'm self-insured." <span class="obj-arrow">▼</span></div>
+    <div class="obj-body">
+      <div class="script-block">
+        <div class="script-label">🎤 Rebuttal</div>
+        <div class="script-text">"That's great — and I'm not going to argue with having savings. But here's a question: if something happened to you tomorrow, would your savings fully replace your income for 10–20 years for your family, pay off your mortgage, cover your kids' college, and still have money left over? For most people, even with savings, the answer is no. Life insurance is the one tool that can do all of that at a fraction of the cost of self-insuring."</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="obj-card">
+    <div class="obj-header" onclick="toggleObj(this)">"I have a pre-existing condition — I won't qualify." <span class="obj-arrow">▼</span></div>
+    <div class="obj-body">
+      <div class="script-block">
+        <div class="script-label">🎤 Rebuttal</div>
+        <div class="script-text">"A lot of people assume that, but there are more options than people realize. For simplified issue and final expense products, many health conditions are not automatic declines. And for guaranteed issue products, there are literally no health questions — you cannot be turned down. Let me ask you about your specific situation and I'll tell you exactly what we can do for you."</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── PANEL 4: INTERNAL TEAM ─────────────────────────────────────── -->
+<div class="product-panel" id="panel4">
+  <div class="prod-header">
+    <div class="prod-icon">🏠</div>
+    <div class="prod-name">Faith Insurance — Internal Team</div>
+    <div class="prod-tagline">Life insurance commissions, team expectations, and internal processes. Internal use only.</div>
+    <div class="prod-tags">
+      <span class="tag" style="background:#FEF9C3;color:#713F12">Internal Only</span>
+    </div>
+  </div>
+
+  <div id="pin-lock-li" style="background:#fff;border:2px solid #F6C90E;border-radius:14px;padding:36px;text-align:center;max-width:380px;margin:32px auto">
+    <div style="font-size:2rem;margin-bottom:8px">🔒</div>
+    <div style="font-weight:700;font-size:16px;margin-bottom:6px;color:#1E3A5F">Internal Team Access</div>
+    <div style="font-size:13px;color:#666;margin-bottom:20px">Enter your 4-digit PIN to continue</div>
+    <input id="pin-input-li" type="password" inputmode="numeric" maxlength="4" placeholder="••••"
+      style="width:120px;text-align:center;font-size:24px;letter-spacing:8px;border:2px solid #ddd;border-radius:10px;padding:10px;outline:none"
+      onkeydown="if(event.key==='Enter')checkPinLi()">
+    <br><br>
+    <button onclick="checkPinLi()" style="background:#1E3A5F;color:white;border:none;border-radius:10px;padding:10px 28px;font-size:14px;font-weight:700;cursor:pointer">Unlock →</button>
+    <div id="pin-error-li" style="color:#DC2626;font-size:12px;margin-top:10px;display:none">Incorrect PIN. Try again.</div>
+  </div>
+
+  <div id="internal-content-li" style="display:none">
+    <div class="section-card">
+      <div class="section-title">💰 Life Insurance Commission Structure</div>
+      <div class="alert alert-blue">Update with your actual commission rates and payment schedule.</div>
+      <table style="width:100%;border-collapse:collapse;font-size:13px">
+        <thead>
+          <tr style="background:#F8FAFC">
+            <th style="text-align:left;padding:8px 10px;border-bottom:2px solid #E2E8F0;color:#1E3A5F">Product</th>
+            <th style="text-align:left;padding:8px 10px;border-bottom:2px solid #E2E8F0;color:#1E3A5F">Carrier</th>
+            <th style="text-align:left;padding:8px 10px;border-bottom:2px solid #E2E8F0;color:#1E3A5F">Commission</th>
+            <th style="text-align:left;padding:8px 10px;border-bottom:2px solid #E2E8F0;color:#1E3A5F">Chargeback</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td style="padding:8px 10px;border-bottom:1px solid #F1F5F9">Term Life</td><td style="padding:8px 10px;border-bottom:1px solid #F1F5F9">Mutual of Omaha</td><td style="padding:8px 10px;border-bottom:1px solid #F1F5F9">[Add rate]</td><td style="padding:8px 10px;border-bottom:1px solid #F1F5F9">[Add period]</td></tr>
+          <tr style="background:#F8FAFC"><td style="padding:8px 10px;border-bottom:1px solid #F1F5F9">Term Life</td><td style="padding:8px 10px;border-bottom:1px solid #F1F5F9">AIG</td><td style="padding:8px 10px;border-bottom:1px solid #F1F5F9">[Add rate]</td><td style="padding:8px 10px;border-bottom:1px solid #F1F5F9">[Add period]</td></tr>
+          <tr><td style="padding:8px 10px;border-bottom:1px solid #F1F5F9">Term Life</td><td style="padding:8px 10px;border-bottom:1px solid #F1F5F9">Transamerica</td><td style="padding:8px 10px;border-bottom:1px solid #F1F5F9">[Add rate]</td><td style="padding:8px 10px;border-bottom:1px solid #F1F5F9">[Add period]</td></tr>
+          <tr style="background:#F8FAFC"><td style="padding:8px 10px;border-bottom:1px solid #F1F5F9">IUL</td><td style="padding:8px 10px;border-bottom:1px solid #F1F5F9">North American</td><td style="padding:8px 10px;border-bottom:1px solid #F1F5F9">[Add rate]</td><td style="padding:8px 10px;border-bottom:1px solid #F1F5F9">[Add period]</td></tr>
+          <tr><td style="padding:8px 10px">Final Expense</td><td style="padding:8px 10px">Mutual of Omaha</td><td style="padding:8px 10px">[Add rate]</td><td style="padding:8px 10px">[Add period]</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="section-card">
+      <div class="section-title">📋 Life Insurance Team Expectations</div>
+      <ul class="items">
+        <li class="item"><div class="dot"></div><strong>Cross-sell requirement:</strong> Every agent must ask the life insurance discovery question on every health call — no exceptions.</li>
+        <li class="item"><div class="dot"></div><strong>Logging:</strong> All life insurance leads and cases must be logged in Atlas CRM with product type and face amount.</li>
+        <li class="item"><div class="dot"></div><strong>Application tracking:</strong> Pending apps should be tracked and followed up weekly until issued or declined.</li>
+        <li class="item"><div class="dot"></div><strong>Chargebacks:</strong> [Add your chargeback policy — who is responsible if a policy lapses in the first year?]</li>
+      </ul>
+    </div>
+
+    <div class="section-card">
+      <div class="section-title">📞 Internal Contacts</div>
+      <div style="font-size:13px;color:#555;line-height:1.9">
+        <strong style="color:#1E3A5F">Faith Bratlie</strong><br>
+        📞 813-397-8750 &nbsp;·&nbsp; ✉️ faith@faithinsurancesolutions.com
+      </div>
+    </div>
+
+    <div style="text-align:right;margin-top:12px">
+      <button onclick="lockInternalLi()" style="background:#f1f5f9;border:1px solid #cbd5e1;border-radius:8px;padding:6px 16px;font-size:12px;color:#64748b;cursor:pointer">🔒 Lock</button>
+    </div>
+  </div>
+</div>
+
+</div><!-- end .main -->
+
+<div class="footer">Faith Insurance Solutions · Life Insurance · 813-397-8750</div>
+
+<script>
+const INTERNAL_PIN = '1234';
+
+function showProduct(n){
+  document.querySelectorAll('.product-panel').forEach((p,i)=>{ p.classList.toggle('visible',i===n); });
+  document.querySelectorAll('.prod-btn').forEach((b,i)=>{ b.classList.toggle('active',i===n); });
+}
+
+function checkPinLi(){
+  const val = document.getElementById('pin-input-li').value;
+  if(val === INTERNAL_PIN){
+    document.getElementById('pin-lock-li').style.display='none';
+    document.getElementById('internal-content-li').style.display='block';
+    sessionStorage.setItem('faith-internal-unlocked','1');
+  } else {
+    document.getElementById('pin-error-li').style.display='block';
+    document.getElementById('pin-input-li').value='';
+    document.getElementById('pin-input-li').focus();
+  }
+}
+
+function lockInternalLi(){
+  sessionStorage.removeItem('faith-internal-unlocked');
+  document.getElementById('pin-lock-li').style.display='block';
+  document.getElementById('internal-content-li').style.display='none';
+  document.getElementById('pin-input-li').value='';
+  document.getElementById('pin-error-li').style.display='none';
+}
+
+function toggleObj(header){
+  const body = header.nextElementSibling;
+  const arrow = header.querySelector('.obj-arrow');
+  const isOpen = body.classList.contains('open');
+  body.classList.toggle('open', !isOpen);
+  if(arrow) arrow.style.transform = isOpen ? '' : 'rotate(180deg)';
+}
+
+if(sessionStorage.getItem('faith-internal-unlocked')==='1'){
+  const lock=document.getElementById('pin-lock-li');
+  const content=document.getElementById('internal-content-li');
+  if(lock) lock.style.display='none';
+  if(content) content.style.display='block';
+}
+</script>
+</body>
+</html>

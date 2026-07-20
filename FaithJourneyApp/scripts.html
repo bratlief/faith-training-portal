@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Scripts & Objections — Faith Insurance Training</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#1E3A5F">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;background:#F0F4F8;color:#1a1a1a;min-height:100vh}
+
+.topbar{background:#1E3A5F;color:white;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.topbar-left{display:flex;align-items:center;gap:14px}
+.back-btn{color:white;text-decoration:none;font-size:13px;opacity:.8;white-space:nowrap;background:none;border:none;cursor:pointer;padding:0}
+.topbar-title{font-size:16px;font-weight:700}
+
+.product-rail{background:white;border-bottom:1px solid #dde3f5;padding:12px 20px;overflow-x:auto;display:flex;gap:8px;align-items:center}
+.prod-btn{padding:8px 16px;border-radius:20px;border:2px solid #C8D5F8;background:#F0F4FF;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;color:#1E3A5F;transition:all .15s}
+.prod-btn.active{background:#1E3A5F;border-color:#1E3A5F;color:white}
+.prod-btn:hover:not(.active){background:#E2EAFF;border-color:#4361ee}
+
+.main{max-width:1000px;margin:0 auto;padding:20px}
+
+.product-panel{display:none}
+.product-panel.visible{display:block}
+
+.prod-header{background:white;border-radius:14px;padding:20px 24px 16px;margin-bottom:16px;box-shadow:0 2px 12px rgba(0,0,0,.07)}
+.prod-icon{font-size:32px;margin-bottom:8px}
+.prod-name{font-size:22px;font-weight:800;color:#1E3A5F}
+.prod-tagline{font-size:13px;color:#666;margin-top:4px;line-height:1.5}
+.prod-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.tag{font-size:10px;padding:3px 10px;border-radius:20px;font-weight:700}
+
+.section-card{background:white;border-radius:12px;padding:18px 20px;margin-bottom:12px;box-shadow:0 1px 8px rgba(0,0,0,.06)}
+.section-title{font-size:13px;font-weight:700;color:#1E3A5F;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+
+/* Script blocks */
+.script-block{background:#F0F7FF;border-left:4px solid #4361ee;border-radius:0 10px 10px 0;padding:14px 18px;margin-bottom:10px}
+.script-label{font-size:10px;font-weight:800;color:#4361ee;text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px}
+.script-text{font-size:14px;line-height:1.7;color:#1a1a1a;font-style:italic}
+.script-text strong{font-style:normal;color:#1E3A5F}
+
+.note-block{background:#FFFBEB;border-left:4px solid #C9973F;border-radius:0 10px 10px 0;padding:12px 16px;margin-bottom:10px;font-size:13px;line-height:1.6;color:#7a5c00}
+.note-label{font-size:10px;font-weight:800;color:#C9973F;text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px}
+
+.alert{border-radius:10px;padding:12px 16px;font-size:13px;line-height:1.6;margin-bottom:12px;font-weight:600}
+.alert-blue{background:#EFF6FF;border-left:4px solid #1E3A5F;color:#1E3A5F}
+.alert-red{background:#FEF2F2;border-left:4px solid #CC2200;color:#7a0000}
+.alert-green{background:#F0FFF4;border-left:4px solid #107C10;color:#064e17}
+
+/* Step flow */
+.step-flow{display:flex;flex-direction:column;gap:0}
+.step-row{display:flex;gap:14px;padding:12px 0;border-bottom:1px solid #eef2ff}
+.step-row:last-child{border-bottom:none}
+.step-num{width:30px;height:30px;border-radius:50%;background:#1E3A5F;color:white;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px}
+.step-content{flex:1;font-size:13px;line-height:1.55}
+.step-content strong{color:#1E3A5F;display:block;font-size:12px;margin-bottom:4px;text-transform:uppercase;letter-spacing:.3px}
+
+/* Objection cards */
+.obj-card{background:white;border-radius:12px;margin-bottom:12px;box-shadow:0 1px 8px rgba(0,0,0,.06);overflow:hidden}
+.obj-header{background:#FEF2F2;padding:12px 16px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:700;color:#7a0000}
+.obj-header:hover{background:#FEE2E2}
+.obj-arrow{font-size:12px;transition:transform .2s}
+.obj-body{display:none;padding:14px 16px;border-top:1px solid #FEE2E2}
+.obj-body.open{display:block}
+
+/* Needs grid */
+.needs-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.needs-box{background:white;border-radius:10px;padding:14px;border:2px solid #eef2ff}
+.needs-box-title{font-size:11px;font-weight:800;color:#1E3A5F;margin-bottom:8px;text-transform:uppercase;letter-spacing:.3px}
+.needs-box ul{list-style:none;display:flex;flex-direction:column;gap:4px}
+.needs-box li{font-size:12px;color:#333;display:flex;gap:6px;align-items:flex-start}
+.needs-box li::before{content:"•";color:#1E3A5F;font-weight:700;flex-shrink:0}
+
+/* Carrier matrix */
+.carrier-matrix{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;margin-bottom:12px}
+.carrier-box{background:#F8F9FF;border-radius:8px;padding:10px 12px;border:1px solid #dde3f5}
+.carrier-box-title{font-size:10px;font-weight:800;color:#1E3A5F;text-transform:uppercase;margin-bottom:6px}
+.carrier-box ul{list-style:none;display:flex;flex-direction:column;gap:3px}
+.carrier-box li{font-size:11px;color:#555}
+
+.items{list-style:none;display:flex;flex-direction:column;gap:7px}
+.item{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;line-height:1.55;padding:9px 12px;border-radius:8px;background:#F8F9FF}
+.item:nth-child(even){background:#F3F5FF}
+.dot{width:7px;height:7px;border-radius:50%;background:#1E3A5F;flex-shrink:0;margin-top:5px}
+.dot-green{background:#107C10}
+.dot-gold{background:#C9973F}
+.dot-red{background:#CC2200}
+
+.footer{text-align:center;padding:20px;font-size:11px;color:#aaa}
+@media(max-width:600px){.main{padding:12px}.needs-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-left">
+    <button class="back-btn" onclick="location.href='index.html'">← Portal</button>
+    <span class="topbar-title">🎙️ Scripts & Objections</span>
+  </div>
+  <div style="display:flex;gap:8px">
+    <button onclick="location.href='resources.html'" style="padding:6px 14px;border-radius:20px;border:none;background:rgba(255,255,255,.2);color:white;font-size:12px;font-weight:700;cursor:pointer">🔗 Resources</button>
+  </div>
+</div>
+
+<div class="product-rail">
+  <button class="prod-btn active" onclick="showProduct(0)" id="pb0">Simple Close Framework</button>
+  <button class="prod-btn" onclick="showProduct(1)" id="pb1" style="background:#DCFCE7;border-color:#86EFAC;color:#14532D;font-weight:800">📞 Live Call Guide</button>
+  <button class="prod-btn" onclick="showProduct(2)" id="pb2">Opening & Rapport</button>
+  <button class="prod-btn" onclick="showProduct(3)" id="pb3">Needs Analysis</button>
+  <button class="prod-btn" onclick="showProduct(4)" id="pb4">Presentation & Close</button>
+  <button class="prod-btn" onclick="showProduct(5)" id="pb5">Objections & Rebuttals</button>
+  <button class="prod-btn" onclick="showProduct(6)" id="pb6">Group Scripts</button>
+  <button class="prod-btn" onclick="showProduct(7)" id="pb7" style="background:#FFF8E1;border-color:#F6C90E;color:#7a5c00">🏠 Internal Team</button>
+</div>
+
+<div class="main">
+
+<!-- ── PANEL 0: SIMPLE CLOSE FRAMEWORK ───────────────────────────── -->
+<div class="product-panel visible" id="panel0">
+  <div class="prod-header">
+    <div class="prod-icon">🗺️</div>
+    <div class="prod-name">Guide to a Simple Close</div>
+    <div class="prod-tagline">The full call framework — from first hello to collecting payment. Follow this order on every call.</div>
+    <div class="prod-tags">
+      <span class="tag" style="background:#E8F0FE;color:#1E3A5F">7 Steps</span>
+      <span class="tag" style="background:#D1FAE5;color:#065F46">U65 / ACA</span>
+      <span class="tag" style="background:#FEF3C7;color:#92400E">~10 Min Call</span>
+    </div>
+  </div>
+
+  <div class="section-card">
+    <div class="section-title">📋 The 7-Step Call Flow</div>
+    <div class="step-flow">
+      <div class="step-row">
+        <div class="step-num">1</div>
+        <div class="step-content">
+          <strong>Open with First Name</strong>
+          Use their first name immediately. Warm, personal, not robotic. "Hello [Name]" — not "Hello Mr./Mrs. Smith."
+        </div>
+      </div>
+      <div class="step-row">
+        <div class="step-num">2</div>
+        <div class="step-content">
+          <strong>Introduction</strong>
+          Confirm interest and open the door. "I see that you may have been looking for some healthcare options — did you still need assistance?"
+        </div>
+      </div>
+      <div class="step-row">
+        <div class="step-num">3</div>
+        <div class="step-content">
+          <strong>Build Rapport — Elevator Pitch</strong>
+          Answer 3 things fast: Who you are, what it costs to work with you, and how you're different from everyone else they could call.
+        </div>
+      </div>
+      <div class="step-row">
+        <div class="step-num">4</div>
+        <div class="step-content">
+          <strong>Set Expectations</strong>
+          Get permission to ask questions. "I'm going to take about 10 minutes to verify your info, ask a few health questions, and get an idea of budget so I can give you an accurate quote — does that sound good?"
+        </div>
+      </div>
+      <div class="step-row">
+        <div class="step-num">5</div>
+        <div class="step-content">
+          <strong>Investigate — Needs Analysis</strong>
+          Verify contact info, health questions, current coverage, medications, budget, household income. Condition them to say YES throughout.
+        </div>
+      </div>
+      <div class="step-row">
+        <div class="step-num">6</div>
+        <div class="step-content">
+          <strong>Presentation</strong>
+          Always sell off a brochure. Use the A la carte method — layer products to limit out-of-pocket exposure. Show Marketplace vs. Private Market comparison.
+        </div>
+      </div>
+      <div class="step-row">
+        <div class="step-num">7</div>
+        <div class="step-content">
+          <strong>Close</strong>
+          "How would you like to pay for that today?" — assume the sale. Don't ask IF they want it, ask HOW they want to pay.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-card">
+    <div class="section-title">💡 Needs & Budget Matrix</div>
+    <div class="alert alert-blue">Identify which quadrant the client falls into BEFORE presenting. This tells you exactly which products to lead with.</div>
+    <div class="needs-grid">
+      <div class="needs-box" style="border-color:#D1FAE5">
+        <div class="needs-box-title" style="color:#065F46">💰 Has Budget + Healthy</div>
+        <ul>
+          <li>Enroll Prime / PSM / LifeX</li>
+          <li>ACA Off-Exchange</li>
+          <li>Short-Term Medical</li>
+          <li>Fixed Benefit</li>
+          <li>Supplement</li>
+          <li>Life Insurance</li>
+        </ul>
+      </div>
+      <div class="needs-box" style="border-color:#DBEAFE">
+        <div class="needs-box-title" style="color:#1E40AF">🆓 No Budget + Healthy</div>
+        <ul>
+          <li>ACA (on-exchange / subsidized)</li>
+          <li>Short-Term Medical</li>
+          <li>Fixed Benefit</li>
+          <li>Supplemental</li>
+        </ul>
+      </div>
+      <div class="needs-box" style="border-color:#FEF3C7">
+        <div class="needs-box-title" style="color:#92400E">💰 Has Budget + Not Healthy</div>
+        <ul>
+          <li>Enroll Prime / PSM</li>
+          <li>ACA Off-Exchange</li>
+          <li>Supplemental products</li>
+        </ul>
+      </div>
+      <div class="needs-box" style="border-color:#FEE2E2">
+        <div class="needs-box-title" style="color:#991B1B">🆓 No Budget + Not Healthy</div>
+        <ul>
+          <li>ACA (on-exchange / subsidized)</li>
+          <li>Supplemental products</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-card">
+    <div class="section-title">🏥 Carrier Matrix by Product</div>
+    <div class="carrier-matrix">
+      <div class="carrier-box">
+        <div class="carrier-box-title">Major Medical</div>
+        <ul><li>Enroll Prime</li><li>PSM</li><li>LifeX</li><li>ACA (on-exchange)</li><li>ACA Off-Exchange</li></ul>
+      </div>
+      <div class="carrier-box">
+        <div class="carrier-box-title">Short Term (STM)</div>
+        <ul><li>Allstate</li><li>UHC / UHOne</li><li>Pivot</li></ul>
+      </div>
+      <div class="carrier-box">
+        <div class="carrier-box-title">Fixed Benefit</div>
+        <ul><li>Manhattan Life</li><li>NatGen Foundation</li><li>CoreHealth</li><li>UHOne</li></ul>
+      </div>
+      <div class="carrier-box">
+        <div class="carrier-box-title">Supplemental</div>
+        <ul><li>Allstate</li><li>UHC</li><li>Cigna</li><li>GTL</li><li>Aetna</li></ul>
+      </div>
+      <div class="carrier-box">
+        <div class="carrier-box-title">Life Insurance</div>
+        <ul><li>Mutual of Omaha</li><li>AIG</li><li>Transamerica</li><li>North American</li><li><em>Check Pipeline Quote for more carriers</em></li></ul>
+      </div>
+      <div class="carrier-box">
+        <div class="carrier-box-title">Dental / Vision</div>
+        <ul><li>Ameritas</li><li>Cigna</li><li>Physicians Mutual</li><li>Humana (w/ LifeX plan)</li></ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-card">
+    <div class="section-title">📊 Annual Cost Comparison Formula</div>
+    <div class="alert alert-blue">Always show both Marketplace (on-exchange) and Private Market (off-exchange). Let the math do the selling.</div>
+    <ul class="items">
+      <li class="item"><div class="dot"></div><strong>Annual Cost (AC)</strong> = (Monthly Premium × 12) + MOOP</li>
+      <li class="item"><div class="dot dot-green"></div><strong>Annual Savings</strong> = Marketplace AC − Private Market AC</li>
+      <li class="item"><div class="dot dot-gold"></div>Always present the full menu — never pre-qualify them out of a product before showing it</li>
+      <li class="item"><div class="dot dot-gold"></div>Compare apples to apples: same deductible tier, same network type</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ── PANEL 1: LIVE CALL GUIDE ──────────────────────────────────── -->
+<div class="product-panel" id="panel-livecall">
+  <div class="prod-header">
+    <div class="prod-icon">📞</div>
+    <div class="prod-name">Live Call Guide</div>
+    <div class="prod-tagline">Your full call from hello to close — in order. Follow top to bottom. Individual tabs have the detailed breakdowns.</div>
+    <div class="prod-tags">
+      <span class="tag" style="background:#DCFCE7;color:#14532D">Use During Calls</span>
+      <span class="tag" style="background:#DBEAFE;color:#1E40AF">Individual Health</span>
+    </div>
+  </div>
+
+  <!-- STEP 1 -->
+  <div class="section-card" style="border-left:4px solid #22C55E">
+    <div class="section-title">① Opening</div>
+    <div class="script-block">
+      <div class="script-label">🎤 Inbound / Warm Lead</div>
+      <div class="script-text">"Hello, <strong>[First Name]</strong>! This is <strong>Faith</strong> with Faith Insurance Solutions. I see that you may have been looking for some healthcare options — did you still need some assistance?"</div>
+    </div>
+    <div class="script-block">
+      <div class="script-label">🎤 Elevator Pitch (say early)</div>
+      <div class="script-text">"I'm an independent licensed broker — which means I work for <strong>you</strong>, not an insurance company. I represent over 30 carriers, my services are completely <strong>free to you</strong>, and I'm licensed in 40+ states with almost 10 years of experience."</div>
+    </div>
+    <div class="script-block">
+      <div class="script-label">🎤 Set the Expectation</div>
+      <div class="script-text">"What I'd like to do is take about <strong>10 minutes</strong> to verify some info, ask a few quick health questions, and get an idea of your budget — that way I can pull accurate quotes for you. Does that sound good?"</div>
+    </div>
+  </div>
+
+  <!-- STEP 2 -->
+  <div class="section-card" style="border-left:4px solid #3B82F6">
+    <div class="section-title">② Needs Analysis</div>
+    <div class="script-block">
+      <div class="script-label">✅ Verify Contact Info</div>
+      <div class="script-text">"Let me verify what I have — is your name spelled <strong>[Name]</strong>? Birthday <strong>[Date]</strong>? Best email still <strong>[Email]</strong>? Best number <strong>[Number]</strong>? Still at <strong>[Address]</strong>?"</div>
+    </div>
+    <div class="script-block">
+      <div class="script-label">✅ Current Coverage</div>
+      <div class="script-text">"Do you have any health coverage in place today? ... [If yes] What's your monthly premium, deductible, and copay? [If no] When was the last time you had coverage?"</div>
+    </div>
+    <div class="script-block">
+      <div class="script-label">✅ Household & Health</div>
+      <div class="script-text">"How many people would this be for? ... Tobacco? ... How often do you see the doctor? ... Any prescriptions? ... Any pre-existing conditions I should know about?"</div>
+    </div>
+    <div class="script-block">
+      <div class="script-label">✅ Budget & Income</div>
+      <div class="script-text">"What effective date are you looking for? ... Do you have a monthly budget in mind? ... And what's your approximate household income for the year — that helps me see what subsidies or tax credits you may qualify for."</div>
+    </div>
+    <div class="script-block">
+      <div class="script-label">✅ Life Insurance Check</div>
+      <div class="script-text">"One last thing — do you have any life insurance in place? [If no] That's something I can look at for you too. Would you be open to a quick look while we're talking?"</div>
+    </div>
+    <div style="margin-top:10px">
+      <a href="https://app.theatlascrm.com/v2/preview/7VL6T6EHcFQ9PrQJyxyw" target="_blank"
+        style="display:inline-flex;align-items:center;gap:6px;background:#1E3A5F;color:white;padding:8px 16px;border-radius:8px;font-size:12px;font-weight:700;text-decoration:none">
+        📋 Atlas Intake Form →
+      </a>
+      <span style="font-size:11px;color:#888;margin-left:8px">Fill as you go</span>
+    </div>
+  </div>
+
+  <!-- STEP 3 -->
+  <div class="section-card" style="border-left:4px solid #8B5CF6">
+    <div class="section-title">③ Presentation</div>
+    <div class="script-block">
+      <div class="script-label">🎤 Intro the Options</div>
+      <div class="script-text">"Based on everything you've told me, here's what I found for you. I use an A la carte approach — we layer a few products together so you're protected from multiple angles without overpaying for one big plan. Let me walk you through what this looks like..."</div>
+    </div>
+    <div class="script-block">
+      <div class="script-label">🎤 Annual Cost Comparison</div>
+      <div class="script-text">"Marketplace plan: <strong>$X/mo</strong> premium, <strong>$X</strong> deductible, <strong>$X</strong> MOOP = annual cost <strong>$X</strong>. Private market plan: <strong>$X/mo</strong>, <strong>$X</strong> deductible, <strong>$X</strong> MOOP = annual cost <strong>$X</strong>. That's a potential savings of <strong>$[X]</strong> per year. Does that make sense?"</div>
+    </div>
+  </div>
+
+  <!-- STEP 4 -->
+  <div class="section-card" style="border-left:4px solid #EF4444">
+    <div class="section-title">④ Close</div>
+    <div class="script-block">
+      <div class="script-label">🎤 Primary Close</div>
+      <div class="script-text">"Based on everything — this is the coverage that makes the most sense for your situation and your budget. <strong>How would you like to pay for that today?</strong>"</div>
+    </div>
+    <div class="script-block">
+      <div class="script-label">🎤 If They Hesitate</div>
+      <div class="script-text">"I completely understand. Can I ask — is there anything specific holding you back, or is it more just wanting to think it over? Because I want to make sure I've answered everything before we hang up."</div>
+    </div>
+  </div>
+
+  <!-- STEP 5 - Quick Objection Cheat Sheet -->
+  <div class="section-card" style="border-left:4px solid #F59E0B">
+    <div class="section-title">⑤ Quick Objection Cheat Sheet</div>
+    <div class="alert alert-blue">Acknowledge → Clarify → Reframe → Ask. See <em>Objections &amp; Rebuttals</em> tab for full scripts.</div>
+    <table style="width:100%;border-collapse:collapse;font-size:13px">
+      <thead>
+        <tr style="background:#F8FAFC">
+          <th style="text-align:left;padding:8px 10px;border-bottom:2px solid #E2E8F0;color:#1E3A5F">They Say</th>
+          <th style="text-align:left;padding:8px 10px;border-bottom:2px solid #E2E8F0;color:#1E3A5F">You Say</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td style="padding:8px 10px;border-bottom:1px solid #F1F5F9;color:#555">"Not interested"</td><td style="padding:8px 10px;border-bottom:1px solid #F1F5F9">"Are you already covered, or just haven't looked recently? I only need 5 minutes..."</td></tr>
+        <tr style="background:#F8FAFC"><td style="padding:8px 10px;border-bottom:1px solid #F1F5F9;color:#555">"Already have insurance"</td><td style="padding:8px 10px;border-bottom:1px solid #F1F5F9">"That's the best time to compare — when did someone last review your plan against what's available now?"</td></tr>
+        <tr><td style="padding:8px 10px;border-bottom:1px solid #F1F5F9;color:#555">"Can't afford it"</td><td style="padding:8px 10px;border-bottom:1px solid #F1F5F9">"What's your household income? You may qualify for subsidies — sometimes $0/month."</td></tr>
+        <tr style="background:#F8FAFC"><td style="padding:8px 10px;border-bottom:1px solid #F1F5F9;color:#555">"Need to ask spouse"</td><td style="padding:8px 10px;border-bottom:1px solid #F1F5F9">"Can we get them on the phone right now? That way I answer both of your questions at once."</td></tr>
+        <tr><td style="padding:8px 10px;border-bottom:1px solid #F1F5F9;color:#555">"Need to think about it"</td><td style="padding:8px 10px;border-bottom:1px solid #F1F5F9">"What specifically do you want to think through? Let me answer it now while I have it pulled up."</td></tr>
+        <tr style="background:#F8FAFC"><td style="padding:8px 10px;border-bottom:1px solid #F1F5F9;color:#555">"I'll use Healthcare.gov"</td><td style="padding:8px 10px;border-bottom:1px solid #F1F5F9">"I show you on-exchange AND off-exchange. Let me show you both — working with me costs you nothing extra."</td></tr>
+        <tr><td style="padding:8px 10px;color:#555">"Pre-existing condition"</td><td style="padding:8px 10px">"ACA plans cannot deny you for pre-existing conditions. You have the same rights as anyone else."</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ── PANEL 2: OPENING & RAPPORT ────────────────────────────────── -->
+<div class="product-panel" id="panel1">
+  <div class="prod-header">
+    <div class="prod-icon">👋</div>
+    <div class="prod-name">Opening & Building Rapport</div>
+    <div class="prod-tagline">The first 60 seconds set the tone for the whole call. Be warm, confident, and human — not scripted.</div>
+  </div>
+
+  <div class="section-card">
+    <div class="section-title">📞 Opening Line (Inbound / Warm Lead)</div>
+    <div class="script-block">
+      <div class="script-label">🎤 Say This</div>
+      <div class="script-text">"Hello, <strong>[First Name]</strong>! This is <strong>Faith</strong> with Faith Insurance Solutions. I see that you may have been looking for some healthcare options — did you still need some assistance?"</div>
+    </div>
+    <div class="note-block">
+      <div class="note-label">💡 Why It Works</div>
+      Using their first name immediately makes it personal. The open-ended question confirms interest without being pushy. Wait for them to answer — don't talk over their response.
+    </div>
+  </div>
+
+  <div class="section-card">
+    <div class="section-title">🎯 Elevator Pitch — 3 Things in 30 Seconds</div>
+    <div class="alert alert-blue">Answer these 3 questions before they can ask them: Who are you? What does it cost to work with you? Why you over someone else?</div>
+    <div class="script-block">
+      <div class="script-label">🎤 Say This</div>
+      <div class="script-text">"I'm an independent licensed broker — which means I work for <strong>you</strong>, not an insurance company. I represent over 30 carriers, so my job is to find the best coverage at the best price for your specific situation. And the best part? My services are completely <strong>free to you</strong> — I'm paid by the carriers when you enroll, so there's no extra cost to work with me."</div>
+    </div>
+    <div class="note-block">
+      <div class="note-label">💡 Key Points to Hit</div>
+      Independent broker = works for the client. Multiple carriers = unbiased. Free to client = removes cost objection before it comes up. Licensed in 40+ states, almost 10 years experience = credibility.
+    </div>
+  </div>
+
+  <div class="section-card">
+    <div class="section-title">⏱️ Set Expectations</div>
+    <div class="script-block">
+      <div class="script-label">🎤 Say This</div>
+      <div class="script-text">"What I'd like to do is take about <strong>10 minutes</strong> to verify some of the information I have on file, ask you a few quick health questions, and get an idea of your budget — that way I can pull accurate quotes for you. Does that sound good?"</div>
+    </div>
+    <div class="note-block">
+      <div class="note-label">💡 Why It Works</div>
+      "Does that sound good?" is the first YES. You're conditioning them to say yes throughout the call. 10 minutes feels manageable — they won't hang up on a 10-minute call. Never say "this will take a while."
+    </div>
+  </div>
+
+  <div class="section-card">
+    <div class="section-title">📞 Cold Call / Outbound Opening</div>
+    <div class="script-block">
+      <div class="script-label">🎤 Say This</div>
+      <div class="script-text">"Hi, is this <strong>[First Name]</strong>? Great! My name is Faith with Faith Insurance Solutions. I'm a local independent health insurance broker and I'm reaching out to small business owners in the area who may be looking for better health coverage options for themselves or their employees. Do you have just a couple of minutes?"</div>
+    </div>
+    <div class="note-block">
+      <div class="note-label">💡 Tip</div>
+      For cold calls, lead with relevance — "local," "small business owners," "in the area" makes it feel targeted, not random. Always ask permission to continue — never just launch into a pitch.
+    </div>
+  </div>
+</div>
+
+<!-- ── PANEL 2: NEEDS ANALYSIS ────────────────────────────────────── -->
+<div class="product-panel" id="panel2">
+  <div class="prod-header">
+    <div class="prod-icon">🔍</div>
+    <div class="prod-name">Needs Analysis — Investigate</div>
+    <div class="prod-tagline">This is where you gather everything you need to present the right products. Ask every question — never assume. The more you know, the better you can help.</div>
+  </div>
+
+  <div class="section-card">
+    <div class="section-title">✅ Step 1 — Verify Contact Info</div>
+    <div class="script-block">
+      <div class="script-label">🎤 Say This</div>
+      <div class="script-text">"Let me just verify the information I have here. Is your name spelled <strong>[Name]</strong>? And your birthday is <strong>[Date]</strong>? Is the best email still <strong>[Email]</strong>? And the best number to reach you is <strong>[Number]</strong>? And your address — are you still at <strong>[Address]</strong>?"</div>
+    </div>
+    <div class="note-block">
+      <div class="note-label">💡 Why Verify First</div>
+      Every question here gets a YES. You're building a pattern of agreement before you get to the harder questions. Also keeps your CRM data clean.
+    </div>
+  </div>
+
+  <div class="section-card">
+    <div class="section-title">✅ Step 2 — Current Coverage</div>
+    <div class="script-block">
+      <div class="script-label">🎤 If They Have Coverage</div>
+      <div class="script-text">"And do you have any health coverage in place today? ... Great. Can you tell me a little about what that plan looks like — what's your monthly premium, do you know your deductible, and what's your copay situation?"</div>
+    </div>
+    <div class="script-block">
+      <div class="script-label">🎤 If They Don't Have Coverage</div>
+      <div class="script-text">"And are you currently uninsured? ... No worries at all, that's actually why most people reach out to us. Can I ask, when was the last time you had coverage?"</div>
+    </div>
+  </div>
+
+  <div class="section-card">
+    <div class="section-title">✅ Step 3 — Household & Health Questions</div>
+    <div class="script-block">
+      <div class="script-label">🎤 Say This</div>
+      <div class="script-text">"How many people would this coverage be for — just yourself, or do you have a spouse or dependents to include? ... And do you use tobacco products? ... How often would you say you go to the doctor in a typical year? ... Do you take any prescription medications? ... Is there anything health-related I should be sensitive to as we look at options — any pre-existing conditions you're currently treating?"</div>
+    </div>
+    <div class="note-block">
+      <div class="note-label">💡 Pre-Existing Conditions</div>
+      ACA plans cannot deny based on pre-existing conditions. STM and fixed benefit plans can. This info determines which products are available to them — never skip it.
+    </div>
+  </div>
+
+  <div class="section-card">
+    <div class="section-title">✅ Step 4 — Budget & Income</div>
+    <div class="script-block">
+      <div class="script-label">🎤 Say This</div>
+      <div class="script-text">"Now, so I can pull the most accurate quote for you — what is an effective date you'd be looking for? ... And do you have a monthly budget in mind for your healthcare? ... And what would you say your approximate household income is for the year? That just helps me see what subsidies or tax credits you may qualify for."</div>
+    </div>
+    <div class="note-block">
+      <div class="note-label">💡 Income Question</div>
+      Frame income as being about subsidies they might qualify for — not nosy. Most people are happy to answer when they know it benefits them. Income determines ACA subsidy eligibility.
+    </div>
+  </div>
+
+  <div class="section-card">
+    <div class="section-title">✅ Step 5 — Life Insurance Check</div>
+    <div class="script-block">
+      <div class="script-label">🎤 Say This</div>
+      <div class="script-text">"One last thing while I have you — do you currently have any life insurance in place? ... [If No] That's actually something we can look at for you too — I work with several carriers for term and permanent life. It's worth a quick look while we're already talking. Would you be open to that?"</div>
+    </div>
+    <div class="note-block">
+      <div class="note-label">💡 Cross-Sell Opportunity</div>
+      Always ask. Most people without life insurance haven't been asked recently. This is a natural, non-pushy way to open the door. Never pitch it — just ask if they're open to it.
+    </div>
+  </div>
+</div>
+
+<!-- ── PANEL 3: PRESENTATION & CLOSE ─────────────────────────────── -->
+<div class="product-panel" id="panel3">
+  <div class="prod-header">
+    <div class="prod-icon">💼</div>
+    <div class="prod-name">Presentation & Close</div>
+    <div class="prod-tagline">Always sell off a brochure. Use the A la carte method to layer products. Let the annual cost comparison do the heavy lifting. Assume the sale.</div>
+  </div>
+
+  <div class="section-card">
+    <div class="section-title">🎯 The A La Carte Method</div>
+    <div class="alert alert-blue">Don't sell one product — build a coverage stack. Layer products together to minimize out-of-pocket exposure at a price that fits their budget.</div>
+    <div class="script-block">
+      <div class="script-label">🎤 Say This</div>
+      <div class="script-text">"Based on everything you've told me, here's what I found for you. What I like to do is use what's called an A la carte approach — we layer a few products together so you're protected from multiple angles without overpaying for one big plan. Let me walk you through what this looks like..."</div>
+    </div>
+  </div>
+
+  <div class="section-card">
+    <div class="section-title">📊 Presenting the Comparison</div>
+    <div class="script-block">
+      <div class="script-label">🎤 Marketplace vs. Private Market</div>
+      <div class="script-text">"So here's an apples-to-apples comparison. On the Marketplace — that's the on-exchange plan — your premium is <strong>$X/month</strong>, your deductible is <strong>$X</strong>, and your maximum out-of-pocket is <strong>$X</strong>. So your annual cost if you hit your max would be <strong>$X</strong>. Now, with the private market plan I found for you — same type of coverage, similar network — your premium is <strong>$X/month</strong>, your deductible is <strong>$X</strong>, max out-of-pocket <strong>$X</strong>. Annual cost: <strong>$X</strong>. That's a potential savings of <strong>$[X]</strong> per year. Does that make sense?"</div>
+    </div>
+    <div class="note-block">
+      <div class="note-label">💡 Formula</div>
+      Annual Cost = (Monthly Premium × 12) + MOOP. Show both side by side. Let them see the savings number — it does the selling for you.
+    </div>
+  </div>
+
+  <div class="section-card">
+    <div class="section-title">✅ The Close</div>
+    <div class="script-block">
+      <div class="script-label">🎤 Primary Close</div>
+      <div class="script-text">"So based on everything — this is the coverage that makes the most sense for your situation and your budget. <strong>How would you like to pay for that today?</strong>"</div>
+    </div>
+    <div class="script-block">
+      <div class="script-label">🎤 Soft Close (if they hesitate)</div>
+      <div class="script-text">"I completely understand — it's a big decision. Can I ask, is there anything specific holding you back, or is it more just wanting to think it over? Because I want to make sure I've answered everything for you before we hang up."</div>
+    </div>
+    <div class="script-block">
+      <div class="script-label">🎤 Appointment Set Close</div>
+      <div class="script-text">"No problem at all. When would be a good time to get back together and go over your options in detail? I can block out about 20-30 minutes for us."</div>
+    </div>
+    <div class="note-block">
+      <div class="note-label">💡 Close Tips</div>
+      Never ask "Do you want to sign up?" — always assume the sale with HOW. Silence after the close is golden — let them respond first. If they hesitate, find the real objection before offering a callback.
+    </div>
+  </div>
+</div>
+
+<!-- ── PANEL 4: OBJECTIONS & REBUTTALS ───────────────────────────── -->
+<div class="product-panel" id="panel4">
+  <div class="prod-header">
+    <div class="prod-icon">🛡️</div>
+    <div class="prod-name">Objections & Rebuttals</div>
+    <div class="prod-tagline">Every objection is a question in disguise. Acknowledge, address, and redirect — don't argue. Click any objection to see the rebuttal.</div>
+  </div>
+
+  <div class="alert alert-blue">💡 The formula for any objection: <strong>Acknowledge → Clarify → Reframe → Ask</strong></div>
+
+  <div class="obj-card">
+    <div class="obj-header" onclick="toggleObj(this)">
+      "I'm not interested." <span class="obj-arrow">▼</span>
+    </div>
+    <div class="obj-body">
+      <div class="script-block">
+        <div class="script-label">🎤 Rebuttal</div>
+        <div class="script-text">"I completely understand — and I appreciate your honesty. Can I ask, is it that you already have coverage in place, or is it more that you haven't had a chance to look at your options recently? The reason I ask is a lot of people I talk to are actually overpaying and don't realize it until we compare. I only need about 5 minutes — if I can't save you money or show you something better, I'll be the first to tell you. Fair enough?"</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="obj-card">
+    <div class="obj-header" onclick="toggleObj(this)">
+      "I already have insurance." <span class="obj-arrow">▼</span>
+    </div>
+    <div class="obj-body">
+      <div class="script-block">
+        <div class="script-label">🎤 Rebuttal</div>
+        <div class="script-text">"That's great — and that's actually the best time to do a comparison. Most of my clients come to me when they already have coverage but want to make sure they're getting the best value. Insurance changes every year — premiums go up, networks change. When was the last time someone reviewed your current plan against what's available now? I can take a quick look and tell you honestly whether you're in a good spot or if there's something better out there. Would that be worth 10 minutes?"</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="obj-card">
+    <div class="obj-header" onclick="toggleObj(this)">
+      "I can't afford it." / "It's too expensive." <span class="obj-arrow">▼</span>
+    </div>
+    <div class="obj-body">
+      <div class="script-block">
+        <div class="script-label">🎤 Rebuttal</div>
+        <div class="script-text">"I hear you — and that's exactly why I want to look at this with you, not against you. Most people don't realize how much help is available based on their income. Depending on what you're making, you may qualify for subsidies that bring your premium way down — sometimes to $0 per month. Can I ask what your approximate household income is? That'll tell me right away what you qualify for."</div>
+      </div>
+      <div class="note-block">
+        <div class="note-label">💡 Tip</div>
+        Bring up the subsidy angle — most people don't know what they qualify for. This shifts the conversation from "can I afford it" to "how much help do I get."
+      </div>
+    </div>
+  </div>
+
+  <div class="obj-card">
+    <div class="obj-header" onclick="toggleObj(this)">
+      "I need to talk to my spouse/partner first." <span class="obj-arrow">▼</span>
+    </div>
+    <div class="obj-body">
+      <div class="script-block">
+        <div class="script-label">🎤 Rebuttal</div>
+        <div class="script-text">"Of course — that's totally reasonable, this affects both of you. Can we get them on the phone right now? That way I can answer both of your questions at the same time and you don't have to try to explain all the details to them later. Are they home?"</div>
+      </div>
+      <div class="script-block">
+        <div class="script-label">🎤 If They Can't Join Now</div>
+        <div class="script-text">"No problem. When do you think you'll have a chance to talk to them? I'll block time for us to reconnect — would [day] at [time] work? That way I can answer both of your questions when we talk."</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="obj-card">
+    <div class="obj-header" onclick="toggleObj(this)">
+      "I need to think about it." <span class="obj-arrow">▼</span>
+    </div>
+    <div class="obj-body">
+      <div class="script-block">
+        <div class="script-label">🎤 Rebuttal</div>
+        <div class="script-text">"I totally get that — this isn't a small decision. Can I ask what specifically you want to think through? Because if it's a question about the coverage or the cost, I'd rather answer it now while I have everything pulled up. If it's something else, just let me know — I don't want you sitting on something I could clarify in 2 minutes."</div>
+      </div>
+      <div class="note-block">
+        <div class="note-label">💡 Tip</div>
+        "Think about it" usually means there's an unanswered question or concern. Find it. If they really do just need time, lock in a specific follow-up appointment before you hang up — not "I'll call you later."
+      </div>
+    </div>
+  </div>
+
+  <div class="obj-card">
+    <div class="obj-header" onclick="toggleObj(this)">
+      "I don't want to give you my information." <span class="obj-arrow">▼</span>
+    </div>
+    <div class="obj-body">
+      <div class="script-block">
+        <div class="script-label">🎤 Rebuttal</div>
+        <div class="script-text">"That's completely fair — and I appreciate you saying that. The only reason I ask is so I can pull accurate quotes specific to you — age, location, and income all affect your pricing and what you qualify for. I'm a licensed broker, so your information stays with me and the carrier you choose. I'm not a telemarketer — I'm not selling your info to anyone. If it helps, we can start with just your zip code and date of birth and I can give you a ballpark from there. Would that work?"</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="obj-card">
+    <div class="obj-header" onclick="toggleObj(this)">
+      "I'll just go to Healthcare.gov myself." <span class="obj-arrow">▼</span>
+    </div>
+    <div class="obj-body">
+      <div class="script-block">
+        <div class="script-label">🎤 Rebuttal</div>
+        <div class="script-text">"You absolutely can — and Healthcare.gov is a great resource. The difference is, when you go directly, you only see what's on the exchange. I can show you what's on the exchange AND what's available off the exchange in the private market — sometimes at a lower cost with better benefits. And again, working with me costs you nothing extra. The carriers pay me — so you're getting an expert doing the legwork for free. Why not let me show you both options and you decide?"</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="obj-card">
+    <div class="obj-header" onclick="toggleObj(this)">
+      "I have coverage through my job." <span class="obj-arrow">▼</span>
+    </div>
+    <div class="obj-body">
+      <div class="script-block">
+        <div class="script-label">🎤 Rebuttal</div>
+        <div class="script-text">"That's great — employer coverage is a solid foundation. Can I ask, do you know what your premium contribution is, and what your deductible looks like? The reason I ask is sometimes we can find supplemental coverage that fills in the gaps your employer plan leaves — things like accident, critical illness, or dental — for a really low monthly cost. It doesn't replace what you have, it just adds to it. Would it be worth a quick look?"</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="obj-card">
+    <div class="obj-header" onclick="toggleObj(this)">
+      "I have a pre-existing condition — I can't get covered." <span class="obj-arrow">▼</span>
+    </div>
+    <div class="obj-body">
+      <div class="script-block">
+        <div class="script-label">🎤 Rebuttal</div>
+        <div class="script-text">"I'm really glad you mentioned that — because that's actually a common misconception. Under the ACA, insurance companies cannot deny you coverage or charge you more because of a pre-existing condition. You have the same rights as anyone else to enroll in a Marketplace plan. And depending on your income, you may qualify for subsidies that make it very affordable. Can I ask what condition you're referring to? I want to make sure I'm finding you the right fit."</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── PANEL 5: GROUP SCRIPTS ─────────────────────────────────────── -->
+<div class="product-panel" id="panel5">
+  <div class="prod-header">
+    <div class="prod-icon">🏢</div>
+    <div class="prod-name">Group Benefits Scripts</div>
+    <div class="prod-tagline">Scripts and discovery questions for small business owners and employers looking at group health coverage.</div>
+    <div class="prod-tags">
+      <span class="tag" style="background:#FEF3C7;color:#92400E">Small Business</span>
+      <span class="tag" style="background:#D1FAE5;color:#065F46">Group Health</span>
+      <span class="tag" style="background:#DBEAFE;color:#1E40AF">Employers</span>
+    </div>
+  </div>
+
+  <div class="section-card">
+    <div class="section-title">📞 EZ-Group VIP Lead Script</div>
+    <div class="alert alert-blue">Use this when calling warm leads who previously requested small business health insurance info. Send Americas Choice email immediately after confirming their email address.</div>
+
+    <div class="script-block">
+      <div class="script-label">🎤 Intro</div>
+      <div class="script-text">"Hi <strong>[Name]</strong>, this is <strong>Faith</strong>, how ya doing? A while back you made a request for some small business health insurance information for <strong>[Company Name]</strong> — did you find what you were looking for yet?"</div>
+    </div>
+
+    <div class="script-block">
+      <div class="script-label">🎤 If YES — Already Has Coverage</div>
+      <div class="script-text">"Ok, great! I'll update my file — which carrier did you end up going with? ... Ok, normally they're quite pricey. There's actually a new option available designed specifically for small businesses that could save you a considerable amount. What's a good email for me to send it to so you can compare it to your current plan? <em>[Send Americas Choice email, verify they received it.]</em> When would be a good time to discuss this option in detail with you?"</div>
+    </div>
+
+    <div class="script-block">
+      <div class="script-label">🎤 If NO — Still Looking</div>
+      <div class="script-text">"No problem — there's a new option available designed specifically for small businesses that's quite reasonable. What's a good email for me to send it to so you can take a look at the rates and coverage? <em>[Send Americas Choice email, verify they received it.]</em> When would be a good time to discuss this option in detail with you?"</div>
+    </div>
+
+    <div class="script-block">
+      <div class="script-label">🎤 Can't Afford It / Cost Conscious</div>
+      <div class="script-text">"I understand. If you're looking to at least offer something to your employees, we can do an emergency-only plan — it's only <strong>$53/month per employee</strong>. It's a starting point that shows your team you care, without a huge overhead hit."</div>
+    </div>
+
+    <div class="script-block">
+      <div class="script-label">🎤 I'm Busy / Don't Have Time</div>
+      <div class="script-text">"Absolutely, I completely understand. There's a new option available made specifically for small businesses — what's the best email to send it to so you can take a look? <em>[Send AC email.]</em> When would be a good time tomorrow to discuss this in detail with you?"</div>
+    </div>
+
+    <div class="note-block">
+      <div class="note-label">🚪 Gatekeeper / Receptionist Answers</div>
+      Say confidently: <strong>"Hey [their name], it's Faith — put me through to [owner's name] please!"</strong> Say it with authority — don't hesitate.<br><br>
+      If they ask "What's this regarding?" → <strong>"[Owner's name] requested employee health insurance information — I'm just getting that over to him."</strong>
+    </div>
+  </div>
+
+  <div class="section-card">
+    <div class="section-title">📞 Opening — Small Business Cold Call</div>
+    <div class="script-block">
+      <div class="script-label">🎤 Say This</div>
+      <div class="script-text">"Hi, is this <strong>[Owner's Name]</strong>? Great — my name is Faith with Faith Insurance Solutions. I specialize in helping small business owners find affordable group health coverage for their teams. I'm not going to take much of your time — I just have one quick question: Are you currently offering health benefits to your employees, or is that something you've been looking to put in place?"</div>
+    </div>
+  </div>
+
+  <div class="section-card">
+    <div class="section-title">🔍 Group Discovery Questions</div>
+    <div class="alert alert-blue">Get through all of these before presenting anything. The more you know about their business, the better the recommendation.</div>
+    <ul class="items">
+      <li class="item"><div class="dot"></div>How many full-time employees do you have?</li>
+      <li class="item"><div class="dot"></div>Are any of your employees part-time or 1099 contractors?</li>
+      <li class="item"><div class="dot"></div>Do you currently offer any health benefits? If so, what carrier and what are you paying?</li>
+      <li class="item"><div class="dot"></div>How much of the premium are you covering as the employer?</li>
+      <li class="item"><div class="dot"></div>Are employees asking for benefits? Is this a retention issue?</li>
+      <li class="item"><div class="dot"></div>What's your approximate budget per employee per month?</li>
+      <li class="item"><div class="dot"></div>Would you want to include dependents, or employees only?</li>
+      <li class="item"><div class="dot"></div>What state(s) are your employees in?</li>
+      <li class="item"><div class="dot"></div>What's your target effective date?</li>
+      <li class="item"><div class="dot"></div>Are you open to a HRA (Health Reimbursement Arrangement) as an alternative to a traditional group plan?</li>
+    </ul>
+  </div>
+
+  <div class="section-card">
+    <div class="section-title">🎯 Group Pitch — Value Statement</div>
+    <div class="script-block">
+      <div class="script-label">🎤 Say This</div>
+      <div class="script-text">"Here's the thing — offering health benefits doesn't have to break the bank. There are a lot of options between doing nothing and a full traditional group plan. We can look at everything from a traditional group health plan to a QSEHRA or ICHRA — which gives your employees flexibility to choose their own coverage while you contribute a fixed amount as the employer. My job is to find what fits your budget and actually gets your employees covered. Want me to put together a comparison?"</div>
+    </div>
+  </div>
+
+  <div class="section-card">
+    <div class="section-title">🛡️ Group Objections</div>
+    <div class="obj-card" style="margin-top:0">
+      <div class="obj-header" onclick="toggleObj(this)" style="border-radius:10px 10px 0 0">
+        "We're too small to offer group benefits." <span class="obj-arrow">▼</span>
+      </div>
+      <div class="obj-body">
+        <div class="script-block">
+          <div class="script-label">🎤 Rebuttal</div>
+          <div class="script-text">"Actually, that's exactly who I work with most. You only need 2 employees to qualify for a group plan with most carriers — and there are options like a QSEHRA that work even if you have just one employee. Small doesn't mean you're out of options. Let me show you what's available for your size."</div>
+        </div>
+      </div>
+    </div>
+    <div class="obj-card">
+      <div class="obj-header" onclick="toggleObj(this)">
+        "We can't afford group benefits right now." <span class="obj-arrow">▼</span>
+      </div>
+      <div class="obj-body">
+        <div class="script-block">
+          <div class="script-label">🎤 Rebuttal</div>
+          <div class="script-text">"I hear you — and that's why I want to show you more than just traditional group plans. With an ICHRA or QSEHRA, you set the budget — you decide exactly how much you contribute per employee per month, and they use that money to buy their own individual coverage. You're not locked into a one-size-fits-all plan. Can I walk you through how that works?"</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── PANEL 6: INTERNAL TEAM ──────────────────────────────────────── -->
+<div class="product-panel" id="panel6">
+  <div class="prod-header">
+    <div class="prod-icon">🏠</div>
+    <div class="prod-name">Faith Insurance — Internal Team</div>
+    <div class="prod-tagline">Tools and links for Faith Insurance Solutions internal staff only. Not for 1099 agents.</div>
+    <div class="prod-tags">
+      <span class="tag" style="background:#FEF9C3;color:#713F12">Internal Only</span>
+      <span class="tag" style="background:#F3E8FF;color:#6B21A8">Staff Tools</span>
+    </div>
+  </div>
+
+  <!-- PIN LOCK -->
+  <div id="pin-lock" style="background:#fff;border:2px solid #F6C90E;border-radius:14px;padding:36px;text-align:center;max-width:380px;margin:32px auto">
+    <div style="font-size:2rem;margin-bottom:8px">🔒</div>
+    <div style="font-weight:700;font-size:16px;margin-bottom:6px;color:#1E3A5F">Internal Team Access</div>
+    <div style="font-size:13px;color:#666;margin-bottom:20px">Enter your 4-digit PIN to continue</div>
+    <input id="pin-input" type="password" inputmode="numeric" maxlength="4" placeholder="••••"
+      style="width:120px;text-align:center;font-size:24px;letter-spacing:8px;border:2px solid #ddd;border-radius:10px;padding:10px;outline:none"
+      onkeydown="if(event.key==='Enter')checkPin()">
+    <br><br>
+    <button onclick="checkPin()" style="background:#1E3A5F;color:white;border:none;border-radius:10px;padding:10px 28px;font-size:14px;font-weight:700;cursor:pointer">Unlock →</button>
+    <div id="pin-error" style="color:#DC2626;font-size:12px;margin-top:10px;display:none">Incorrect PIN. Try again.</div>
+  </div>
+
+  <!-- INTERNAL CONTENT (hidden until unlocked) -->
+  <div id="internal-content" style="display:none">
+    <div class="section-card">
+      <div class="section-title">📋 Client Intake & CRM</div>
+      <div style="margin-bottom:12px;font-size:13px;color:#555">Use the Atlas CRM intake form during or after a call to capture client information and start their file.</div>
+      <a href="https://app.theatlascrm.com/v2/preview/7VL6T6EHcFQ9PrQJyxyw" target="_blank"
+        style="display:inline-flex;align-items:center;gap:8px;background:#1E3A5F;color:white;padding:12px 22px;border-radius:10px;font-size:13px;font-weight:700;text-decoration:none">
+        📋 Open Client Intake Form (Atlas) →
+      </a>
+      <span style="font-size:11px;color:#888;margin-left:10px">Fill this out during the call</span>
+    </div>
+
+    <div class="section-card">
+      <div class="section-title">📞 Internal Team Contacts</div>
+      <div style="font-size:13px;color:#555">Faith: 813-397-8750 · faith@faithinsurancesolutions.com</div>
+    </div>
+
+    <div style="text-align:right;margin-top:12px">
+      <button onclick="lockInternal()" style="background:#f1f5f9;border:1px solid #cbd5e1;border-radius:8px;padding:6px 16px;font-size:12px;color:#64748b;cursor:pointer">🔒 Lock</button>
+    </div>
+  </div>
+</div>
+
+</div><!-- end .main -->
+
+<div class="footer">Faith Insurance Solutions · Scripts & Objections · 813-397-8750</div>
+
+<script>
+function showProduct(n){
+  document.querySelectorAll('.product-panel').forEach((p,i)=>{
+    p.classList.toggle('visible',i===n);
+  });
+  document.querySelectorAll('.prod-btn').forEach((b,i)=>{
+    b.classList.toggle('active',i===n);
+  });
+}
+
+const INTERNAL_PIN = '1234'; // ← change this to your preferred PIN
+
+function checkPin(){
+  const val = document.getElementById('pin-input').value;
+  if(val === INTERNAL_PIN){
+    document.getElementById('pin-lock').style.display='none';
+    document.getElementById('internal-content').style.display='block';
+    sessionStorage.setItem('faith-internal-unlocked','1');
+  } else {
+    document.getElementById('pin-error').style.display='block';
+    document.getElementById('pin-input').value='';
+    document.getElementById('pin-input').focus();
+  }
+}
+
+function lockInternal(){
+  sessionStorage.removeItem('faith-internal-unlocked');
+  document.getElementById('pin-lock').style.display='block';
+  document.getElementById('internal-content').style.display='none';
+  document.getElementById('pin-input').value='';
+  document.getElementById('pin-error').style.display='none';
+}
+
+// Auto-unlock if already authenticated this session
+if(sessionStorage.getItem('faith-internal-unlocked')==='1'){
+  const lock=document.getElementById('pin-lock');
+  const content=document.getElementById('internal-content');
+  if(lock) lock.style.display='none';
+  if(content) content.style.display='block';
+}
+
+function toggleObj(header){
+  const body = header.nextElementSibling;
+  const arrow = header.querySelector('.obj-arrow');
+  const isOpen = body.classList.contains('open');
+  body.classList.toggle('open', !isOpen);
+  arrow.style.transform = isOpen ? '' : 'rotate(180deg)';
+}
+</script>
+</body>
+</html>
